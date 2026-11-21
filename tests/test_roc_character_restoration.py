@@ -57,6 +57,14 @@ def visible_in_country(role, name, country_characters, roc_flags):
 
 
 class RocCharacterRestorationTests(unittest.TestCase):
+    def test_uprising_loads_the_new_tree_before_completing_its_focus(self):
+        effects = uprising()
+        load = effects.index(('load_focus_tree', 'ROC_gonghe'))
+        finish = effects.index(('complete_national_focus', 'guangzhouqiyi'))
+        naval_event = effects.index(('country_event', [('id', 'ROC_focus.37')]))
+        self.assertLess(load, finish)
+        self.assertLess(finish, naval_event)
+
     def test_uprising_roster_is_recruited_but_not_retired_in_history(self):
         history = parse_file("history/countries/ROC - guangdong.txt")
         recruited = Counter(children(history, "recruit_character"))

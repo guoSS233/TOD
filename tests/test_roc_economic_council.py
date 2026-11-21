@@ -28,6 +28,7 @@ class ScriptState:
             if committee_path.exists():
                 self.effects.update(dict(read_script(str(committee_path))))
         self.flags, self.ideas, self.focuses = set(), set(), set()
+        self.dynamic_modifiers = set()
         self.missions, self.decisions, self.events = {}, set(), []
         self.axis, self.bop = 0.0, True
         self.bop_add_calls = 0
@@ -36,7 +37,9 @@ class ScriptState:
         self.tag, self.cosmetic_tag = 'ROC', None
         self.at_war = False
         self.exists = True
+        self.focus_tree = 'ROC_gonghe'
         self.loaded_trees = []
+        self.tech_bonuses = []
 
     def number(self, value):
         try:
@@ -108,6 +111,8 @@ class ScriptState:
                 ok = self.compare(self.pp, value)
             elif key == 'has_idea':
                 ok = value in self.ideas
+            elif key == 'has_dynamic_modifier':
+                ok = one(value, 'modifier') in self.dynamic_modifiers
             elif key == 'has_completed_focus':
                 ok = value in self.focuses
             elif key == 'has_active_mission':
@@ -120,6 +125,8 @@ class ScriptState:
                 ok = value == self.tag
             elif key == 'has_cosmetic_tag':
                 ok = value == self.cosmetic_tag
+            elif key == 'has_focus_tree':
+                ok = value == self.focus_tree
             elif key == 'has_war':
                 ok = self.at_war == (value == 'yes')
             elif key == 'ROC':
@@ -152,6 +159,8 @@ class ScriptState:
                 self.run(value)
             elif key == 'round_variable':
                 self.vars[value] = round(self.number(value))
+            elif key == 'clear_variable':
+                self.vars.pop(value, None)
             elif key in ('set_variable', 'add_to_variable', 'subtract_from_variable',
                          'multiply_variable', 'divide_variable', 'clamp_variable'):
                 d = dict(value)
@@ -220,14 +229,17 @@ class ScriptState:
             elif key == 'remove_power_balance': self.bop = False
             elif key == 'ROOT': self.run(value)
             elif key == 'remove_ideas': self.ideas.discard(value)
+            elif key == 'remove_dynamic_modifier': self.dynamic_modifiers.discard(one(value, 'modifier'))
             elif key == 'add_ideas': self.ideas.add(value)
             elif key == 'load_focus_tree':
                 assert dict(value) == {'tree': 'ROC_datong_postwar', 'keep_completed': 'yes'}
-                self.loaded_trees.append(one(value, 'tree'))
+                self.focus_tree = one(value, 'tree')
+                self.loaded_trees.append(self.focus_tree)
                 # New tree IDs all use ROC_pw_; keep_completed cannot retain old IDs.
                 self.focuses = {focus for focus in self.focuses if focus.startswith(('ROC_pw_', 'ROC_ma_'))}
             elif key == 'add_political_power': self.pp += self.number(value)
             elif key == 'add_stability': self.stability = max(0, min(1, self.stability + self.number(value)))
+            elif key == 'add_tech_bonus': self.tech_bonuses.append(dict(value))
             elif key == 'custom_effect_tooltip':
                 pass
             elif key.startswith('ROC_scripted_effects_'):

@@ -162,16 +162,23 @@ class CentralEconomy(unittest.TestCase):
             self.assertEqual(s.states[0]['industrial_complex'],1)
 
     def test_infrastructure_programs_have_distinct_pace_and_real_output(self):
-        speeds=[]
-        for project in ('agriculture','transport'):
-            s=self.state();s.effect('ROC_ce_start_'+project)
-            speeds.append(s.vars['ROC_ce_speed'])
-            s.vars['ROC_ce_project_progress']=100
-            s.effect('ROC_ce_deliver')
-            self.assertEqual(s.states[0]['infrastructure'],3)
-            self.assertEqual(s.vars['ROC_ce_actual'],20)
-            self.assertAlmostEqual(s.stability,.51 if project=='agriculture' else .5)
-        self.assertGreater(speeds[1],speeds[0])
+        decisions = dict(economic_decisions())
+        for project, days, cost, stability in (
+            ('agriculture', 180, 30, .51),
+            ('transport', 135, 35, .50),
+        ):
+            with self.subTest(project=project):
+                s = self.state()
+                s.effect('ROC_ce_start_' + project)
+                self.assertEqual(int(one(decisions[f'ROC_ce_{project}_project'], 'cost')), cost)
+                for _ in range(days - 1):
+                    s.effect('ROC_ce_project_daily')
+                self.assertEqual(s.states[0]['infrastructure'], 2)
+                self.assertAlmostEqual(s.vars['ROC_ce_project_progress'], s.vars['ROC_ce_project_expected'])
+                s.effect('ROC_ce_project_daily')
+                self.assertEqual(s.states[0]['infrastructure'], 3)
+                self.assertEqual(s.vars['ROC_ce_actual'], 20)
+                self.assertAlmostEqual(s.stability, stability)
 
     def test_negotiation_stops_real_work_but_expected_progress_keeps_advancing(self):
         s=self.state();s.effect('ROC_ce_start_industry')
@@ -190,13 +197,37 @@ class CentralEconomy(unittest.TestCase):
             event=named_event(entries,f'ROC_central_economy.{n}')
             self.assertEqual(one(event,'timeout_days'),'14')
             options=[v for k,v in event if k=='option']
-            self.assertEqual(len(options),3)
+            self.assertEqual(len(options),4)
             self.assertTrue(one(options[0],'name').endswith('.c'))
+            archive=next(option for option in options if one(option,'name')=='ROC_ma_story_archive')
+            s=self.state()
+            self.assertTrue(s.passes(one(archive,'trigger')))
+            s.vars['ROC_ce_project_id']=1
+            pending='ROC_ce_accountability_pending' if n==5 else f'ROC_ce_event_{n}_pending'
+            s.flags.add(pending)
+            self.assertFalse(s.passes(one(archive,'trigger')))
             for key in 'abc':
                 s=self.state();s.vars['ROC_ce_project_id']=1
+                option=next(option for option in options if one(option,'name').endswith('.'+key))
+                self.assertFalse(s.passes(one(option,'trigger')))
                 before=(dict(s.vars),s.pp,s.stability,set(s.ideas))
                 s.choose(n,key)
                 self.assertEqual((s.vars,s.pp,s.stability,s.ideas),before)
+
+    def test_actual_acceptance_delay_and_its_effect_preview_match_saved_reform(self):
+        event=named_event(read_script('events/ROC_central_economy.txt'),'ROC_central_economy.3')
+        option=next(value for key,value in event if key=='option' and one(value,'name').endswith('.a'))
+        preview=one(option,'if')
+        self.assertEqual(one(preview,'custom_effect_tooltip'),'ROC_central_economy.3.a_delay_tt')
+        for reform, delay in ((False,7),(True,0)):
+            with self.subTest(reform=reform):
+                s=self.state();s.effect('ROC_ce_start_industry')
+                s.flags.add('ROC_ce_event_3_pending')
+                if reform:
+                    s.flags.add('ROC_ce_acceptance_reform')
+                self.assertEqual(s.passes(one(preview,'limit')),bool(delay))
+                s.choose(3,'a')
+                self.assertEqual(s.vars['ROC_ce_delay_days'],delay)
 
     def test_native_timeout_day_still_executes_once_and_cannot_spend_free_money(self):
         s=self.state();s.effect('ROC_ce_start_industry');s.flags.add('ROC_ce_event_1_seen')
@@ -271,7 +302,6 @@ class CentralEconomy(unittest.TestCase):
         s.vars.update(ROC_ce_project_id=1, ROC_ce_project_progress=100)
         s.effect('ROC_ce_project_daily')
         self.assertEqual(s.vars['ROC_ce_actual'], 20)
-        self.assertEqual(s.vars['ROC_ce_projects_completed'], 1)
         self.assertEqual(s.vars['ROC_ce_project_id'], 0)
         self.assertEqual(s.events, [])
 
@@ -366,13 +396,19 @@ class CentralEconomy(unittest.TestCase):
     def test_in_term_negotiations_reject_pending_meeting_and_successor(self):
         decisions=dict(economic_decisions())
         for kind in ('budget','personnel','policy'):
-            block=one(decisions['ROC_ce_'+kind+'_negotiation'],'available')
-            for condition in ('active','meeting','successor','expired'):
+            decision=decisions['ROC_ce_'+kind+'_negotiation']
+            block=one(decision,'available')
+            for condition in ('active','meeting','successor','expired','native_due'):
                 s=self.state()
                 if condition=='meeting':s.flags.add('ROC_econ_conference_pending')
                 if condition=='successor':s.flags.add('ROC_econ_resignation_pending')
                 if condition=='expired':s.missions.clear()
+                if condition=='native_due':s.missions['ROC_decision_bop_jingjidahui']=0
                 self.assertEqual(s.passes(block),condition=='active',(kind,condition))
+                if condition!='active':
+                    before=(dict(s.vars),dict(s.missions),set(s.flags),s.pp)
+                    s.run(one(decision,'complete_effect'))
+                    self.assertEqual(before,(s.vars,s.missions,s.flags,s.pp),(kind,condition))
 
 
 if __name__ == '__main__':

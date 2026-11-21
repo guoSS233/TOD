@@ -712,6 +712,7 @@ country_event = {
 	option = { 
 		name = GPSevents.21.a
 		set_country_flag = GPS_pingluanshengli
+		GPS_deliver_victory_rewards = yes
 		mark_focus_tree_layout_dirty = yes
 	}
 }
@@ -1505,7 +1506,7 @@ country_event = {
 			}
 			GPS_gov_active = yes
 			GPS_gov_coal_target_valid = yes
-			NOT = { has_political_power < 25 }
+			NOT = { has_political_power < 15 }
 		}
 		hidden_effect = {
 			if = {
@@ -1516,9 +1517,9 @@ country_event = {
 					}
 					GPS_gov_active = yes
 					GPS_gov_coal_target_valid = yes
-					NOT = { has_political_power < 25 }
+					NOT = { has_political_power < 15 }
 				}
-				add_political_power = -25
+				add_political_power = -15
 				set_country_flag = GPS_gov_coal_c
 				set_country_flag = GPS_gov_coal_chosen
 				country_event = {

@@ -1,3 +1,9 @@
+ROC_committee_reaction_available = {
+    # The final prewar event still records the outcome after its agenda race closes.
+    ROC_has_gemingweiyuanhui = yes
+    NOT = { has_country_flag = ROC_postwar_active }
+}
+
 ROC_committee_left_clock_running = {
     has_active_mission = ROC_decision_zuopai
     check_variable = { days_mission_timeout@ROC_decision_zuopai > 0 }

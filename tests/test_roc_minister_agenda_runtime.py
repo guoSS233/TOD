@@ -303,10 +303,10 @@ class MinisterAgendaRuntime(unittest.TestCase):
         s=self.state();s.focuses.add('gemingweiyuanhui')
         s.vars['ROC_committee_left_agenda']=1
         s.effect('ROC_committee_complete_left')
-        self.assertEqual(s.vars['ROC_ma_days_remaining'],187)
+        self.assertEqual(s.vars['ROC_ma_days_remaining'],185)
         s.focuses.add('jingchenghezuo')
         s.effect('ROC_committee_complete_left');s.effect('ROC_committee_complete_center')
-        self.assertEqual(s.vars['ROC_ma_days_remaining'],187)
+        self.assertEqual(s.vars['ROC_ma_days_remaining'],185)
 
     def test_postwar_tree_switch_preserves_shared_completion_clock_and_rewards(self):
         s=self.state();self.credit(s,190)
@@ -488,14 +488,21 @@ class MinisterAgendaRuntime(unittest.TestCase):
         self.assertEqual(s.vars['ROC_ce_actual'],65)
         s.tick();self.assertEqual(s.missions['ROC_ma_current_action'],60)
 
-    def test_committee_alignment_and_no_duplicate_completion(self):
-        for minister, effect, days in [('RuanXiaoxian','left',173),
-                                       ('XiaoZheng','left',201),
-                                       ('YuShude','left',187),
-                                       ('YuShude','center',166)]:
-            s = self.state(minister)
-            s.effect('ROC_ma_committee_' + effect)
-            self.assertEqual(s.vars['ROC_ma_days_remaining'], days)
+    def test_committee_alignment_has_balanced_effect_per_round(self):
+        for minister, days_after_vote in (
+            ('RuanXiaoxian', (175, 170, 195)),
+            ('XiaoZheng', (195, 170, 175)),
+            ('YuShude', (185, 170, 185)),
+        ):
+            with self.subTest(minister=minister):
+                for side, days in zip(('left', 'center', 'right'), days_after_vote):
+                    state = self.state(minister)
+                    state.effect('ROC_ma_committee_' + side)
+                    self.assertEqual(state.vars['ROC_ma_days_remaining'], days)
+                state = self.state(minister)
+                for side in ('left', 'center', 'right'):
+                    state.effect('ROC_ma_committee_' + side)
+                self.assertEqual(state.vars['ROC_ma_days_remaining'], 180)
 
     def test_minister_event_stale_after_switch_or_stage_change(self):
         s = self.state()
@@ -510,18 +517,40 @@ class MinisterAgendaRuntime(unittest.TestCase):
 
     def test_minister_intervention_stops_when_either_native_clock_reaches_zero(self):
         event = named_event(read_script('events/ROC_minister_agenda.txt'), 'ROC_minister_agenda.11')
-        option = next(value for key, value in event if key == 'option'
-                      and one(value, 'name').endswith('.a'))
+        options = {one(value, 'name'): value for key, value in event if key == 'option'}
+        archive = options['ROC_ma_story_archive']
         for mission in ('ROC_ma_current_action', 'ROC_decision_bop_jingjidahui'):
             with self.subTest(mission=mission):
                 s = self.state()
                 s.effect('ROC_ma_open_yu_1')
                 self.assertTrue(s.passes(one(event, 'trigger')))
+                self.assertFalse(s.passes(one(archive, 'trigger')))
                 s.missions[mission] = 0
                 self.assertFalse(s.passes(one(event, 'trigger')))
+                self.assertTrue(s.passes(one(archive, 'trigger')))
                 before = (dict(s.vars), dict(s.missions), set(s.flags), s.pp)
-                s.run(one(option, 'hidden_effect'))
-                self.assertEqual(before, (s.vars, s.missions, s.flags, s.pp))
+                for suffix in 'abc':
+                    option = options[f'ROC_minister_agenda.11.{suffix}']
+                    self.assertFalse(s.passes(one(option, 'trigger')))
+                    s.run(one(option, 'hidden_effect'))
+                    self.assertEqual(before, (s.vars, s.missions, s.flags, s.pp))
+
+    def test_all_five_actual_routes_open_and_start_central_projects(self):
+        decisions = dict(economic_decisions())
+        project_ids = {'industry': 1, 'agriculture': 2, 'transport': 3}
+        for minister in ('YuShude', 'YanYangchu', 'RuanXiaoxian', 'ChenZanxian', 'XiaoZheng'):
+            initial = 'agriculture' if minister in ('YanYangchu', 'XiaoZheng') else 'industry'
+            for phase, unlocked in ((0, ()), (1, (initial, 'transport')), (3, tuple(project_ids))):
+                for kind, project_id in project_ids.items():
+                    with self.subTest(minister=minister, phase=phase, project=kind):
+                        s = self.state(minister)
+                        self.credit(s, phase * 180)
+                        decision = decisions[f'ROC_ce_{kind}_project']
+                        self.assertEqual(s.passes(one(decision, 'visible')), kind in unlocked)
+                        self.assertEqual(s.passes(one(decision, 'available')), kind in unlocked)
+                        s.run(one(decision, 'complete_effect'))
+                        self.assertEqual(s.vars.get('ROC_ce_project_id', 0), project_id if kind in unlocked else 0)
+                        self.assertEqual(s.events.count('ROC_central_economy.2'), int(kind in unlocked))
 
     def test_refined_five_milestones_and_routine_preserve_original_rewards(self):
         s=self.state()

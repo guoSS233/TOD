@@ -34,6 +34,47 @@ class EconomicStructure(unittest.TestCase):
         s=PolicyState(**variables);s.bop=False
         return s
 
+    def test_postwar_office_reconciles_only_economic_rewards_missed_before_opening(self):
+        rewards = (("state_guilds", 2), ("privatization", -3),
+                   ("private_investment", -2), ("public_foundations", 2))
+        from test_gps_full_content import parse_audit_script, first
+        tree = first(parse_audit_script(ROOT / "common/national_focus/ROC_postwar.txt"), "focus_tree")
+        for entry in ("assembly", "mixed_economy"):
+            focus = next(v for k, v in tree if k == "focus" and first(v, "id") == "ROC_pw_" + entry)
+            self.assertIn(("ROC_pw_open_economic_office", "yes"), first(first(focus, "completion_reward"), "hidden_effect"))
+        for focus, delta in rewards:
+            s = self.state()
+            s.focuses = {"ROC_pw_" + focus}
+            s.missions.clear()
+            s.effect("ROC_pw_open_economic_office")
+            self.assertFalse(s.passes([("ROC_ce_administration_active", "yes")]))
+            s.flags.add("ROC_postwar_active")
+            s.effect("ROC_pw_open_economic_office")
+            s.effect("ROC_pw_open_economic_office")
+            self.assertEqual(s.vars["ROC_ce_policy_pending"], delta)
+            self.assertEqual(s.pp, 200)
+            s.effect("ROC_ce_policy_apply_monthly")
+            self.assertEqual(s.vars["ROC_ce_policy_axis"], 1 if delta > 0 else -1)
+            s.effect("ROC_econ_bootstrap")
+            s.effect("ROC_econ_bootstrap")
+            self.assertEqual(s.events.count("ROC_pingheng.9997"), 1)
+        s = self.state(ROC_ce_policy_pending=7)
+        s.flags.add("ROC_postwar_active")
+        s.focuses.update("ROC_pw_" + name for name, _ in rewards)
+        s.effect("ROC_pw_open_economic_office")
+        self.assertEqual(s.vars["ROC_ce_policy_pending"], 7)
+        self.assertNotIn("ROC_pw_economic_office_open", s.flags)
+
+    def test_retired_industry_spirits_are_removed_without_touching_active_sector_policies(self):
+        s = self.state()
+        retired = {"ROC_ce_mining_initiative", "ROC_ce_commercial_initiative"}
+        active = "ROC_ma_policy_agriculture_household"
+        s.ideas.update(retired | {active})
+        s.effect("ROC_ce_retire_bop")
+        s.effect("ROC_ce_retire_bop")
+        self.assertFalse(retired & s.ideas)
+        self.assertIn(active, s.ideas)
+
     def test_all_seven_tiers_have_exact_boundaries_and_only_one_country_modifier(self):
         for axis,tier in [(-100,-3),(-75.001,-3),(-75,-2),(-50.001,-2),(-50,-1),(-25.001,-1),(-25,0),(0,0),(25,0),(25.001,1),(50,1),(50.001,2),(75,2),(75.001,3),(100,3)]:
             s=self.state(ROC_ce_policy_axis=axis)

@@ -12,10 +12,15 @@ country_event = {
         check_variable = { var = ROC_ce_minister_profile_id value = 1 compare = equals }
         has_country_flag = ROC_ma_yu_1_pending
         check_variable = { var = ROC_ma_stage value = ROC_ma_yu_1_event_stage compare = equals }
-        NOT = { has_country_flag = ROC_ma_timeout_pending }
     }
     option = {
         name = ROC_minister_agenda.11.c
+        trigger = {
+            ROC_ma_intervention_live = yes
+            check_variable = { var = ROC_ce_minister_profile_id value = 1 compare = equals }
+            has_country_flag = ROC_ma_yu_1_pending
+            check_variable = { var = ROC_ma_stage value = ROC_ma_yu_1_event_stage compare = equals }
+        }
         custom_effect_tooltip = ROC_ma_yu_1_c_tt
         hidden_effect = {
             if = {
@@ -24,7 +29,6 @@ country_event = {
                     check_variable = { var = ROC_ce_minister_profile_id value = 1 compare = equals }
                     has_country_flag = ROC_ma_yu_1_pending
                     check_variable = { var = ROC_ma_stage value = ROC_ma_yu_1_event_stage compare = equals }
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                 }
                 clr_country_flag = ROC_ma_yu_1_pending
                 add_to_variable = { var = ROC_ma_center_favor value = 5 }
@@ -41,7 +45,6 @@ country_event = {
             check_variable = { var = ROC_ce_minister_profile_id value = 1 compare = equals }
             has_country_flag = ROC_ma_yu_1_pending
             check_variable = { var = ROC_ma_stage value = ROC_ma_yu_1_event_stage compare = equals }
-            NOT = { has_country_flag = ROC_ma_timeout_pending }
             check_variable = { var = ROC_ma_center_favor value = 10 compare = greater_than_or_equals }
         }
         custom_effect_tooltip = ROC_ma_yu_1_a_tt
@@ -52,7 +55,6 @@ country_event = {
                     check_variable = { var = ROC_ce_minister_profile_id value = 1 compare = equals }
                     has_country_flag = ROC_ma_yu_1_pending
                     check_variable = { var = ROC_ma_stage value = ROC_ma_yu_1_event_stage compare = equals }
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                     check_variable = { var = ROC_ma_center_favor value = 10 compare = greater_than_or_equals }
                 }
                 clr_country_flag = ROC_ma_yu_1_pending
@@ -71,7 +73,6 @@ country_event = {
             check_variable = { var = ROC_ce_minister_profile_id value = 1 compare = equals }
             has_country_flag = ROC_ma_yu_1_pending
             check_variable = { var = ROC_ma_stage value = ROC_ma_yu_1_event_stage compare = equals }
-            NOT = { has_country_flag = ROC_ma_timeout_pending }
         }
         custom_effect_tooltip = ROC_ma_yu_1_b_tt
         hidden_effect = {
@@ -81,7 +82,6 @@ country_event = {
                     check_variable = { var = ROC_ce_minister_profile_id value = 1 compare = equals }
                     has_country_flag = ROC_ma_yu_1_pending
                     check_variable = { var = ROC_ma_stage value = ROC_ma_yu_1_event_stage compare = equals }
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                 }
                 clr_country_flag = ROC_ma_yu_1_pending
                 subtract_from_variable = { var = ROC_ma_center_favor value = 5 }
@@ -93,6 +93,21 @@ country_event = {
                 ROC_ce_refresh = yes
             }
         }
+    }
+    option = {
+        name = ROC_ma_story_archive
+        trigger = {
+            NOT = {
+                AND = {
+                    ROC_ma_intervention_live = yes
+                    check_variable = { var = ROC_ce_minister_profile_id value = 1 compare = equals }
+                    has_country_flag = ROC_ma_yu_1_pending
+                    check_variable = { var = ROC_ma_stage value = ROC_ma_yu_1_event_stage compare = equals }
+                }
+            }
+        }
+        ai_chance = { factor = 100 }
+        custom_effect_tooltip = ROC_ma_story_archive_tt
     }
 }
 
@@ -108,10 +123,15 @@ country_event = {
         check_variable = { var = ROC_ce_minister_profile_id value = 1 compare = equals }
         has_country_flag = ROC_ma_yu_2_pending
         check_variable = { var = ROC_ma_stage value = ROC_ma_yu_2_event_stage compare = equals }
-        NOT = { has_country_flag = ROC_ma_timeout_pending }
     }
     option = {
         name = ROC_minister_agenda.12.c
+        trigger = {
+            ROC_ma_intervention_live = yes
+            check_variable = { var = ROC_ce_minister_profile_id value = 1 compare = equals }
+            has_country_flag = ROC_ma_yu_2_pending
+            check_variable = { var = ROC_ma_stage value = ROC_ma_yu_2_event_stage compare = equals }
+        }
         custom_effect_tooltip = ROC_ma_yu_2_c_tt
         hidden_effect = {
             if = {
@@ -120,7 +140,6 @@ country_event = {
                     check_variable = { var = ROC_ce_minister_profile_id value = 1 compare = equals }
                     has_country_flag = ROC_ma_yu_2_pending
                     check_variable = { var = ROC_ma_stage value = ROC_ma_yu_2_event_stage compare = equals }
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                 }
                 clr_country_flag = ROC_ma_yu_2_pending
                 add_to_variable = { var = ROC_ma_center_favor value = 5 }
@@ -137,7 +156,6 @@ country_event = {
             check_variable = { var = ROC_ce_minister_profile_id value = 1 compare = equals }
             has_country_flag = ROC_ma_yu_2_pending
             check_variable = { var = ROC_ma_stage value = ROC_ma_yu_2_event_stage compare = equals }
-            NOT = { has_country_flag = ROC_ma_timeout_pending }
             check_variable = { var = ROC_ma_center_favor value = 10 compare = greater_than_or_equals }
         }
         custom_effect_tooltip = ROC_ma_yu_2_a_tt
@@ -148,7 +166,6 @@ country_event = {
                     check_variable = { var = ROC_ce_minister_profile_id value = 1 compare = equals }
                     has_country_flag = ROC_ma_yu_2_pending
                     check_variable = { var = ROC_ma_stage value = ROC_ma_yu_2_event_stage compare = equals }
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                     check_variable = { var = ROC_ma_center_favor value = 10 compare = greater_than_or_equals }
                 }
                 clr_country_flag = ROC_ma_yu_2_pending
@@ -167,7 +184,6 @@ country_event = {
             check_variable = { var = ROC_ce_minister_profile_id value = 1 compare = equals }
             has_country_flag = ROC_ma_yu_2_pending
             check_variable = { var = ROC_ma_stage value = ROC_ma_yu_2_event_stage compare = equals }
-            NOT = { has_country_flag = ROC_ma_timeout_pending }
         }
         custom_effect_tooltip = ROC_ma_yu_2_b_tt
         hidden_effect = {
@@ -177,7 +193,6 @@ country_event = {
                     check_variable = { var = ROC_ce_minister_profile_id value = 1 compare = equals }
                     has_country_flag = ROC_ma_yu_2_pending
                     check_variable = { var = ROC_ma_stage value = ROC_ma_yu_2_event_stage compare = equals }
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                 }
                 clr_country_flag = ROC_ma_yu_2_pending
                 subtract_from_variable = { var = ROC_ma_center_favor value = 5 }
@@ -189,6 +204,21 @@ country_event = {
                 ROC_ce_refresh = yes
             }
         }
+    }
+    option = {
+        name = ROC_ma_story_archive
+        trigger = {
+            NOT = {
+                AND = {
+                    ROC_ma_intervention_live = yes
+                    check_variable = { var = ROC_ce_minister_profile_id value = 1 compare = equals }
+                    has_country_flag = ROC_ma_yu_2_pending
+                    check_variable = { var = ROC_ma_stage value = ROC_ma_yu_2_event_stage compare = equals }
+                }
+            }
+        }
+        ai_chance = { factor = 100 }
+        custom_effect_tooltip = ROC_ma_story_archive_tt
     }
 }
 
@@ -204,10 +234,15 @@ country_event = {
         check_variable = { var = ROC_ce_minister_profile_id value = 2 compare = equals }
         has_country_flag = ROC_ma_yan_1_pending
         check_variable = { var = ROC_ma_stage value = ROC_ma_yan_1_event_stage compare = equals }
-        NOT = { has_country_flag = ROC_ma_timeout_pending }
     }
     option = {
         name = ROC_minister_agenda.21.c
+        trigger = {
+            ROC_ma_intervention_live = yes
+            check_variable = { var = ROC_ce_minister_profile_id value = 2 compare = equals }
+            has_country_flag = ROC_ma_yan_1_pending
+            check_variable = { var = ROC_ma_stage value = ROC_ma_yan_1_event_stage compare = equals }
+        }
         custom_effect_tooltip = ROC_ma_yan_1_c_tt
         hidden_effect = {
             if = {
@@ -216,7 +251,6 @@ country_event = {
                     check_variable = { var = ROC_ce_minister_profile_id value = 2 compare = equals }
                     has_country_flag = ROC_ma_yan_1_pending
                     check_variable = { var = ROC_ma_stage value = ROC_ma_yan_1_event_stage compare = equals }
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                 }
                 clr_country_flag = ROC_ma_yan_1_pending
                 add_to_variable = { var = ROC_ma_center_favor value = 5 }
@@ -233,7 +267,6 @@ country_event = {
             check_variable = { var = ROC_ce_minister_profile_id value = 2 compare = equals }
             has_country_flag = ROC_ma_yan_1_pending
             check_variable = { var = ROC_ma_stage value = ROC_ma_yan_1_event_stage compare = equals }
-            NOT = { has_country_flag = ROC_ma_timeout_pending }
             check_variable = { var = ROC_ma_center_favor value = 10 compare = greater_than_or_equals }
         }
         custom_effect_tooltip = ROC_ma_yan_1_a_tt
@@ -244,7 +277,6 @@ country_event = {
                     check_variable = { var = ROC_ce_minister_profile_id value = 2 compare = equals }
                     has_country_flag = ROC_ma_yan_1_pending
                     check_variable = { var = ROC_ma_stage value = ROC_ma_yan_1_event_stage compare = equals }
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                     check_variable = { var = ROC_ma_center_favor value = 10 compare = greater_than_or_equals }
                 }
                 clr_country_flag = ROC_ma_yan_1_pending
@@ -263,7 +295,6 @@ country_event = {
             check_variable = { var = ROC_ce_minister_profile_id value = 2 compare = equals }
             has_country_flag = ROC_ma_yan_1_pending
             check_variable = { var = ROC_ma_stage value = ROC_ma_yan_1_event_stage compare = equals }
-            NOT = { has_country_flag = ROC_ma_timeout_pending }
         }
         custom_effect_tooltip = ROC_ma_yan_1_b_tt
         hidden_effect = {
@@ -273,7 +304,6 @@ country_event = {
                     check_variable = { var = ROC_ce_minister_profile_id value = 2 compare = equals }
                     has_country_flag = ROC_ma_yan_1_pending
                     check_variable = { var = ROC_ma_stage value = ROC_ma_yan_1_event_stage compare = equals }
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                 }
                 clr_country_flag = ROC_ma_yan_1_pending
                 subtract_from_variable = { var = ROC_ma_center_favor value = 5 }
@@ -285,6 +315,21 @@ country_event = {
                 ROC_ce_refresh = yes
             }
         }
+    }
+    option = {
+        name = ROC_ma_story_archive
+        trigger = {
+            NOT = {
+                AND = {
+                    ROC_ma_intervention_live = yes
+                    check_variable = { var = ROC_ce_minister_profile_id value = 2 compare = equals }
+                    has_country_flag = ROC_ma_yan_1_pending
+                    check_variable = { var = ROC_ma_stage value = ROC_ma_yan_1_event_stage compare = equals }
+                }
+            }
+        }
+        ai_chance = { factor = 100 }
+        custom_effect_tooltip = ROC_ma_story_archive_tt
     }
 }
 
@@ -300,10 +345,15 @@ country_event = {
         check_variable = { var = ROC_ce_minister_profile_id value = 2 compare = equals }
         has_country_flag = ROC_ma_yan_2_pending
         check_variable = { var = ROC_ma_stage value = ROC_ma_yan_2_event_stage compare = equals }
-        NOT = { has_country_flag = ROC_ma_timeout_pending }
     }
     option = {
         name = ROC_minister_agenda.22.c
+        trigger = {
+            ROC_ma_intervention_live = yes
+            check_variable = { var = ROC_ce_minister_profile_id value = 2 compare = equals }
+            has_country_flag = ROC_ma_yan_2_pending
+            check_variable = { var = ROC_ma_stage value = ROC_ma_yan_2_event_stage compare = equals }
+        }
         custom_effect_tooltip = ROC_ma_yan_2_c_tt
         hidden_effect = {
             if = {
@@ -312,7 +362,6 @@ country_event = {
                     check_variable = { var = ROC_ce_minister_profile_id value = 2 compare = equals }
                     has_country_flag = ROC_ma_yan_2_pending
                     check_variable = { var = ROC_ma_stage value = ROC_ma_yan_2_event_stage compare = equals }
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                 }
                 clr_country_flag = ROC_ma_yan_2_pending
                 add_to_variable = { var = ROC_ma_center_favor value = 5 }
@@ -329,7 +378,6 @@ country_event = {
             check_variable = { var = ROC_ce_minister_profile_id value = 2 compare = equals }
             has_country_flag = ROC_ma_yan_2_pending
             check_variable = { var = ROC_ma_stage value = ROC_ma_yan_2_event_stage compare = equals }
-            NOT = { has_country_flag = ROC_ma_timeout_pending }
             check_variable = { var = ROC_ma_center_favor value = 10 compare = greater_than_or_equals }
         }
         custom_effect_tooltip = ROC_ma_yan_2_a_tt
@@ -340,7 +388,6 @@ country_event = {
                     check_variable = { var = ROC_ce_minister_profile_id value = 2 compare = equals }
                     has_country_flag = ROC_ma_yan_2_pending
                     check_variable = { var = ROC_ma_stage value = ROC_ma_yan_2_event_stage compare = equals }
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                     check_variable = { var = ROC_ma_center_favor value = 10 compare = greater_than_or_equals }
                 }
                 clr_country_flag = ROC_ma_yan_2_pending
@@ -359,7 +406,6 @@ country_event = {
             check_variable = { var = ROC_ce_minister_profile_id value = 2 compare = equals }
             has_country_flag = ROC_ma_yan_2_pending
             check_variable = { var = ROC_ma_stage value = ROC_ma_yan_2_event_stage compare = equals }
-            NOT = { has_country_flag = ROC_ma_timeout_pending }
         }
         custom_effect_tooltip = ROC_ma_yan_2_b_tt
         hidden_effect = {
@@ -369,7 +415,6 @@ country_event = {
                     check_variable = { var = ROC_ce_minister_profile_id value = 2 compare = equals }
                     has_country_flag = ROC_ma_yan_2_pending
                     check_variable = { var = ROC_ma_stage value = ROC_ma_yan_2_event_stage compare = equals }
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                 }
                 clr_country_flag = ROC_ma_yan_2_pending
                 subtract_from_variable = { var = ROC_ma_center_favor value = 5 }
@@ -381,6 +426,21 @@ country_event = {
                 ROC_ce_refresh = yes
             }
         }
+    }
+    option = {
+        name = ROC_ma_story_archive
+        trigger = {
+            NOT = {
+                AND = {
+                    ROC_ma_intervention_live = yes
+                    check_variable = { var = ROC_ce_minister_profile_id value = 2 compare = equals }
+                    has_country_flag = ROC_ma_yan_2_pending
+                    check_variable = { var = ROC_ma_stage value = ROC_ma_yan_2_event_stage compare = equals }
+                }
+            }
+        }
+        ai_chance = { factor = 100 }
+        custom_effect_tooltip = ROC_ma_story_archive_tt
     }
 }
 
@@ -396,10 +456,15 @@ country_event = {
         check_variable = { var = ROC_ce_minister_profile_id value = 3 compare = equals }
         has_country_flag = ROC_ma_ruan_1_pending
         check_variable = { var = ROC_ma_stage value = ROC_ma_ruan_1_event_stage compare = equals }
-        NOT = { has_country_flag = ROC_ma_timeout_pending }
     }
     option = {
         name = ROC_minister_agenda.31.c
+        trigger = {
+            ROC_ma_intervention_live = yes
+            check_variable = { var = ROC_ce_minister_profile_id value = 3 compare = equals }
+            has_country_flag = ROC_ma_ruan_1_pending
+            check_variable = { var = ROC_ma_stage value = ROC_ma_ruan_1_event_stage compare = equals }
+        }
         custom_effect_tooltip = ROC_ma_ruan_1_c_tt
         hidden_effect = {
             if = {
@@ -408,7 +473,6 @@ country_event = {
                     check_variable = { var = ROC_ce_minister_profile_id value = 3 compare = equals }
                     has_country_flag = ROC_ma_ruan_1_pending
                     check_variable = { var = ROC_ma_stage value = ROC_ma_ruan_1_event_stage compare = equals }
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                 }
                 clr_country_flag = ROC_ma_ruan_1_pending
                 add_to_variable = { var = ROC_ma_left_favor value = 5 }
@@ -425,7 +489,6 @@ country_event = {
             check_variable = { var = ROC_ce_minister_profile_id value = 3 compare = equals }
             has_country_flag = ROC_ma_ruan_1_pending
             check_variable = { var = ROC_ma_stage value = ROC_ma_ruan_1_event_stage compare = equals }
-            NOT = { has_country_flag = ROC_ma_timeout_pending }
             check_variable = { var = ROC_ma_left_favor value = 10 compare = greater_than_or_equals }
         }
         custom_effect_tooltip = ROC_ma_ruan_1_a_tt
@@ -436,7 +499,6 @@ country_event = {
                     check_variable = { var = ROC_ce_minister_profile_id value = 3 compare = equals }
                     has_country_flag = ROC_ma_ruan_1_pending
                     check_variable = { var = ROC_ma_stage value = ROC_ma_ruan_1_event_stage compare = equals }
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                     check_variable = { var = ROC_ma_left_favor value = 10 compare = greater_than_or_equals }
                 }
                 clr_country_flag = ROC_ma_ruan_1_pending
@@ -456,7 +518,6 @@ country_event = {
             check_variable = { var = ROC_ce_minister_profile_id value = 3 compare = equals }
             has_country_flag = ROC_ma_ruan_1_pending
             check_variable = { var = ROC_ma_stage value = ROC_ma_ruan_1_event_stage compare = equals }
-            NOT = { has_country_flag = ROC_ma_timeout_pending }
         }
         custom_effect_tooltip = ROC_ma_ruan_1_b_tt
         hidden_effect = {
@@ -466,7 +527,6 @@ country_event = {
                     check_variable = { var = ROC_ce_minister_profile_id value = 3 compare = equals }
                     has_country_flag = ROC_ma_ruan_1_pending
                     check_variable = { var = ROC_ma_stage value = ROC_ma_ruan_1_event_stage compare = equals }
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                 }
                 clr_country_flag = ROC_ma_ruan_1_pending
                 subtract_from_variable = { var = ROC_ma_left_favor value = 5 }
@@ -477,6 +537,21 @@ country_event = {
                 ROC_ce_refresh = yes
             }
         }
+    }
+    option = {
+        name = ROC_ma_story_archive
+        trigger = {
+            NOT = {
+                AND = {
+                    ROC_ma_intervention_live = yes
+                    check_variable = { var = ROC_ce_minister_profile_id value = 3 compare = equals }
+                    has_country_flag = ROC_ma_ruan_1_pending
+                    check_variable = { var = ROC_ma_stage value = ROC_ma_ruan_1_event_stage compare = equals }
+                }
+            }
+        }
+        ai_chance = { factor = 100 }
+        custom_effect_tooltip = ROC_ma_story_archive_tt
     }
 }
 
@@ -492,10 +567,15 @@ country_event = {
         check_variable = { var = ROC_ce_minister_profile_id value = 3 compare = equals }
         has_country_flag = ROC_ma_ruan_2_pending
         check_variable = { var = ROC_ma_stage value = ROC_ma_ruan_2_event_stage compare = equals }
-        NOT = { has_country_flag = ROC_ma_timeout_pending }
     }
     option = {
         name = ROC_minister_agenda.32.c
+        trigger = {
+            ROC_ma_intervention_live = yes
+            check_variable = { var = ROC_ce_minister_profile_id value = 3 compare = equals }
+            has_country_flag = ROC_ma_ruan_2_pending
+            check_variable = { var = ROC_ma_stage value = ROC_ma_ruan_2_event_stage compare = equals }
+        }
         custom_effect_tooltip = ROC_ma_ruan_2_c_tt
         hidden_effect = {
             if = {
@@ -504,7 +584,6 @@ country_event = {
                     check_variable = { var = ROC_ce_minister_profile_id value = 3 compare = equals }
                     has_country_flag = ROC_ma_ruan_2_pending
                     check_variable = { var = ROC_ma_stage value = ROC_ma_ruan_2_event_stage compare = equals }
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                 }
                 clr_country_flag = ROC_ma_ruan_2_pending
                 add_to_variable = { var = ROC_ma_left_favor value = 5 }
@@ -521,7 +600,6 @@ country_event = {
             check_variable = { var = ROC_ce_minister_profile_id value = 3 compare = equals }
             has_country_flag = ROC_ma_ruan_2_pending
             check_variable = { var = ROC_ma_stage value = ROC_ma_ruan_2_event_stage compare = equals }
-            NOT = { has_country_flag = ROC_ma_timeout_pending }
             check_variable = { var = ROC_ma_left_favor value = 10 compare = greater_than_or_equals }
         }
         custom_effect_tooltip = ROC_ma_ruan_2_a_tt
@@ -532,7 +610,6 @@ country_event = {
                     check_variable = { var = ROC_ce_minister_profile_id value = 3 compare = equals }
                     has_country_flag = ROC_ma_ruan_2_pending
                     check_variable = { var = ROC_ma_stage value = ROC_ma_ruan_2_event_stage compare = equals }
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                     check_variable = { var = ROC_ma_left_favor value = 10 compare = greater_than_or_equals }
                 }
                 clr_country_flag = ROC_ma_ruan_2_pending
@@ -552,7 +629,6 @@ country_event = {
             check_variable = { var = ROC_ce_minister_profile_id value = 3 compare = equals }
             has_country_flag = ROC_ma_ruan_2_pending
             check_variable = { var = ROC_ma_stage value = ROC_ma_ruan_2_event_stage compare = equals }
-            NOT = { has_country_flag = ROC_ma_timeout_pending }
         }
         custom_effect_tooltip = ROC_ma_ruan_2_b_tt
         hidden_effect = {
@@ -562,7 +638,6 @@ country_event = {
                     check_variable = { var = ROC_ce_minister_profile_id value = 3 compare = equals }
                     has_country_flag = ROC_ma_ruan_2_pending
                     check_variable = { var = ROC_ma_stage value = ROC_ma_ruan_2_event_stage compare = equals }
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                 }
                 clr_country_flag = ROC_ma_ruan_2_pending
                 subtract_from_variable = { var = ROC_ma_left_favor value = 5 }
@@ -573,6 +648,21 @@ country_event = {
                 ROC_ce_refresh = yes
             }
         }
+    }
+    option = {
+        name = ROC_ma_story_archive
+        trigger = {
+            NOT = {
+                AND = {
+                    ROC_ma_intervention_live = yes
+                    check_variable = { var = ROC_ce_minister_profile_id value = 3 compare = equals }
+                    has_country_flag = ROC_ma_ruan_2_pending
+                    check_variable = { var = ROC_ma_stage value = ROC_ma_ruan_2_event_stage compare = equals }
+                }
+            }
+        }
+        ai_chance = { factor = 100 }
+        custom_effect_tooltip = ROC_ma_story_archive_tt
     }
 }
 
@@ -588,10 +678,15 @@ country_event = {
         check_variable = { var = ROC_ce_minister_profile_id value = 4 compare = equals }
         has_country_flag = ROC_ma_chen_1_pending
         check_variable = { var = ROC_ma_stage value = ROC_ma_chen_1_event_stage compare = equals }
-        NOT = { has_country_flag = ROC_ma_timeout_pending }
     }
     option = {
         name = ROC_minister_agenda.41.c
+        trigger = {
+            ROC_ma_intervention_live = yes
+            check_variable = { var = ROC_ce_minister_profile_id value = 4 compare = equals }
+            has_country_flag = ROC_ma_chen_1_pending
+            check_variable = { var = ROC_ma_stage value = ROC_ma_chen_1_event_stage compare = equals }
+        }
         custom_effect_tooltip = ROC_ma_chen_1_c_tt
         hidden_effect = {
             if = {
@@ -600,7 +695,6 @@ country_event = {
                     check_variable = { var = ROC_ce_minister_profile_id value = 4 compare = equals }
                     has_country_flag = ROC_ma_chen_1_pending
                     check_variable = { var = ROC_ma_stage value = ROC_ma_chen_1_event_stage compare = equals }
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                 }
                 clr_country_flag = ROC_ma_chen_1_pending
                 add_to_variable = { var = ROC_ma_left_favor value = 5 }
@@ -617,7 +711,6 @@ country_event = {
             check_variable = { var = ROC_ce_minister_profile_id value = 4 compare = equals }
             has_country_flag = ROC_ma_chen_1_pending
             check_variable = { var = ROC_ma_stage value = ROC_ma_chen_1_event_stage compare = equals }
-            NOT = { has_country_flag = ROC_ma_timeout_pending }
             check_variable = { var = ROC_ma_left_favor value = 10 compare = greater_than_or_equals }
         }
         custom_effect_tooltip = ROC_ma_chen_1_a_tt
@@ -628,7 +721,6 @@ country_event = {
                     check_variable = { var = ROC_ce_minister_profile_id value = 4 compare = equals }
                     has_country_flag = ROC_ma_chen_1_pending
                     check_variable = { var = ROC_ma_stage value = ROC_ma_chen_1_event_stage compare = equals }
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                     check_variable = { var = ROC_ma_left_favor value = 10 compare = greater_than_or_equals }
                 }
                 clr_country_flag = ROC_ma_chen_1_pending
@@ -647,7 +739,6 @@ country_event = {
             check_variable = { var = ROC_ce_minister_profile_id value = 4 compare = equals }
             has_country_flag = ROC_ma_chen_1_pending
             check_variable = { var = ROC_ma_stage value = ROC_ma_chen_1_event_stage compare = equals }
-            NOT = { has_country_flag = ROC_ma_timeout_pending }
         }
         custom_effect_tooltip = ROC_ma_chen_1_b_tt
         hidden_effect = {
@@ -657,7 +748,6 @@ country_event = {
                     check_variable = { var = ROC_ce_minister_profile_id value = 4 compare = equals }
                     has_country_flag = ROC_ma_chen_1_pending
                     check_variable = { var = ROC_ma_stage value = ROC_ma_chen_1_event_stage compare = equals }
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                 }
                 clr_country_flag = ROC_ma_chen_1_pending
                 subtract_from_variable = { var = ROC_ma_left_favor value = 5 }
@@ -668,6 +758,21 @@ country_event = {
                 ROC_ce_refresh = yes
             }
         }
+    }
+    option = {
+        name = ROC_ma_story_archive
+        trigger = {
+            NOT = {
+                AND = {
+                    ROC_ma_intervention_live = yes
+                    check_variable = { var = ROC_ce_minister_profile_id value = 4 compare = equals }
+                    has_country_flag = ROC_ma_chen_1_pending
+                    check_variable = { var = ROC_ma_stage value = ROC_ma_chen_1_event_stage compare = equals }
+                }
+            }
+        }
+        ai_chance = { factor = 100 }
+        custom_effect_tooltip = ROC_ma_story_archive_tt
     }
 }
 
@@ -683,10 +788,15 @@ country_event = {
         check_variable = { var = ROC_ce_minister_profile_id value = 4 compare = equals }
         has_country_flag = ROC_ma_chen_2_pending
         check_variable = { var = ROC_ma_stage value = ROC_ma_chen_2_event_stage compare = equals }
-        NOT = { has_country_flag = ROC_ma_timeout_pending }
     }
     option = {
         name = ROC_minister_agenda.42.c
+        trigger = {
+            ROC_ma_intervention_live = yes
+            check_variable = { var = ROC_ce_minister_profile_id value = 4 compare = equals }
+            has_country_flag = ROC_ma_chen_2_pending
+            check_variable = { var = ROC_ma_stage value = ROC_ma_chen_2_event_stage compare = equals }
+        }
         custom_effect_tooltip = ROC_ma_chen_2_c_tt
         hidden_effect = {
             if = {
@@ -695,7 +805,6 @@ country_event = {
                     check_variable = { var = ROC_ce_minister_profile_id value = 4 compare = equals }
                     has_country_flag = ROC_ma_chen_2_pending
                     check_variable = { var = ROC_ma_stage value = ROC_ma_chen_2_event_stage compare = equals }
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                 }
                 clr_country_flag = ROC_ma_chen_2_pending
                 add_to_variable = { var = ROC_ma_left_favor value = 5 }
@@ -712,7 +821,6 @@ country_event = {
             check_variable = { var = ROC_ce_minister_profile_id value = 4 compare = equals }
             has_country_flag = ROC_ma_chen_2_pending
             check_variable = { var = ROC_ma_stage value = ROC_ma_chen_2_event_stage compare = equals }
-            NOT = { has_country_flag = ROC_ma_timeout_pending }
             check_variable = { var = ROC_ma_left_favor value = 10 compare = greater_than_or_equals }
         }
         custom_effect_tooltip = ROC_ma_chen_2_a_tt
@@ -723,7 +831,6 @@ country_event = {
                     check_variable = { var = ROC_ce_minister_profile_id value = 4 compare = equals }
                     has_country_flag = ROC_ma_chen_2_pending
                     check_variable = { var = ROC_ma_stage value = ROC_ma_chen_2_event_stage compare = equals }
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                     check_variable = { var = ROC_ma_left_favor value = 10 compare = greater_than_or_equals }
                 }
                 clr_country_flag = ROC_ma_chen_2_pending
@@ -742,7 +849,6 @@ country_event = {
             check_variable = { var = ROC_ce_minister_profile_id value = 4 compare = equals }
             has_country_flag = ROC_ma_chen_2_pending
             check_variable = { var = ROC_ma_stage value = ROC_ma_chen_2_event_stage compare = equals }
-            NOT = { has_country_flag = ROC_ma_timeout_pending }
         }
         custom_effect_tooltip = ROC_ma_chen_2_b_tt
         hidden_effect = {
@@ -752,7 +858,6 @@ country_event = {
                     check_variable = { var = ROC_ce_minister_profile_id value = 4 compare = equals }
                     has_country_flag = ROC_ma_chen_2_pending
                     check_variable = { var = ROC_ma_stage value = ROC_ma_chen_2_event_stage compare = equals }
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                 }
                 clr_country_flag = ROC_ma_chen_2_pending
                 subtract_from_variable = { var = ROC_ma_left_favor value = 5 }
@@ -763,6 +868,21 @@ country_event = {
                 ROC_ce_refresh = yes
             }
         }
+    }
+    option = {
+        name = ROC_ma_story_archive
+        trigger = {
+            NOT = {
+                AND = {
+                    ROC_ma_intervention_live = yes
+                    check_variable = { var = ROC_ce_minister_profile_id value = 4 compare = equals }
+                    has_country_flag = ROC_ma_chen_2_pending
+                    check_variable = { var = ROC_ma_stage value = ROC_ma_chen_2_event_stage compare = equals }
+                }
+            }
+        }
+        ai_chance = { factor = 100 }
+        custom_effect_tooltip = ROC_ma_story_archive_tt
     }
 }
 
@@ -778,10 +898,15 @@ country_event = {
         check_variable = { var = ROC_ce_minister_profile_id value = 5 compare = equals }
         has_country_flag = ROC_ma_xiao_1_pending
         check_variable = { var = ROC_ma_stage value = ROC_ma_xiao_1_event_stage compare = equals }
-        NOT = { has_country_flag = ROC_ma_timeout_pending }
     }
     option = {
         name = ROC_minister_agenda.51.c
+        trigger = {
+            ROC_ma_intervention_live = yes
+            check_variable = { var = ROC_ce_minister_profile_id value = 5 compare = equals }
+            has_country_flag = ROC_ma_xiao_1_pending
+            check_variable = { var = ROC_ma_stage value = ROC_ma_xiao_1_event_stage compare = equals }
+        }
         custom_effect_tooltip = ROC_ma_xiao_1_c_tt
         hidden_effect = {
             if = {
@@ -790,7 +915,6 @@ country_event = {
                     check_variable = { var = ROC_ce_minister_profile_id value = 5 compare = equals }
                     has_country_flag = ROC_ma_xiao_1_pending
                     check_variable = { var = ROC_ma_stage value = ROC_ma_xiao_1_event_stage compare = equals }
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                 }
                 clr_country_flag = ROC_ma_xiao_1_pending
                 add_to_variable = { var = ROC_ma_right_favor value = 5 }
@@ -807,7 +931,6 @@ country_event = {
             check_variable = { var = ROC_ce_minister_profile_id value = 5 compare = equals }
             has_country_flag = ROC_ma_xiao_1_pending
             check_variable = { var = ROC_ma_stage value = ROC_ma_xiao_1_event_stage compare = equals }
-            NOT = { has_country_flag = ROC_ma_timeout_pending }
             check_variable = { var = ROC_ma_right_favor value = 10 compare = greater_than_or_equals }
         }
         custom_effect_tooltip = ROC_ma_xiao_1_a_tt
@@ -818,7 +941,6 @@ country_event = {
                     check_variable = { var = ROC_ce_minister_profile_id value = 5 compare = equals }
                     has_country_flag = ROC_ma_xiao_1_pending
                     check_variable = { var = ROC_ma_stage value = ROC_ma_xiao_1_event_stage compare = equals }
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                     check_variable = { var = ROC_ma_right_favor value = 10 compare = greater_than_or_equals }
                 }
                 clr_country_flag = ROC_ma_xiao_1_pending
@@ -838,7 +960,6 @@ country_event = {
             check_variable = { var = ROC_ce_minister_profile_id value = 5 compare = equals }
             has_country_flag = ROC_ma_xiao_1_pending
             check_variable = { var = ROC_ma_stage value = ROC_ma_xiao_1_event_stage compare = equals }
-            NOT = { has_country_flag = ROC_ma_timeout_pending }
         }
         custom_effect_tooltip = ROC_ma_xiao_1_b_tt
         hidden_effect = {
@@ -848,7 +969,6 @@ country_event = {
                     check_variable = { var = ROC_ce_minister_profile_id value = 5 compare = equals }
                     has_country_flag = ROC_ma_xiao_1_pending
                     check_variable = { var = ROC_ma_stage value = ROC_ma_xiao_1_event_stage compare = equals }
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                 }
                 clr_country_flag = ROC_ma_xiao_1_pending
                 subtract_from_variable = { var = ROC_ma_right_favor value = 5 }
@@ -859,6 +979,21 @@ country_event = {
                 ROC_ce_refresh = yes
             }
         }
+    }
+    option = {
+        name = ROC_ma_story_archive
+        trigger = {
+            NOT = {
+                AND = {
+                    ROC_ma_intervention_live = yes
+                    check_variable = { var = ROC_ce_minister_profile_id value = 5 compare = equals }
+                    has_country_flag = ROC_ma_xiao_1_pending
+                    check_variable = { var = ROC_ma_stage value = ROC_ma_xiao_1_event_stage compare = equals }
+                }
+            }
+        }
+        ai_chance = { factor = 100 }
+        custom_effect_tooltip = ROC_ma_story_archive_tt
     }
 }
 
@@ -874,10 +1009,15 @@ country_event = {
         check_variable = { var = ROC_ce_minister_profile_id value = 5 compare = equals }
         has_country_flag = ROC_ma_xiao_2_pending
         check_variable = { var = ROC_ma_stage value = ROC_ma_xiao_2_event_stage compare = equals }
-        NOT = { has_country_flag = ROC_ma_timeout_pending }
     }
     option = {
         name = ROC_minister_agenda.52.c
+        trigger = {
+            ROC_ma_intervention_live = yes
+            check_variable = { var = ROC_ce_minister_profile_id value = 5 compare = equals }
+            has_country_flag = ROC_ma_xiao_2_pending
+            check_variable = { var = ROC_ma_stage value = ROC_ma_xiao_2_event_stage compare = equals }
+        }
         custom_effect_tooltip = ROC_ma_xiao_2_c_tt
         hidden_effect = {
             if = {
@@ -886,7 +1026,6 @@ country_event = {
                     check_variable = { var = ROC_ce_minister_profile_id value = 5 compare = equals }
                     has_country_flag = ROC_ma_xiao_2_pending
                     check_variable = { var = ROC_ma_stage value = ROC_ma_xiao_2_event_stage compare = equals }
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                 }
                 clr_country_flag = ROC_ma_xiao_2_pending
                 add_to_variable = { var = ROC_ma_right_favor value = 5 }
@@ -903,7 +1042,6 @@ country_event = {
             check_variable = { var = ROC_ce_minister_profile_id value = 5 compare = equals }
             has_country_flag = ROC_ma_xiao_2_pending
             check_variable = { var = ROC_ma_stage value = ROC_ma_xiao_2_event_stage compare = equals }
-            NOT = { has_country_flag = ROC_ma_timeout_pending }
             check_variable = { var = ROC_ma_right_favor value = 10 compare = greater_than_or_equals }
         }
         custom_effect_tooltip = ROC_ma_xiao_2_a_tt
@@ -914,7 +1052,6 @@ country_event = {
                     check_variable = { var = ROC_ce_minister_profile_id value = 5 compare = equals }
                     has_country_flag = ROC_ma_xiao_2_pending
                     check_variable = { var = ROC_ma_stage value = ROC_ma_xiao_2_event_stage compare = equals }
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                     check_variable = { var = ROC_ma_right_favor value = 10 compare = greater_than_or_equals }
                 }
                 clr_country_flag = ROC_ma_xiao_2_pending
@@ -934,7 +1071,6 @@ country_event = {
             check_variable = { var = ROC_ce_minister_profile_id value = 5 compare = equals }
             has_country_flag = ROC_ma_xiao_2_pending
             check_variable = { var = ROC_ma_stage value = ROC_ma_xiao_2_event_stage compare = equals }
-            NOT = { has_country_flag = ROC_ma_timeout_pending }
         }
         custom_effect_tooltip = ROC_ma_xiao_2_b_tt
         hidden_effect = {
@@ -944,7 +1080,6 @@ country_event = {
                     check_variable = { var = ROC_ce_minister_profile_id value = 5 compare = equals }
                     has_country_flag = ROC_ma_xiao_2_pending
                     check_variable = { var = ROC_ma_stage value = ROC_ma_xiao_2_event_stage compare = equals }
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                 }
                 clr_country_flag = ROC_ma_xiao_2_pending
                 subtract_from_variable = { var = ROC_ma_right_favor value = 5 }
@@ -955,5 +1090,20 @@ country_event = {
                 ROC_ce_refresh = yes
             }
         }
+    }
+    option = {
+        name = ROC_ma_story_archive
+        trigger = {
+            NOT = {
+                AND = {
+                    ROC_ma_intervention_live = yes
+                    check_variable = { var = ROC_ce_minister_profile_id value = 5 compare = equals }
+                    has_country_flag = ROC_ma_xiao_2_pending
+                    check_variable = { var = ROC_ma_stage value = ROC_ma_xiao_2_event_stage compare = equals }
+                }
+            }
+        }
+        ai_chance = { factor = 100 }
+        custom_effect_tooltip = ROC_ma_story_archive_tt
     }
 }

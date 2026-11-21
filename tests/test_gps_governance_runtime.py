@@ -5,7 +5,8 @@ engine primitives. Choices, costs, guards, and callbacks are read from the mod.
 This does not claim to emulate the HOI4 engine.
 """
 import unittest
-from test_roc_allied_parties import read_script, one, named_event
+from test_gps_full_content import parse_audit_script
+from test_roc_allied_parties import ROOT, read_script, one, named_event
 from test_roc_economic_council import ScriptState
 
 class GPSState(ScriptState):
@@ -120,8 +121,8 @@ class GovernanceRuntime(unittest.TestCase):
     def test_economic_slot_rejects_parallel_and_cost_is_paid_once(self):
         s=GPSState();s.effect('GPS_gov_start_coal');s.effect('GPS_gov_start_restart')
         self.assertIn('GPS_gov_coal_pending',s.flags);self.assertNotIn('GPS_gov_restart_pending',s.flags)
-        s.option(3,'c');self.assertEqual(s.pp,175)
-        s.option(3,'c',check=False);self.assertEqual(s.pp,175)
+        s.option(3,'c');self.assertEqual(s.pp,185)
+        s.option(3,'c',check=False);self.assertEqual(s.pp,185)
         s.option(4,'a');self.assertIn('GPS_gov_coal_receipt_c',s.flags)
         self.assertNotIn('GPS_gov_economic_busy',s.flags)
         s.effect('GPS_gov_start_restart');self.assertIn('GPS_gov_restart_pending',s.flags)
@@ -207,8 +208,35 @@ class GovernanceRuntime(unittest.TestCase):
                 s=GPSState();s.rail=rail;s.effect('GPS_gov_start_coal');s.option(3,letter)
                 mode='rail' if rail else 'road'
                 self.assertIn(f'GPS_gov_coal_{mode}_{letter}',s.ideas)
-                self.assertEqual(s.pp,175 if letter=='c' else 200)
+                self.assertEqual(s.pp,185 if letter=='c' else 200)
                 before=set(s.ideas);s.option(3,letter,check=False);self.assertEqual(s.ideas,before)
+
+    def test_limited_coal_funding_accepts_exact_cost_and_does_not_debit_a_shortfall(self):
+        event = named_event(read_script('events/GPS.txt'), 'GPS_governance.3')
+        choice = next(v for k, v in event if k == 'option' and one(v, 'name') == 'GPS_governance.3.c')
+        for rail in (True, False):
+            for points in (14.99, 15):
+                with self.subTest(rail=rail, points=points):
+                    state = GPSState()
+                    state.rail = rail
+                    state.pp = points
+                    state.effect('GPS_gov_start_coal')
+                    self.assertEqual(state.passes(one(choice, 'trigger')), points == 15)
+                    state.option(3, 'c', check=False)
+                    self.assertEqual(state.pp, 0 if points == 15 else points)
+
+    def test_coal_restart_and_roster_modify_factory_repair(self):
+        idea_script = parse_audit_script(ROOT / 'common/ideas/GPS_idea.txt')
+        ideas = dict(one(one(idea_script, 'ideas'), 'country'))
+        factory_repairs = {
+            'GPS_gov_coal_rail_a': -.03, 'GPS_gov_coal_rail_b': .05, 'GPS_gov_coal_rail_c': .025,
+            'GPS_gov_coal_road_a': -.015, 'GPS_gov_coal_road_b': .025, 'GPS_gov_coal_road_c': .0125,
+            'GPS_gov_restart_effort_c': .03, 'GPS_gov_repair_effort': .05,
+        }
+        for idea, amount in factory_repairs.items():
+            modifiers = dict(one(ideas[idea], 'modifier'))
+            self.assertEqual(float(modifiers['industry_repair_factor']), amount)
+            self.assertNotIn('repair_speed_factor', modifiers)
     def test_rail_control_loss_removes_only_coal_idea_once(self):
         s=GPSState();s.effect('GPS_gov_start_coal');s.option(3,'b')
         s.ideas.add('GPS_gov_restart_effort_a');s.targets['GPS_gov_restart_target']=s.states[0];s.states[1]['controlled']=False

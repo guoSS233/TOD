@@ -182,6 +182,9 @@ class RocCommitteeGuiContract(unittest.TestCase):
 
         widgets = blocks_named(window, "instantTextboxType")
         self.assertEqual({entries_named(w, "name") for w in widgets}, WIDGETS)
+        frame = blocks_named(window, "containerWindowType")[0]
+        frame_x, frame_y = (int(dict(entries_named(frame, "position"))[key]) for key in ("x", "y"))
+        frame_width, frame_height = (int(dict(entries_named(frame, "size"))[key]) for key in ("width", "height"))
         boxes = []
         for widget in widgets:
             name = entries_named(widget, "name")
@@ -193,7 +196,10 @@ class RocCommitteeGuiContract(unittest.TestCase):
             self.assertLessEqual(width, 400)
             self.assertGreaterEqual(x, 50)
             self.assertLessEqual(x + width, 450)
-            self.assertLessEqual(y + height, int(size["height"]))
+            self.assertGreaterEqual(x - frame_x, 34)
+            self.assertGreaterEqual(y - frame_y, 34)
+            self.assertGreaterEqual(frame_x + frame_width - x - width, 34)
+            self.assertGreaterEqual(frame_y + frame_height - y - height, 30)
             boxes.append((y, y + height, name))
         boxes.sort()
         for a, b in zip(boxes, boxes[1:]):
@@ -249,9 +255,9 @@ class RocCommitteeGuiContract(unittest.TestCase):
         ]), summary_keys["ROC_committee_gui_effect_ended"])
         self.assertIn(("NOT", [("ROC_ma_can_run", "yes")]), summary_keys["ROC_committee_gui_effect_paused"])
         committee_loc, _ = read_loc(COMMITTEE_LOC)
-        self.assertIn("左派提前7日", committee_loc["ROC_committee_gui_effect_ruan"])
-        self.assertIn("共同提前14日", committee_loc["ROC_committee_gui_effect_ruan"])
-        self.assertIn("右派延后21日", committee_loc["ROC_committee_gui_effect_ruan"])
+        self.assertIn("左派提前5日", committee_loc["ROC_committee_gui_effect_ruan"])
+        self.assertIn("共同提前10日", committee_loc["ROC_committee_gui_effect_ruan"])
+        self.assertIn("右派延后15日", committee_loc["ROC_committee_gui_effect_ruan"])
         self.assertIn("议程暂不折算", committee_loc["ROC_committee_gui_effect_paused"])
         self.assertIn("不再折算", committee_loc["ROC_committee_gui_effect_postwar"])
         self.assertEqual(len(ALL_FOCI), 45)

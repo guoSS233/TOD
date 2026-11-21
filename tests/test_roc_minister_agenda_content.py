@@ -352,9 +352,11 @@ class RocMinisterAgendaContentTests(unittest.TestCase):
                         self.assertIn("替换旧部长安排", decision_tooltip)
                         self.assertIn("施政提前21日", decision_tooltip)
                     options = [value for key, value in events[prefix] if key == "option"]
-                    self.assertEqual(len(options), 3)
                     options_by_name = {one(option, "name"): option for option in options}
-                    self.assertEqual(set(options_by_name), {f"{prefix}.{choice}" for choice in "abc"})
+                    self.assertEqual(len(options), 4)
+                    self.assertEqual(set(options_by_name), {
+                        "ROC_ma_story_archive", *(f"{prefix}.{choice}" for choice in "abc"),
+                    })
                     for choice in "abc":
                         effect_key = f"ROC_ma_{slug}_{decision_number}_{choice}_tt"
                         self.assertEqual(one(options_by_name[f"{prefix}.{choice}"], "custom_effect_tooltip"), effect_key)

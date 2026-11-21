@@ -238,33 +238,70 @@ ROC_economic_administration = {
         allowed = { original_tag = ROC }
         priority = 50
         visible = { ROC_ce_administration_active = yes }
-        available = { custom_trigger_tooltip = { tooltip = ROC_ce_negotiation_available_tt hidden_trigger = { has_active_mission = ROC_decision_bop_jingjidahui NOT = { has_country_flag = ROC_econ_conference_pending } NOT = { has_country_flag = ROC_econ_resignation_pending } } } }
+        available = { custom_trigger_tooltip = { tooltip = ROC_ce_negotiation_available_tt hidden_trigger = { ROC_ce_minister_can_act = yes } } }
         cost = 25
         days_re_enable = 90
         ai_will_do = { factor = 1 }
-        complete_effect = { custom_effect_tooltip = ROC_ce_budget_negotiation_tt hidden_effect = { ROC_ce_initialize = yes add_to_variable = { var = ROC_ma_center_favor value = 10 } add_to_variable = { var = ROC_ma_left_favor value = 10 } subtract_from_variable = { var = ROC_ce_pressure value = 5 } ROC_ce_refresh = yes } }
+        complete_effect = {
+            custom_effect_tooltip = ROC_ce_budget_negotiation_tt
+            hidden_effect = {
+                if = {
+                    limit = { ROC_ce_minister_can_act = yes }
+                    ROC_ce_initialize = yes
+                    add_to_variable = { var = ROC_ma_center_favor value = 10 }
+                    add_to_variable = { var = ROC_ma_left_favor value = 10 }
+                    subtract_from_variable = { var = ROC_ce_pressure value = 5 }
+                    ROC_ce_refresh = yes
+                }
+            }
+        }
     }
     ROC_ce_personnel_negotiation = {
         icon = GFX_decision_generic_political_discourse
         allowed = { original_tag = ROC }
         priority = 50
         visible = { ROC_ce_administration_active = yes }
-        available = { custom_trigger_tooltip = { tooltip = ROC_ce_negotiation_available_tt hidden_trigger = { has_active_mission = ROC_decision_bop_jingjidahui NOT = { has_country_flag = ROC_econ_conference_pending } NOT = { has_country_flag = ROC_econ_resignation_pending } } } }
+        available = { custom_trigger_tooltip = { tooltip = ROC_ce_negotiation_available_tt hidden_trigger = { ROC_ce_minister_can_act = yes } } }
         cost = 20
         days_re_enable = 90
         ai_will_do = { factor = 1 }
-        complete_effect = { custom_effect_tooltip = ROC_ce_personnel_negotiation_tt hidden_effect = { ROC_ce_initialize = yes add_to_variable = { var = ROC_ma_left_favor value = 15 } subtract_from_variable = { var = ROC_ma_center_favor value = 5 } if = { limit = { ROC_ce_current_project = yes } add_to_variable = { var = ROC_ce_delay_days value = 5 } } ROC_ce_refresh = yes } }
+        complete_effect = {
+            custom_effect_tooltip = ROC_ce_personnel_negotiation_tt
+            hidden_effect = {
+                if = {
+                    limit = { ROC_ce_minister_can_act = yes }
+                    ROC_ce_initialize = yes
+                    add_to_variable = { var = ROC_ma_left_favor value = 15 }
+                    subtract_from_variable = { var = ROC_ma_center_favor value = 5 }
+                    if = {
+                        limit = { ROC_ce_current_project = yes }
+                        add_to_variable = { var = ROC_ce_delay_days value = 5 }
+                    }
+                    ROC_ce_refresh = yes
+                }
+            }
+        }
     }
     ROC_ce_policy_negotiation = {
         icon = GFX_decision_generic_political_discourse
         allowed = { original_tag = ROC }
         priority = 50
         visible = { ROC_ce_administration_active = yes }
-        available = { custom_trigger_tooltip = { tooltip = ROC_ce_negotiation_available_tt hidden_trigger = { has_active_mission = ROC_decision_bop_jingjidahui NOT = { has_country_flag = ROC_econ_conference_pending } NOT = { has_country_flag = ROC_econ_resignation_pending } } } }
+        available = { custom_trigger_tooltip = { tooltip = ROC_ce_negotiation_available_tt hidden_trigger = { ROC_ce_minister_can_act = yes } } }
         cost = 20
         days_re_enable = 90
         ai_will_do = { factor = 1 }
-        complete_effect = { custom_effect_tooltip = ROC_ce_policy_negotiation_tt hidden_effect = { ROC_ce_initialize = yes add_to_variable = { var = ROC_ma_right_favor value = 15 } add_to_variable = { var = ROC_ma_left_favor value = 5 } subtract_from_variable = { var = ROC_ma_left_favor value = 5 } ROC_ce_refresh = yes } }
+        complete_effect = {
+            custom_effect_tooltip = ROC_ce_policy_negotiation_tt
+            hidden_effect = {
+                if = {
+                    limit = { ROC_ce_minister_can_act = yes }
+                    ROC_ce_initialize = yes
+                    add_to_variable = { var = ROC_ma_right_favor value = 15 }
+                    ROC_ce_refresh = yes
+                }
+            }
+        }
     }
 }
 
@@ -304,7 +341,7 @@ ROC_economic_administration = {  #中央经济办理
 			cancel_if_not_visible = no
 			available = {
 				custom_trigger_tooltip = { tooltip = ROC_ma_focus_unlocked_tt hidden_trigger = { ROC_ma_current_left_fcsyqy = yes } }
-				custom_trigger_tooltip = { tooltip = ROC_ce_administration_active_tt hidden_trigger = { ROC_ce_administration_active = yes } }
+				custom_trigger_tooltip = { tooltip = ROC_ce_negotiation_available_tt hidden_trigger = { ROC_ce_minister_can_act = yes } }
 
 				custom_trigger_tooltip = { tooltip = ROC_econ_policy_busy_tt hidden_trigger = { ROC_econ_policy_free = yes } }
 			}
@@ -341,7 +378,7 @@ ROC_economic_administration = {  #中央经济办理
 			cancel_if_not_visible = no
 			available = {
 				custom_trigger_tooltip = { tooltip = ROC_ma_focus_unlocked_tt hidden_trigger = { ROC_ma_current_left_jqmysc = yes } }
-				custom_trigger_tooltip = { tooltip = ROC_ce_administration_active_tt hidden_trigger = { ROC_ce_administration_active = yes } }
+				custom_trigger_tooltip = { tooltip = ROC_ce_negotiation_available_tt hidden_trigger = { ROC_ce_minister_can_act = yes } }
 
 				custom_trigger_tooltip = { tooltip = ROC_econ_policy_busy_tt hidden_trigger = { ROC_econ_policy_free = yes } }
 			}
@@ -379,7 +416,7 @@ ROC_economic_administration = {  #中央经济办理
 			cancel_if_not_visible = no
 			available = {
 				custom_trigger_tooltip = { tooltip = ROC_ma_focus_unlocked_tt hidden_trigger = { ROC_ma_current_left_clgq = yes } }
-				custom_trigger_tooltip = { tooltip = ROC_ce_administration_active_tt hidden_trigger = { ROC_ce_administration_active = yes } }
+				custom_trigger_tooltip = { tooltip = ROC_ce_negotiation_available_tt hidden_trigger = { ROC_ce_minister_can_act = yes } }
 
 
 				custom_trigger_tooltip = { tooltip = ROC_econ_policy_busy_tt hidden_trigger = { ROC_econ_policy_free = yes } }
@@ -395,7 +432,7 @@ ROC_economic_administration = {  #中央经济办理
 				custom_effect_tooltip = ROC_ma_adopt_private_management_tt
 				hidden_effect = {
 					if = {
-						limit = { ROC_ma_current_left_clgq = yes }
+						limit = { ROC_ce_minister_can_act = yes ROC_ma_current_left_clgq = yes }
 						ROC_ma_policy_adopt_private_management = yes
 					}
 				}
@@ -427,7 +464,7 @@ ROC_economic_administration = {  #中央经济办理
 			cancel_if_not_visible = no
 			available = {
 				custom_trigger_tooltip = { tooltip = ROC_ma_focus_unlocked_tt hidden_trigger = { ROC_ma_current_right_qhgh = yes } }
-				custom_trigger_tooltip = { tooltip = ROC_ce_administration_active_tt hidden_trigger = { ROC_ce_administration_active = yes } }
+				custom_trigger_tooltip = { tooltip = ROC_ce_negotiation_available_tt hidden_trigger = { ROC_ce_minister_can_act = yes } }
 
 				custom_trigger_tooltip = { tooltip = ROC_econ_policy_busy_tt hidden_trigger = { ROC_econ_policy_free = yes } }
 			}
@@ -465,7 +502,7 @@ ROC_economic_administration = {  #中央经济办理
 			cancel_if_not_visible = no
 			available = {
 				custom_trigger_tooltip = { tooltip = ROC_ma_focus_unlocked_tt hidden_trigger = { ROC_ma_current_right_ssjm = yes } }
-				custom_trigger_tooltip = { tooltip = ROC_ce_administration_active_tt hidden_trigger = { ROC_ce_administration_active = yes } }
+				custom_trigger_tooltip = { tooltip = ROC_ce_negotiation_available_tt hidden_trigger = { ROC_ce_minister_can_act = yes } }
 
 				custom_trigger_tooltip = { tooltip = ROC_econ_policy_busy_tt hidden_trigger = { ROC_econ_policy_free = yes } }
 			}
@@ -503,7 +540,7 @@ ROC_economic_administration = {  #中央经济办理
 			cancel_if_not_visible = no
 			available = {
 				custom_trigger_tooltip = { tooltip = ROC_ma_focus_unlocked_tt hidden_trigger = { ROC_ma_current_right_sqgyh = yes } }
-				custom_trigger_tooltip = { tooltip = ROC_ce_administration_active_tt hidden_trigger = { ROC_ce_administration_active = yes } }
+				custom_trigger_tooltip = { tooltip = ROC_ce_negotiation_available_tt hidden_trigger = { ROC_ce_minister_can_act = yes } }
 
 
 				custom_trigger_tooltip = { tooltip = ROC_econ_policy_busy_tt hidden_trigger = { ROC_econ_policy_free = yes } }
@@ -519,7 +556,7 @@ ROC_economic_administration = {  #中央经济办理
 				custom_effect_tooltip = ROC_ma_adopt_public_holding_tt
 				hidden_effect = {
 					if = {
-						limit = { ROC_ma_current_right_sqgyh = yes }
+						limit = { ROC_ce_minister_can_act = yes ROC_ma_current_right_sqgyh = yes }
 						ROC_ma_policy_adopt_public_holding = yes
 					}
 				}
@@ -2292,9 +2329,8 @@ ROC_economic_administration = {
             custom_trigger_tooltip = {
                 tooltip = ROC_ma_decision_available_tt
                 hidden_trigger = {
-                    ROC_ma_can_run = yes
+                    ROC_ma_intervention_live = yes
                     ROC_ma_current_yu_1 = yes
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                 }
             }
         }
@@ -2308,9 +2344,8 @@ ROC_economic_administration = {
             hidden_effect = {
                 if = {
                     limit = {
-                        ROC_ma_can_run = yes
+                        ROC_ma_intervention_live = yes
                         ROC_ma_current_yu_1 = yes
-                        NOT = { has_country_flag = ROC_ma_timeout_pending }
                     }
                     ROC_ma_select_yu_policy = yes
                     set_variable = { ROC_ma_day_credit = 14 }
@@ -2332,9 +2367,8 @@ ROC_economic_administration = {
             custom_trigger_tooltip = {
                 tooltip = ROC_ma_decision_available_tt
                 hidden_trigger = {
-                    ROC_ma_can_run = yes
+                    ROC_ma_intervention_live = yes
                     ROC_ma_current_yu_step2 = yes
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                 }
             }
         }
@@ -2347,9 +2381,8 @@ ROC_economic_administration = {
             custom_effect_tooltip = ROC_ma_yu_2_decision_tt
             if = {
                 limit = {
-                    ROC_ma_can_run = yes
+                    ROC_ma_intervention_live = yes
                     ROC_ma_current_yu_step2 = yes
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                 }
                 custom_effect_tooltip = ROC_ma_adopt_cooperative_procurement_tt
                 hidden_effect = { ROC_ma_policy_adopt_cooperative_procurement = yes }
@@ -2357,9 +2390,8 @@ ROC_economic_administration = {
             hidden_effect = {
                 if = {
                     limit = {
-                        ROC_ma_can_run = yes
+                        ROC_ma_intervention_live = yes
                         ROC_ma_current_yu_step2 = yes
-                        NOT = { has_country_flag = ROC_ma_timeout_pending }
                     }
                     ROC_ma_select_yu_policy = yes
                     set_variable = { ROC_ma_day_credit = 21 }
@@ -2381,9 +2413,8 @@ ROC_economic_administration = {
             custom_trigger_tooltip = {
                 tooltip = ROC_ma_decision_available_tt
                 hidden_trigger = {
-                    ROC_ma_can_run = yes
+                    ROC_ma_intervention_live = yes
                     ROC_ma_current_yan_1 = yes
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                 }
             }
         }
@@ -2397,9 +2428,8 @@ ROC_economic_administration = {
             hidden_effect = {
                 if = {
                     limit = {
-                        ROC_ma_can_run = yes
+                        ROC_ma_intervention_live = yes
                         ROC_ma_current_yan_1 = yes
-                        NOT = { has_country_flag = ROC_ma_timeout_pending }
                     }
                     ROC_ma_select_yan_policy = yes
                     set_variable = { ROC_ma_day_credit = 14 }
@@ -2421,9 +2451,8 @@ ROC_economic_administration = {
             custom_trigger_tooltip = {
                 tooltip = ROC_ma_decision_available_tt
                 hidden_trigger = {
-                    ROC_ma_can_run = yes
+                    ROC_ma_intervention_live = yes
                     ROC_ma_current_yan_step2 = yes
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                 }
             }
         }
@@ -2437,9 +2466,8 @@ ROC_economic_administration = {
             hidden_effect = {
                 if = {
                     limit = {
-                        ROC_ma_can_run = yes
+                        ROC_ma_intervention_live = yes
                         ROC_ma_current_yan_step2 = yes
-                        NOT = { has_country_flag = ROC_ma_timeout_pending }
                     }
                     ROC_ma_select_yan_policy = yes
                     set_variable = { ROC_ma_day_credit = 21 }
@@ -2461,9 +2489,8 @@ ROC_economic_administration = {
             custom_trigger_tooltip = {
                 tooltip = ROC_ma_decision_available_tt
                 hidden_trigger = {
-                    ROC_ma_can_run = yes
+                    ROC_ma_intervention_live = yes
                     ROC_ma_current_ruan_1 = yes
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                 }
             }
         }
@@ -2477,9 +2504,8 @@ ROC_economic_administration = {
             hidden_effect = {
                 if = {
                     limit = {
-                        ROC_ma_can_run = yes
+                        ROC_ma_intervention_live = yes
                         ROC_ma_current_ruan_1 = yes
-                        NOT = { has_country_flag = ROC_ma_timeout_pending }
                     }
                     ROC_ma_select_ruan_policy = yes
                     set_variable = { ROC_ma_day_credit = 14 }
@@ -2501,9 +2527,8 @@ ROC_economic_administration = {
             custom_trigger_tooltip = {
                 tooltip = ROC_ma_decision_available_tt
                 hidden_trigger = {
-                    ROC_ma_can_run = yes
+                    ROC_ma_intervention_live = yes
                     ROC_ma_current_ruan_step2 = yes
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                 }
             }
         }
@@ -2517,9 +2542,8 @@ ROC_economic_administration = {
             hidden_effect = {
                 if = {
                     limit = {
-                        ROC_ma_can_run = yes
+                        ROC_ma_intervention_live = yes
                         ROC_ma_current_ruan_step2 = yes
-                        NOT = { has_country_flag = ROC_ma_timeout_pending }
                     }
                     ROC_ma_select_ruan_policy = yes
                     set_variable = { ROC_ma_day_credit = 21 }
@@ -2541,9 +2565,8 @@ ROC_economic_administration = {
             custom_trigger_tooltip = {
                 tooltip = ROC_ma_decision_available_tt
                 hidden_trigger = {
-                    ROC_ma_can_run = yes
+                    ROC_ma_intervention_live = yes
                     ROC_ma_current_chen_1 = yes
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                 }
             }
         }
@@ -2557,9 +2580,8 @@ ROC_economic_administration = {
             hidden_effect = {
                 if = {
                     limit = {
-                        ROC_ma_can_run = yes
+                        ROC_ma_intervention_live = yes
                         ROC_ma_current_chen_1 = yes
-                        NOT = { has_country_flag = ROC_ma_timeout_pending }
                     }
                     ROC_ma_select_chen_policy = yes
                     set_variable = { ROC_ma_day_credit = 14 }
@@ -2581,9 +2603,8 @@ ROC_economic_administration = {
             custom_trigger_tooltip = {
                 tooltip = ROC_ma_decision_available_tt
                 hidden_trigger = {
-                    ROC_ma_can_run = yes
+                    ROC_ma_intervention_live = yes
                     ROC_ma_current_chen_step2 = yes
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                 }
             }
         }
@@ -2597,9 +2618,8 @@ ROC_economic_administration = {
             hidden_effect = {
                 if = {
                     limit = {
-                        ROC_ma_can_run = yes
+                        ROC_ma_intervention_live = yes
                         ROC_ma_current_chen_step2 = yes
-                        NOT = { has_country_flag = ROC_ma_timeout_pending }
                     }
                     ROC_ma_select_chen_policy = yes
                     set_variable = { ROC_ma_day_credit = 21 }
@@ -2621,9 +2641,8 @@ ROC_economic_administration = {
             custom_trigger_tooltip = {
                 tooltip = ROC_ma_decision_available_tt
                 hidden_trigger = {
-                    ROC_ma_can_run = yes
+                    ROC_ma_intervention_live = yes
                     ROC_ma_current_xiao_1 = yes
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                 }
             }
         }
@@ -2637,9 +2656,8 @@ ROC_economic_administration = {
             hidden_effect = {
                 if = {
                     limit = {
-                        ROC_ma_can_run = yes
+                        ROC_ma_intervention_live = yes
                         ROC_ma_current_xiao_1 = yes
-                        NOT = { has_country_flag = ROC_ma_timeout_pending }
                     }
                     ROC_ma_select_xiao_policy = yes
                     set_variable = { ROC_ma_day_credit = 14 }
@@ -2661,9 +2679,8 @@ ROC_economic_administration = {
             custom_trigger_tooltip = {
                 tooltip = ROC_ma_decision_available_tt
                 hidden_trigger = {
-                    ROC_ma_can_run = yes
+                    ROC_ma_intervention_live = yes
                     ROC_ma_current_xiao_step2 = yes
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                 }
             }
         }
@@ -2676,9 +2693,8 @@ ROC_economic_administration = {
             custom_effect_tooltip = ROC_ma_xiao_2_decision_tt
             if = {
                 limit = {
-                    ROC_ma_can_run = yes
+                    ROC_ma_intervention_live = yes
                     ROC_ma_current_xiao_step2 = yes
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                 }
                 custom_effect_tooltip = ROC_ma_adopt_market_distribution_tt
                 hidden_effect = { ROC_ma_policy_adopt_market_distribution = yes }
@@ -2686,9 +2702,8 @@ ROC_economic_administration = {
             hidden_effect = {
                 if = {
                     limit = {
-                        ROC_ma_can_run = yes
+                        ROC_ma_intervention_live = yes
                         ROC_ma_current_xiao_step2 = yes
-                        NOT = { has_country_flag = ROC_ma_timeout_pending }
                     }
                     ROC_ma_select_xiao_policy = yes
                     set_variable = { ROC_ma_day_credit = 21 }
@@ -2710,9 +2725,8 @@ ROC_economic_administration = {
             custom_trigger_tooltip = {
                 tooltip = ROC_ma_adopt_agriculture_available_tt
                 hidden_trigger = {
-                    ROC_ma_can_run = yes
+                    ROC_ma_intervention_live = yes
                     ROC_ma_current_agriculture_collectivized = yes
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                     NOT = { has_idea = ROC_ma_policy_agriculture_collectivized }
                 }
             }
@@ -2725,9 +2739,8 @@ ROC_economic_administration = {
         complete_effect = {
             if = {
                 limit = {
-                    ROC_ma_can_run = yes
+                    ROC_ma_intervention_live = yes
                     ROC_ma_current_agriculture_collectivized = yes
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                     NOT = { has_idea = ROC_ma_policy_agriculture_collectivized }
                 }
                 custom_effect_tooltip = ROC_ma_adopt_agriculture_collectivized_tt
@@ -2745,9 +2758,8 @@ ROC_economic_administration = {
             custom_trigger_tooltip = {
                 tooltip = ROC_ma_adopt_agriculture_available_tt
                 hidden_trigger = {
-                    ROC_ma_can_run = yes
+                    ROC_ma_intervention_live = yes
                     ROC_ma_current_agriculture_household = yes
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                     NOT = { has_idea = ROC_ma_policy_agriculture_household }
                 }
             }
@@ -2760,9 +2772,8 @@ ROC_economic_administration = {
         complete_effect = {
             if = {
                 limit = {
-                    ROC_ma_can_run = yes
+                    ROC_ma_intervention_live = yes
                     ROC_ma_current_agriculture_household = yes
-                    NOT = { has_country_flag = ROC_ma_timeout_pending }
                     NOT = { has_idea = ROC_ma_policy_agriculture_household }
                 }
                 custom_effect_tooltip = ROC_ma_adopt_agriculture_household_tt

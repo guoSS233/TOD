@@ -244,6 +244,74 @@ class ReportedGpsEvents(unittest.TestCase):
         state.run(migration)
         self.assertAlmostEqual(state.vars["GPS_fengzhaojiaofei"], .2)
 
+    def test_reconstruction_grants_only_the_earned_extension_after_native_expiry(self):
+        class ReconstructionState(GPSState):
+            def __init__(self):
+                super().__init__()
+                self.terms = []
+
+            def run(self, block):
+                for key, value in block:
+                    if key == "add_dynamic_modifier":
+                        self.terms.append(self.number(one(value, "days")))
+                        self.dynamic_modifiers.add(one(value, "modifier"))
+                    else:
+                        super().run([(key, value)])
+
+        def complete(state, focus):
+            state.focuses.add(focus)
+            state.run(focus_reward(focus))
+
+        focus = "GPS_huifuzhanzhengchuangshang"
+        modifier = "GPS_zhanhouchongjian"
+        clock = "GPS_zhanhouchongjian_shijian"
+        daily = one(one(one(read_script("common/on_actions/GPS_on_actions.txt"), "on_actions"), "on_daily"), "effect")
+        for labor in ("GPS_goujianxingongxie", "GPS_qianghualaodongjilv"):
+            with self.subTest(labor=labor):
+                state = ReconstructionState()
+                complete(state, focus)
+                for project in (labor, "GPS_xiufugongchang", "GPS_wanshanjijian"):
+                    complete(state, project)
+                self.assertEqual(state.terms, [365])
+                self.assertEqual(state.vars[clock], 635)
+                state.dynamic_modifiers.remove(modifier)
+                state.run(daily)
+                self.assertEqual(state.terms, [365, 270])
+                self.assertEqual(state.vars[clock], 365)
+                state.dynamic_modifiers.remove(modifier)
+                state.run(daily)
+                self.assertEqual(state.terms, [365, 270])
+
+        state = ReconstructionState()
+        state.focuses.update((focus, "GPS_xiufugongchang", "GPS_goujianxingongxie"))
+        state.terms = [365]
+        state.dynamic_modifiers.add(modifier)
+        state.vars[clock] = 365 + 2 * 180
+        state.run(daily)
+        self.assertEqual(state.terms, [365])
+        self.assertEqual(state.vars[clock], 725)
+        state.dynamic_modifiers.remove(modifier)
+        state.run(daily)
+        self.assertEqual(state.terms, [365, 360])
+        state.dynamic_modifiers.remove(modifier)
+        complete(state, "GPS_wanshanjijian")
+        self.assertEqual(state.terms, [365, 360, 90])
+
+    def test_old_uprising_rewards_can_be_identified_only_before_the_first_victory(self):
+        actions = one(read_script("common/on_actions/GPS_on_actions.txt"), "on_actions")
+        scope = one(one(one(one(actions, "on_daily"), "effect"), "if"), "GPS")
+        migration = next(b for k, b in scope if k == "if" and ("country_exists", "SRC") in one(b, "limit"))
+        for alive, declared, expected in ((True, False, True), (False, False, False), (True, True, False)):
+            state = GPSState()
+            state.foreign = {"SRC": {"exists": alive}}
+            state.flags.add("GPS_liaoyangqiyi")
+            if declared:
+                state.flags.add("GPS_pingluanshengli")
+            state.focuses.add("GPS_fangshouyibo")
+            state.run([("if", migration)])
+            self.assertEqual("GPS_fangshouyibo_victory_pending" in state.flags, expected)
+            self.assertNotIn("GPS_zhuijiaochifei_victory_pending", state.flags)
+
     def test_factory_tooltip_describes_existing_dynamic_modifier_reward(self):
         loc = read("localisation/simp_chinese/TOD_GPS_l_simp_chinese.yml")
         key = "GPS_minyonggongchangjunyonghua_xiaoguo"

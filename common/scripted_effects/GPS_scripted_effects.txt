@@ -775,3 +775,37 @@ GPS_gov_restore_national_policies = {
 		}
 	}
 }
+
+# The first 365 days already belong to the native modifier. Later focus days
+# are credits: deliver them after its native term, including on older saves.
+GPS_renew_reconstruction = {
+    if = {
+        limit = {
+            has_completed_focus = GPS_huifuzhanzhengchuangshang
+            check_variable = { GPS_zhanhouchongjian_shijian > 365 }
+            NOT = { has_dynamic_modifier = { modifier = GPS_zhanhouchongjian } }
+        }
+        subtract_from_variable = { var = GPS_zhanhouchongjian_shijian value = 365 }
+        add_dynamic_modifier = { modifier = GPS_zhanhouchongjian days = GPS_zhanhouchongjian_shijian }
+        set_variable = { GPS_zhanhouchongjian_shijian = 365 }
+    }
+}
+
+# Each pending receipt awards one research slot. Old wars still in progress can recover a receipt.
+GPS_deliver_victory_rewards = {
+    if = {
+        limit = { NOT = { country_exists = SRC } }
+        if = {
+            limit = { has_country_flag = GPS_zhuijiaochifei_victory_pending }
+            hidden_effect = { clr_country_flag = GPS_zhuijiaochifei_victory_pending set_country_flag = GPS_zhuijiaochifei_victory_paid }
+            add_research_slot = 1
+        }
+        if = {
+            limit = { has_country_flag = GPS_fangshouyibo_victory_pending }
+            hidden_effect = { clr_country_flag = GPS_fangshouyibo_victory_pending set_country_flag = GPS_fangshouyibo_victory_paid }
+            add_research_slot = 1
+            remove_dynamic_modifier = { modifier = GPS_fengyupiaodang }
+            add_ideas = GPS_junzhengtuanjie
+        }
+    }
+}

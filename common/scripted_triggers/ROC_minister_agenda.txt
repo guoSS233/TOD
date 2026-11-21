@@ -20,6 +20,8 @@ ROC_ma_show_stage_progress = {
 # Do not accept a decision while either native clock is waiting for its timeout callback.
 ROC_ma_intervention_live = {
     ROC_ma_can_run = yes
+    NOT = { has_country_flag = ROC_ma_timeout_pending }
+    check_variable = { var = ROC_ma_clock_owner value = ROC_ce_minister_profile_id compare = equals }
     check_variable = { days_mission_timeout@ROC_decision_bop_jingjidahui > 0 }
     OR = {
         AND = {

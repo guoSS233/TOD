@@ -3,6 +3,7 @@ ROC_ce_administration_active = {
     OR = {
         ROC_has_gaizaojingjidezhunbei = yes
         has_country_flag = ROC_ce_survey_done
+        has_country_flag = ROC_pw_economic_office_open
     }
 }
 ROC_ce_industry_target = {
@@ -21,10 +22,14 @@ ROC_ce_term_running = {
     check_variable = { days_mission_timeout@ROC_decision_bop_jingjidahui > 0 }
     NOT = { has_country_flag = ROC_econ_conference_pending }
 }
-ROC_ce_can_start = {
+ROC_ce_minister_can_act = {
     ROC_ce_term_running = yes
-    has_country_flag = ROC_ce_program_done
     NOT = { has_country_flag = ROC_econ_resignation_pending }
+}
+
+ROC_ce_can_start = {
+    ROC_ce_minister_can_act = yes
+    has_country_flag = ROC_ce_program_done
     check_variable = { var = ROC_ce_project_id value = 0 compare = equals }
 }
 ROC_ce_current_project = {
@@ -32,9 +37,8 @@ ROC_ce_current_project = {
     check_variable = { var = ROC_ce_project_id value = 0 compare = greater_than }
 }
 ROC_ce_project_running = {
-    ROC_ce_term_running = yes
+    ROC_ce_minister_can_act = yes
     check_variable = { ROC_ce_project_id > 0 }
-    NOT = { has_country_flag = ROC_econ_resignation_pending }
 }
 ROC_ce_accountability_ready = {
     ROC_ce_term_running = yes

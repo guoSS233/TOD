@@ -2,7 +2,7 @@
 import unittest
 import test_roc_legislation as legislation
 from test_roc_economic_council import ScriptState
-from test_roc_allied_parties import read_script, one, ROOT, named_event
+from test_roc_allied_parties import read_event, read_script, one, ROOT, named_event
 
 
 class CommitteeState(ScriptState):
@@ -708,6 +708,96 @@ class CommitteeSeparation(unittest.TestCase):
         s.focuses.update({'gemingtongyizhanxian', 'qianghuazhengzhituanjie'})
         self.run_effect(s, 'ROC_committee_refresh_progress')
         self.assertEqual(s.vars['ROC_committee_leading_side'], 0)
+
+    def test_legacy_pressure_and_spirits_retire_once(self):
+        legacy = {'ROC_VAR_zuoyi_base': .58, 'ROC_VAR_youyi_base': .37,
+                  'ROC_VAR_loc_youyi': 99, 'ROC_dynamic_modifier_research': .1}
+        for saved_pressure, expected in ((None, 58), (0, 0), (29, 29)):
+            with self.subTest(saved_pressure=saved_pressure):
+                s = CommitteeState(self.effects, **legacy)
+                s.ideas.add('ROC_idea_jijindu')
+                s.dynamic_modifiers.update({'ROC_dynamic_modifier_youyibuman', 'ROC_dynamic_modifier_zuoyibuman'})
+                if saved_pressure is not None:
+                    s.vars['ROC_committee_radicalization'] = saved_pressure
+                self.run_effect(s, 'ROC_committee_daily')
+                self.assertAlmostEqual(s.vars['ROC_committee_radicalization'], expected)
+                self.assertTrue(legacy.keys().isdisjoint(s.vars))
+                self.assertNotIn('ROC_idea_jijindu', s.ideas)
+                self.assertEqual(s.dynamic_modifiers, set())
+                s.vars['ROC_committee_radicalization'] = 31
+                self.run_effect(s, 'ROC_committee_daily')
+                self.assertEqual(s.vars['ROC_committee_radicalization'], 31)
+
+    def test_legacy_choices_change_the_value_that_triggers_current_leader_objections(self):
+        s = CommitteeState(self.effects, ROC_committee_radicalization=20)
+        s.focuses.update({'youyilianmeng', 'ziyoudatongmeng'})
+        self.run_effect(s, 'ROC_committee_daily')
+
+        def choose(event_id, letter):
+            event = read_event(f'ROC_pingheng.{event_id}')
+            option = next(block for key, block in event if key == 'option' and
+                          one(block, 'name') == f'ROC_pingheng.{event_id}.{letter}')
+            s.run([(key, value) for key, value in option if key not in ('trigger', 'name')])
+
+        choose(8, 'a')
+        self.assertEqual(s.vars['ROC_committee_radicalization'], 15)
+        choose(21, 'a')
+        self.assertEqual(s.vars['ROC_committee_radicalization'], 10)
+        choose(27, 'a')
+        self.assertEqual(s.vars['ROC_committee_radicalization'], 8)
+        for event_id in (10, 22):
+            choose(event_id, 'b')
+        self.assertEqual(s.vars['ROC_committee_radicalization'], 24)
+        self.run_effect(s, 'ROC_committee_weekly')
+        self.assertEqual(s.vars['ROC_committee_radicalization'], 26)
+        self.assertEqual(s.vars['ROC_committee_objection_target'], 3)
+
+    def test_terminal_choices_freeze_after_entering_postwar(self):
+        s = CommitteeState(self.effects, ROC_committee_radicalization=60)
+        s.focuses.add('jingchenghezuo')
+        self.run_effect(s, 'ROC_committee_reaction_calm_10')
+        self.assertEqual(s.vars['ROC_committee_radicalization'], 50)
+        s.flags.add('ROC_postwar_active')
+        self.run_effect(s, 'ROC_committee_reaction_max')
+        self.assertEqual(s.vars['ROC_committee_radicalization'], 50)
+
+    def test_historical_event_choices_all_use_existing_localization(self):
+        from test_sichuan_red_opportunity import parse_localization
+        rules, _ = parse_localization((ROOT / 'localisation/simp_chinese/TOD_ROC_l_simp_chinese.yml').read_bytes())
+        for event_id in range(1, 55):
+            event = read_event(f'ROC_pingheng.{event_id}')
+            self.assertIn(one(event, 'title'), rules)
+            self.assertIn(one(event, 'desc'), rules)
+            for key, option in event:
+                if key == 'option':
+                    self.assertIn(one(option, 'name'), rules)
+        self.assertEqual(rules['ROC_pingheng.26.a'], '何以至此？')
+
+    def test_overview_only_displays_pressure_after_foundation_and_tracks_pending_target(self):
+        definitions = read_script('common/scripted_localisation/ROC_scripted_localisation.txt')
+
+        def displayed(state, name):
+            definition = next(block for key, block in definitions if key == 'defined_text' and
+                              one(block, 'name') == name)
+            return next(one(block, 'localization_key') for key, block in definition if key == 'text' and
+                        state.passes(one(block, 'trigger')))
+
+        s = CommitteeState(self.effects)
+        s.focuses.clear()
+        self.run_effect(s, 'ROC_committee_daily')
+        self.assertEqual(displayed(s, 'ROC_committee_radicalization_text'), 'ROC_committee_gui_radicalization_not_established')
+        s.focuses.add('gemingweiyuanhui')
+        self.run_effect(s, 'ROC_committee_daily')
+        self.assertEqual(s.vars['ROC_committee_radicalization'], 0)
+        self.assertEqual(displayed(s, 'ROC_committee_radicalization_text'), 'ROC_committee_gui_radicalization_value')
+
+        s.vars['ROC_committee_leading_side'] = 1
+        self.run_effect(s, 'ROC_committee_open_objection')
+        s.vars['ROC_committee_leading_side'] = 3
+        self.assertEqual(displayed(s, 'ROC_committee_opposition_target_text'), 'ROC_committee_gui_target_pending')
+        self.assertEqual(displayed(s, 'ROC_committee_objection_target_name'), 'ROC_committee_gui_target_left')
+        self.run_effect(s, 'ROC_committee_delay_21')
+        self.assertEqual(displayed(s, 'ROC_committee_opposition_target_text'), 'ROC_committee_gui_target_right')
 
     def test_manually_completed_agenda_advances_without_resetting_countdown_or_bonus(self):
         s = CommitteeState(self.effects)

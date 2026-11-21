@@ -281,7 +281,8 @@ defined_text = {
 
 defined_text = {
     name = ROC_committee_radicalization_text
-    text = { trigger = { has_country_flag = ROC_committee_initialized } localization_key = ROC_committee_gui_radicalization_value }
+    text = { trigger = { NOT = { ROC_has_gemingweiyuanhui = yes } } localization_key = ROC_committee_gui_radicalization_not_established }
+    text = { trigger = { has_variable = ROC_committee_radicalization } localization_key = ROC_committee_gui_radicalization_value }
     text = { trigger = { always = yes } localization_key = ROC_committee_gui_radicalization_initializing }
 }
 
@@ -304,6 +305,7 @@ defined_text = {
     text = { trigger = { OR = { ROC_has_jixugeming = yes ROC_has_jingchenghezuo = yes ROC_has_lunliuzuozhuang = yes } } localization_key = ROC_committee_gui_target_ended }
     text = { trigger = { NOT = { ROC_has_gemingweiyuanhui = yes } } localization_key = ROC_committee_gui_target_not_established }
     text = { trigger = { NOT = { has_country_flag = ROC_committee_initialized } } localization_key = ROC_committee_gui_target_initializing }
+    text = { trigger = { ROC_committee_objection_valid = yes } localization_key = ROC_committee_gui_target_pending }
     text = { trigger = { check_variable = { ROC_committee_leading_side = 1 } } localization_key = ROC_committee_gui_target_left }
     text = { trigger = { check_variable = { ROC_committee_leading_side = 2 } } localization_key = ROC_committee_gui_target_center }
     text = { trigger = { check_variable = { ROC_committee_leading_side = 3 } } localization_key = ROC_committee_gui_target_right }
@@ -918,6 +920,78 @@ defined_text = {
         trigger = { always = yes }
         localization_key = ROC_legislation_chen_partner_industry
     }
+}
+
+defined_text = {
+    name = ROC_ce_visible_decision_1
+    text = { trigger = { ROC_ma_current_yu_1 = yes } localization_key = ROC_ma_yu_1_decision }
+    text = { trigger = { ROC_ma_current_yan_1 = yes } localization_key = ROC_ma_yan_1_decision }
+    text = { trigger = { ROC_ma_current_ruan_1 = yes } localization_key = ROC_ma_ruan_1_decision }
+    text = { trigger = { ROC_ma_current_chen_1 = yes } localization_key = ROC_ma_chen_1_decision }
+    text = { trigger = { ROC_ma_current_xiao_1 = yes } localization_key = ROC_ma_xiao_1_decision }
+    text = { trigger = { always = yes } localization_key = ROC_ce_decision_locked_1 }
+}
+
+defined_text = {
+    name = ROC_ce_visible_decision_2
+    text = { trigger = { ROC_ma_current_yu_step2 = yes } localization_key = ROC_ma_yu_2_decision }
+    text = { trigger = { ROC_ma_current_yan_step2 = yes } localization_key = ROC_ma_yan_2_decision }
+    text = { trigger = { ROC_ma_current_ruan_step2 = yes } localization_key = ROC_ma_ruan_2_decision }
+    text = { trigger = { ROC_ma_current_chen_step2 = yes } localization_key = ROC_ma_chen_2_decision }
+    text = { trigger = { ROC_ma_current_xiao_step2 = yes } localization_key = ROC_ma_xiao_2_decision }
+    text = { trigger = { always = yes } localization_key = ROC_ce_decision_locked_2 }
+}
+
+defined_text = {
+    name = ROC_ce_minister_unlock_guide
+    text = { trigger = { ROC_ma_current_yu = yes } localization_key = ROC_ce_unlock_guide_yu }
+    text = { trigger = { ROC_ma_current_yan = yes } localization_key = ROC_ce_unlock_guide_yan }
+    text = { trigger = { ROC_ma_current_ruan = yes } localization_key = ROC_ce_unlock_guide_ruan }
+    text = { trigger = { ROC_ma_current_chen = yes } localization_key = ROC_ce_unlock_guide_chen }
+    text = { trigger = { ROC_ma_current_xiao = yes } localization_key = ROC_ce_unlock_guide_xiao }
+    text = { trigger = { always = yes } localization_key = ROC_ce_unlock_guide_vacant }
+}
+
+defined_text = {
+    name = ROC_ce_rural_policy_name
+    text = { trigger = { has_idea = ROC_ma_policy_agriculture_collectivized } localization_key = ROC_ce_active_agriculture_collectivized }
+    text = { trigger = { has_idea = ROC_ma_policy_agriculture_household } localization_key = ROC_ce_active_agriculture_household }
+    text = { trigger = { always = yes } localization_key = ROC_ce_no_sector_policy }
+}
+
+defined_text = {
+    name = ROC_ce_rural_policy_detail
+    text = { trigger = { has_idea = ROC_ma_policy_agriculture_collectivized } localization_key = ROC_ma_policy_agriculture_collectivized_desc }
+    text = { trigger = { has_idea = ROC_ma_policy_agriculture_household } localization_key = ROC_ma_policy_agriculture_household_desc }
+    text = { trigger = { always = yes } localization_key = ROC_ce_no_sector_policy }
+}
+
+defined_text = {
+    name = ROC_ce_trade_policy_name
+    text = { trigger = { has_idea = ROC_ma_policy_cooperative_procurement } localization_key = ROC_ce_active_cooperative_procurement }
+    text = { trigger = { has_idea = ROC_ma_policy_market_distribution } localization_key = ROC_ce_active_market_distribution }
+    text = { trigger = { always = yes } localization_key = ROC_ce_no_sector_policy }
+}
+
+defined_text = {
+    name = ROC_ce_trade_policy_detail
+    text = { trigger = { has_idea = ROC_ma_policy_cooperative_procurement } localization_key = ROC_ma_policy_cooperative_procurement_desc }
+    text = { trigger = { has_idea = ROC_ma_policy_market_distribution } localization_key = ROC_ma_policy_market_distribution_desc }
+    text = { trigger = { always = yes } localization_key = ROC_ce_no_sector_policy }
+}
+
+defined_text = {
+    name = ROC_ce_industry_policy_name
+    text = { trigger = { has_idea = ROC_ma_policy_private_management } localization_key = ROC_ce_active_private_management }
+    text = { trigger = { has_idea = ROC_ma_policy_public_holding } localization_key = ROC_ce_active_public_holding }
+    text = { trigger = { always = yes } localization_key = ROC_ce_no_sector_policy }
+}
+
+defined_text = {
+    name = ROC_ce_industry_policy_detail
+    text = { trigger = { has_idea = ROC_ma_policy_private_management } localization_key = ROC_ma_policy_private_management_desc }
+    text = { trigger = { has_idea = ROC_ma_policy_public_holding } localization_key = ROC_ma_policy_public_holding_desc }
+    text = { trigger = { always = yes } localization_key = ROC_ce_no_sector_policy }
 }
 
 defined_text = {

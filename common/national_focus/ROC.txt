@@ -1923,7 +1923,7 @@ focus_tree = {#共和军国策
 		}
 		x = 19
 		y = 8
-
+		completion_reward = { ROC_reward_jingtingbindegouxiang = yes }
 	}
 	focus = {
 		id = sunwendexinnian
@@ -1938,7 +1938,7 @@ focus_tree = {#共和军国策
 		}
 		x = 22
 		y = 8
-
+		completion_reward = { ROC_reward_sunwendexinnian = yes }
 	}
 	focus = {
 		id = zhangtaiyandezhuiqiu
@@ -1953,7 +1953,7 @@ focus_tree = {#共和军国策
 		}
 		x = 25
 		y = 8
-
+		completion_reward = { ROC_reward_zhangtaiyandezhuiqiu = yes }
 	}
 	focus = {#51、轻量化炮兵理论
 		id = qinglianghuapaobing
@@ -2792,7 +2792,8 @@ focus_tree = {#共和军国策
 	focus = {#99、中华永远共和！
 		id = zhonghuayongyuangonghe
 		icon = GFX_ROC_zhonghuayongyuangonghe
-		cost = 3.00
+		cost = 0
+		available = { always = no }
 		prerequisite = {
 			focus = hengsaoxinan
 		}
@@ -2816,12 +2817,6 @@ focus_tree = {#共和军国策
 		available = {always = no}
 		allow_branch = {has_completed_focus = guangzhougemingweiyuanhui}
 		completion_reward = {
-			set_variable = {
-				ROC_VAR_youyi_base = 0
-			}
-			set_variable = {
-				ROC_VAR_zuoyi_base = 0
-			}
 			#决议时间
 			set_variable = {
 				ROC_sanpai_time_base_var = 50
@@ -2839,9 +2834,6 @@ focus_tree = {#共和军国策
 				ROC_sanpai_time_minister_you_var = 0
 			}
 			ROC_scripted_effects_sanpai_time = yes
-			ROC_scripted_effects_youyi = yes
-			ROC_scripted_effects_zuoyi = yes
-			add_ideas = ROC_idea_jijindu
 		}
 	}
 	focus = {#右翼联盟
@@ -2855,7 +2847,6 @@ focus_tree = {#共和军国策
 		}
 		available = {always = no}
 		completion_reward = {
-			add_dynamic_modifier = { modifier = ROC_dynamic_modifier_youyibuman }
 			country_event = { id = ROC_pingheng.42 }
 		}
 	}
@@ -3070,16 +3061,7 @@ focus_tree = {#共和军国策
 			focus = xiezhugongyegaizao
 		}
 		completion_reward = {
-			add_to_variable = {
-        	    var = ROC_VAR_youyi_base
-        	    value = -0.05
-			}
-			add_to_variable = {
-        	    var = ROC_VAR_zuoyi_base
-        	    value = -0.05
-			}
-			custom_effect_tooltip = ROC_tooltip_jijin_xinjingjifa
-            hidden_effect = { ROC_scripted_effects_youyi = yes ROC_scripted_effects_zuoyi = yes }
+			ROC_committee_reaction_calm_5 = yes
 			country_event = {
 				id = ROC_pingheng.32
 			}
@@ -3182,7 +3164,6 @@ focus_tree = {#共和军国策
 			focus = gemingweiyuanhui
 		}
 		completion_reward = {
-			add_dynamic_modifier = { modifier = ROC_dynamic_modifier_zuoyibuman }
 			country_event = {
 				id = ROC_pingheng.49
 			}
@@ -3424,19 +3405,10 @@ focus_tree = {#共和军国策
 			focus = qianghuahezuoxuanchuan
 		}
 		completion_reward = {
-			add_to_variable = {
-        	    var = ROC_VAR_youyi_base
-        	    value = -0.05
-			}
-			add_to_variable = {
-        	    var = ROC_VAR_zuoyi_base
-        	    value = -0.05
-			}
-            hidden_effect = { ROC_scripted_effects_youyi = yes ROC_scripted_effects_zuoyi = yes }
+			ROC_committee_reaction_calm_5 = yes
 			country_event = {
 				id = ROC_pingheng.39
 			}
-			custom_effect_tooltip = ROC_tooltip_jijin_yantaogeminglilun
 		}
 	}
 	focus = {#拥抱革命委员会政治
@@ -3453,19 +3425,10 @@ focus_tree = {#共和军国策
 			focus = yazhifenliezhuyi
 		}
 		completion_reward = {
-			add_to_variable = {
-        	    var = ROC_VAR_youyi_base
-        	    value = -0.2
-			}
-			add_to_variable = {
-        	    var = ROC_VAR_zuoyi_base
-        	    value = -0.2
-			}
-            hidden_effect = { ROC_scripted_effects_youyi = yes ROC_scripted_effects_zuoyi = yes }
+			ROC_committee_reaction_calm_20 = yes
 			country_event = {
 				id = ROC_pingheng.40
 			}
-			custom_effect_tooltip = ROC_tooltip_jijin_yongbaoweiyuanhui
 		}
 	}
 	focus = {#精诚合作!

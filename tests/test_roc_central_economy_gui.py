@@ -163,7 +163,7 @@ class RocCentralEconomyGuiContract(unittest.TestCase):
         required_widgets = {
             "ROC_ce_gui_title", "ROC_ce_gui_mandate", "ROC_ce_gui_minister", "ROC_ce_gui_term",
             "ROC_ce_gui_current_action", "ROC_ce_gui_current_action_desc", "ROC_ce_gui_current_action_percent",
-            "ROC_ce_gui_performance",
+            "ROC_ce_gui_performance", "ROC_ce_gui_sector_policies",
             "ROC_ce_gui_project_name", "ROC_ce_gui_project_status", "ROC_ce_gui_project_progress",
             "ROC_ce_gui_policy_axis", "ROC_ce_gui_policy_route", "ROC_ce_gui_policy_effects",
             "ROC_ce_gui_parties_heading", "ROC_ce_gui_left_favor", "ROC_ce_gui_center_favor",
@@ -241,8 +241,12 @@ class RocCentralEconomyGuiContract(unittest.TestCase):
                 width, widget_height = int(scalar(widget, "maxWidth")), int(scalar(widget, "maxHeight"))
             self.assertGreaterEqual(x, 50, name)
             self.assertLessEqual(x + width, 450, name)
-            self.assertGreaterEqual(y, panel_top, name)
-            self.assertLessEqual(y + widget_height, panel_bottom - 12, name)
+            frame_x = int(scalar(one(panel, "position"), "x"))
+            frame_width = int(scalar(one(panel, "size"), "width"))
+            self.assertGreaterEqual(x, frame_x + 34, name)
+            self.assertLessEqual(x + width, frame_x + frame_width - 34, name)
+            self.assertGreaterEqual(y, panel_top + 34, name)
+            self.assertLessEqual(y + widget_height, panel_bottom - 30, name)
             rectangles.append((name, x, y, x + width, y + widget_height))
         for index, earlier in enumerate(rectangles):
             for later in rectangles[index + 1:]:
@@ -402,6 +406,26 @@ class RocCentralEconomyGuiContract(unittest.TestCase):
         self.assertIn("右派好感+8", market_shift)
         self.assertIn("问责压力−3", self.loc["ROC_ce_focus_contribution_tt"])
 
+    def test_gui_uses_the_same_visibility_and_installed_policies_as_the_decisions(self):
+        from test_roc_allied_parties import economic_decisions
+        decisions = economic_decisions()
+        ministers = ("yu", "yan", "ruan", "chen", "xiao")
+        for slot in (1, 2):
+            selector = self.scripts[f"ROC_ce_visible_decision_{slot}"]
+            for minister in ministers:
+                decision = f"ROC_ma_{minister}_{slot}_decision"
+                self.assertEqual(one(branch_for(selector, decision), "trigger"),
+                                 one(one(decisions, decision), "visible"))
+        for sector, pair in (("rural", ("agriculture_collectivized", "agriculture_household")),
+                             ("trade", ("cooperative_procurement", "market_distribution")),
+                             ("industry", ("private_management", "public_holding"))):
+            for policy in pair:
+                idea = "ROC_ma_policy_" + policy
+                for mode, label in (("name", "ROC_ce_active_" + policy), ("detail", idea + "_desc")):
+                    selector = self.scripts[f"ROC_ce_{sector}_policy_{mode}"]
+                    self.assertEqual(one(branch_for(selector, label), "trigger"), [("has_idea", idea)])
+                    self.assertIn(label, self.loc)
+
     def test_seven_structure_tiers_and_gui_text_fit_measured_fonts(self):
         tiers = ("mixed", "market_1", "market_2", "market_3", "public_1", "public_2", "public_3")
         for suffix in ("name", "current"):
@@ -472,6 +496,12 @@ class RocCentralEconomyGuiContract(unittest.TestCase):
             ],
             "ROC_ce_gui_policy_route": ["现行办法：阮啸仙·公有审计", "现行办法：尚未选择部长办法"],
             "ROC_ce_gui_policy_effects": ["当前档效果：" + longest_structure_effect, self.loc["ROC_ce_gui_policy_effect_initializing"]],
+            "ROC_ce_gui_sector_policies": [
+                self.loc["ROC_ce_gui_sector_policies"]
+                .replace("[ROOT.ROC_ce_rural_policy_name]", "包产到户")
+                .replace("[ROOT.ROC_ce_trade_policy_name]", "市场流通")
+                .replace("[ROOT.ROC_ce_industry_policy_name]", "公共控股")
+            ],
             "ROC_ce_gui_parties_heading": [self.loc["ROC_ce_gui_parties_heading"]],
             "ROC_ce_gui_left_favor": ["大同党左派 100/100", self.loc["ROC_ce_gui_favor_initializing_left"]],
             "ROC_ce_gui_center_favor": ["大同党中派 100/100", self.loc["ROC_ce_gui_favor_initializing_center"]],
@@ -491,10 +521,17 @@ class RocCentralEconomyGuiContract(unittest.TestCase):
             font = title_font if font_name == "hoi_18mbs" else small_font if font_name == "Arial_14s" else game_font
             for text in samples:
                 text = re.sub(r"\[\?[^\]]+\]", "100", text)
+                text = text.replace("[ROOT.ROC_ce_visible_decision_1]", "陈赞贤：工资核验")
+                text = text.replace("[ROOT.ROC_ce_visible_decision_2]", "陈赞贤：生产协定")
                 text = re.sub(r"\[ROOT\.[^\]]+\]", "公有三档", text)
+                text = text.replace(r"\n", "\n")
                 used_lines = 1
                 pixels = 0
                 for character in text:
+                    if character == "\n":
+                        used_lines += 1
+                        pixels = 0
+                        continue
                     advance = font.get(ord(character), small_font.get(ord(character), 14))
                     if pixels + advance > width:
                         used_lines += 1

@@ -306,6 +306,38 @@ class RocPostwarTreeTests(unittest.TestCase):
                 reward = one_scope(self.by_id[f"ROC_pw_{key}"], "completion_reward")
                 self.assertRegex(reward, rf"add_timed_idea\s*=\s*\{{[\s\S]*?idea\s*=\s*{idea_id}[\s\S]*?days\s*=\s*(?:180|270|365)")
 
+    def test_all_repeat_temporary_rewards_extend_the_existing_term_by_the_same_days(self):
+        from test_gps_full_content import parse_audit_script, first
+        tree = first(parse_audit_script(ROOT / "common/national_focus/ROC_postwar.txt"), "focus_tree")
+        seen = []
+        for key, focus in tree:
+            if key != "focus":
+                continue
+            previous = None
+            for op, block in first(focus, "completion_reward"):
+                if op == "else" and first(block, "add_timed_idea"):
+                    new_term = first(block, "add_timed_idea")
+                    self.assertEqual(previous[0], "if")
+                    self.assertEqual(first(previous[1], "limit"), [("has_idea", first(new_term, "idea"))])
+                    self.assertEqual(first(previous[1], "modify_timed_idea"), new_term)
+                    seen.append(first(focus, "id"))
+                previous = (op, block)
+        self.assertEqual(len(seen), 11)
+
+    def test_public_and_private_packages_trade_research_strength_for_investment(self):
+        from test_gps_full_content import parse_audit_script, first, descendants
+        tree = first(parse_audit_script(FOCUS_PATH), "focus_tree")
+        focuses = {first(f, "id"): first(f, "completion_reward") for key, f in tree if key == "focus"}
+        for route, bonus, direction in (("public_foundations", .5, "public"),
+                                         ("private_investment", .25, "market")):
+            reward = focuses["ROC_pw_" + route]
+            research = dict(first(reward, "add_tech_bonus"))
+            self.assertEqual((float(research["bonus"]), research["uses"], research["category"]),
+                             (bonus, "1", "construction_tech"))
+            self.assertIn((f"ROC_ce_policy_{direction}_020", "yes"), reward)
+            has_investment = ("idea", "ROC_pw_timed_investment") in list(descendants(reward))
+            self.assertEqual(has_investment, route == "private_investment")
+
     def test_demobilization_rewards_civilian_reintegration(self):
         reward = one_scope(self.by_id["ROC_pw_demobilization"], "completion_reward")
         self.assertIn("add_stability", reward)

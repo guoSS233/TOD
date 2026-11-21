@@ -183,14 +183,12 @@ class Linkage(unittest.TestCase):
             self.assertEqual(s.vars['ROC_ma_left_favor'],favors[0]+5);self.assertEqual(s.vars['ROC_ma_center_favor'],favors[1]+5)
             self.effect(s,'ROC_ce_policy_apply_monthly');self.assertLessEqual(abs(s.vars['ROC_ce_policy_axis']-axis),1)
 
-    def test_legacy_radicalization_rewards_recompute_actual_modifiers(self):
+    def test_legacy_radicalization_rewards_update_single_pressure_value(self):
         for event in list(range(27,41))+[46]:
-            s=self.state();s.vars.update(ROC_VAR_youyi_base=.5,ROC_VAR_zuoyi_base=.5)
+            s=self.state();s.vars['ROC_committee_radicalization']=50
             e=read_event('ROC_pingheng.'+str(event));option=next(v for k,v in e if k=='option')
             s.run([(k,v) for k,v in option if k not in ('name','trigger','ai_chance')])
-            right=min(1,max(0,.5+(1 if event==46 else -.04)))
-            self.assertAlmostEqual(s.vars.get('ROC_dynamic_modifier_st',0),(right-.5)*-.2,msg=str(event))
-            self.assertAlmostEqual(s.vars.get('ROC_dynamic_modifier_st_zuo',0),0,msg=str(event))
+            self.assertEqual(s.vars['ROC_committee_radicalization'],100 if event==46 else 48,msg=str(event))
 
     def test_new_radicalization_refresh_bookkeeping_stays_hidden_in_rewards(self):
         def visible_keys(block):
@@ -209,13 +207,12 @@ class Linkage(unittest.TestCase):
             focus=next(v for kind,tree in read_script('common/national_focus/ROC.txt') if kind=='focus_tree' for k,v in tree if k=='focus' and one(v,'id')==name)
             self.assertNotIn('set_variable',visible_keys(one(focus,'completion_reward')),name)
 
-    def test_legacy_focus_rewards_recompute_both_dynamic_buffs_immediately(self):
-        for name,delta in [('luoshixinjingjifa',-.05),('yantaogeminglilun',-.05),('yongbaogemingweiyuanhuizhengzhi',-.2)]:
+    def test_legacy_focus_rewards_reduce_single_pressure_value_immediately(self):
+        for name,delta in [('luoshixinjingjifa',-5),('yantaogeminglilun',-5),('yongbaogemingweiyuanhuizhengzhi',-20)]:
             focus=next(v for kind,tree in read_script('common/national_focus/ROC.txt') if kind=='focus_tree' for k,v in tree if k=='focus' and one(v,'id')==name)
-            s=self.state();s.vars.update(ROC_VAR_youyi_base=.5,ROC_VAR_zuoyi_base=.5)
+            s=self.state();s.vars['ROC_committee_radicalization']=50
             s.run(one(focus,'completion_reward'))
-            self.assertAlmostEqual(s.vars['ROC_dynamic_modifier_st'],-.2*delta)
-            self.assertAlmostEqual(s.vars['ROC_dynamic_modifier_st_zuo'],-.2*delta)
+            self.assertEqual(s.vars['ROC_committee_radicalization'],50+delta)
 
     def test_common_focus_recalculates_duration_immediately_and_only_adds_ten_once(self):
         focus=next(v for kind,tree in read_script('common/national_focus/ROC.txt') if kind=='focus_tree' for k,v in tree if k=='focus' and one(v,'id')=='zhichisansanzhizhengfu')

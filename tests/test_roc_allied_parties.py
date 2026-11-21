@@ -45,13 +45,6 @@ PROJECTS = {
         "variables": {"ROC_VAR_zuoyi_base": "-0.03", "ROC_VAR_youyi_base": "-0.03"},
     },
 }
-OPTION_KEYS = {
-    "ROC_allied_parties_meeting_workers": "20",
-    "ROC_allied_parties_meeting_rural": "15",
-    "ROC_allied_parties_meeting_consultation": "25",
-}
-
-
 @lru_cache(maxsize=None)
 def _parsed_script(path):
     return parse_clausewitz((ROOT / path).read_text(encoding="utf-8-sig"), path)
@@ -108,8 +101,8 @@ def read_event(event_id):
     path = ROOT / "events/ROC.txt"
     text = path.read_text(encoding="utf-8-sig")
     pattern = re.compile(
-        rf"(?ms)^country_event\s*=\s*\{{[^\n]*\n(?:(?!^country_event\s*=).)*?"
-        rf"^[\t ]*id\s*=\s*{re.escape(event_id)}\b(?:(?!^country_event\s*=).)*?^\}}"
+        rf"(?ms)^country_event[\t ]*=[\t ]*\{{[\t ]*\n"
+        rf"[\t ]*id[\t ]*=[\t ]*{re.escape(event_id)}\b(?:(?!^country_event[\t ]*=).)*?^\}}"
     )
     match = pattern.search(text)
     if not match:
@@ -177,22 +170,18 @@ class RocAlliedPartiesContract(unittest.TestCase):
 
     def test_meeting_effects_and_chinese_localization_are_complete(self):
         self.assertEqual(one(self.event, 'title'), 'ROC_pingheng.50.t')
+        self.assertEqual(one(self.event, 'desc'), 'ROC_pingheng.50.d')
         self.assertEqual(one(self.event, 'fire_only_once'), 'yes')
         self.assertEqual(one(self.event, 'is_triggered_only'), 'yes')
-        options = {one(option, 'name'): option for key, option in self.event if key == 'option'}
-        self.assertEqual(set(options), set(OPTION_KEYS))
-        for ident, power in OPTION_KEYS.items():
-            self.assertEqual(one(options[ident], 'add_political_power'), power)
-        self.assertIn(('ROC_econ_shift_public_030', 'yes'), options['ROC_allied_parties_meeting_workers'])
+        self.assertEqual(one(self.event, 'option'), [('name', 'ROC_pingheng.50.a'), ('add_political_power', '50')])
         localized, duplicates = self.localized
         self.assertEqual([key for key in duplicates if key.startswith(("ROC_allied_", "ROC_pingheng.50."))], [])
         self.assertTrue((ROOT / 'localisation/simp_chinese/TOD_ROC_l_simp_chinese.yml').read_bytes().startswith(b'\xef\xbb\xbf'))
         for ident in self.decisions:
             self.assertIn(ident, localized)
             self.assertIn(ident + '_desc', localized)
-        meeting_desc = localized['ROC_allied_parties_meeting_desc']
-        for topic in ('\u751f\u4ea7\u534f\u4f5c', '\u519c\u6751\u4e92\u52a9', '\u4ef2\u88c1\u89c4\u5219', '\u5de5\u5546\u4fe1\u7528'):
-            self.assertIn(topic, meeting_desc)
+        self.assertEqual(localized['ROC_pingheng.50.a'], '让我们拭目以待。')
+        self.assertIn('《大同——同产宣言》', localized['ROC_pingheng.50.d'])
 
 
 if __name__ == '__main__':

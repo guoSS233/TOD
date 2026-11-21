@@ -11,6 +11,7 @@ country_event = {
 
     option = {
         name = ROC_central_economy.1.c
+        trigger = { ROC_ce_project_running = yes has_country_flag = ROC_ce_event_1_pending }
         ai_chance = { factor = 1 }
         custom_effect_tooltip = ROC_central_economy.1.c_tt
         hidden_effect = { if = { limit = { ROC_ce_project_running = yes has_country_flag = ROC_ce_event_1_pending   } clr_country_flag = ROC_ce_event_1_pending  add_to_variable = { var = ROC_ma_center_favor value = 5 } subtract_from_variable = { var = ROC_ma_left_favor value = 10 } subtract_from_variable = { var = ROC_ma_left_favor value = 10 } add_to_variable = { var = ROC_ce_pressure value = 8 } ROC_ce_refresh = yes } }
@@ -26,11 +27,18 @@ country_event = {
 
     option = {
         name = ROC_central_economy.1.b
+        trigger = { ROC_ce_project_running = yes has_country_flag = ROC_ce_event_1_pending }
         ai_chance = { factor = 1 }
         custom_effect_tooltip = ROC_central_economy.1.b_tt
         hidden_effect = { if = { limit = { ROC_ce_project_running = yes has_country_flag = ROC_ce_event_1_pending   } clr_country_flag = ROC_ce_event_1_pending  add_to_variable = { var = ROC_ce_delay_days value = 14 } add_to_variable = { var = ROC_ma_left_favor value = 12 } add_to_variable = { var = ROC_ma_right_favor value = 10 } ROC_ce_refresh = yes } }
     }
 
+    option = {
+        name = ROC_ma_story_archive
+        trigger = { NOT = { AND = { ROC_ce_project_running = yes has_country_flag = ROC_ce_event_1_pending } } }
+        ai_chance = { factor = 100 }
+        custom_effect_tooltip = ROC_ma_story_archive_tt
+    }
 }
 
 country_event = {
@@ -44,6 +52,7 @@ country_event = {
 
     option = {
         name = ROC_central_economy.2.c
+        trigger = { ROC_ce_project_running = yes has_country_flag = ROC_ce_event_2_pending }
         ai_chance = { factor = 1 }
         custom_effect_tooltip = ROC_central_economy.2.c_tt
         hidden_effect = { if = { limit = { ROC_ce_project_running = yes has_country_flag = ROC_ce_event_2_pending   } clr_country_flag = ROC_ce_event_2_pending  add_to_variable = { var = ROC_ma_right_favor value = 10 } subtract_from_variable = { var = ROC_ma_center_favor value = 5 } ROC_ce_refresh = yes } }
@@ -59,11 +68,18 @@ country_event = {
 
     option = {
         name = ROC_central_economy.2.b
+        trigger = { ROC_ce_project_running = yes has_country_flag = ROC_ce_event_2_pending }
         ai_chance = { factor = 1 }
         custom_effect_tooltip = ROC_central_economy.2.b_tt
         hidden_effect = { if = { limit = { ROC_ce_project_running = yes has_country_flag = ROC_ce_event_2_pending   } clr_country_flag = ROC_ce_event_2_pending  add_to_variable = { var = ROC_ce_delay_days value = 7 } add_to_variable = { var = ROC_ma_center_favor value = 15 } subtract_from_variable = { var = ROC_ma_right_favor value = 5 } ROC_ce_refresh = yes } }
     }
 
+    option = {
+        name = ROC_ma_story_archive
+        trigger = { NOT = { AND = { ROC_ce_project_running = yes has_country_flag = ROC_ce_event_2_pending } } }
+        ai_chance = { factor = 100 }
+        custom_effect_tooltip = ROC_ma_story_archive_tt
+    }
 }
 
 country_event = {
@@ -77,6 +93,7 @@ country_event = {
 
     option = {
         name = ROC_central_economy.3.c
+        trigger = { ROC_ce_project_running = yes has_country_flag = ROC_ce_event_3_pending }
         ai_chance = { factor = 1 }
         custom_effect_tooltip = ROC_central_economy.3.c_tt
         hidden_effect = { if = { limit = { ROC_ce_project_running = yes has_country_flag = ROC_ce_event_3_pending   } clr_country_flag = ROC_ce_event_3_pending  add_to_variable = { var = ROC_ma_left_favor value = 8 } subtract_from_variable = { var = ROC_ma_right_favor value = 10 } set_country_flag = { flag = ROC_ce_contractor_friction days = 90 } ROC_ce_refresh = yes } }
@@ -84,18 +101,30 @@ country_event = {
 
     option = {
         name = ROC_central_economy.3.a
+        trigger = { ROC_ce_project_running = yes has_country_flag = ROC_ce_event_3_pending }
         ai_chance = { factor = 3 }
         custom_effect_tooltip = ROC_central_economy.3.a_tt
+        if = {
+            limit = { NOT = { has_country_flag = ROC_ce_acceptance_reform } }
+            custom_effect_tooltip = ROC_central_economy.3.a_delay_tt
+        }
         hidden_effect = { if = { limit = { ROC_ce_project_running = yes has_country_flag = ROC_ce_event_3_pending   } clr_country_flag = ROC_ce_event_3_pending  if = { limit = { NOT = { has_country_flag = ROC_ce_acceptance_reform } } add_to_variable = { var = ROC_ce_delay_days value = 7 } } add_to_variable = { var = ROC_ma_right_favor value = 15 } subtract_from_variable = { var = ROC_ce_pressure value = 8 } ROC_ce_refresh = yes } }
     }
 
     option = {
         name = ROC_central_economy.3.b
+        trigger = { ROC_ce_project_running = yes has_country_flag = ROC_ce_event_3_pending }
         ai_chance = { factor = 1 }
         custom_effect_tooltip = ROC_central_economy.3.b_tt
         hidden_effect = { if = { limit = { ROC_ce_project_running = yes has_country_flag = ROC_ce_event_3_pending   } clr_country_flag = ROC_ce_event_3_pending  set_country_flag = ROC_ce_false_report set_country_flag = { flag = ROC_ce_report_delay days = 30 } add_to_variable = { var = ROC_ma_center_favor value = 10 } add_to_variable = { var = ROC_ce_pressure value = 5 } ROC_ce_refresh = yes } }
     }
 
+    option = {
+        name = ROC_ma_story_archive
+        trigger = { NOT = { AND = { ROC_ce_project_running = yes has_country_flag = ROC_ce_event_3_pending } } }
+        ai_chance = { factor = 100 }
+        custom_effect_tooltip = ROC_ma_story_archive_tt
+    }
 }
 
 country_event = {
@@ -109,6 +138,7 @@ country_event = {
 
     option = {
         name = ROC_central_economy.4.c
+        trigger = { ROC_ce_project_running = yes has_country_flag = ROC_ce_event_4_pending }
         ai_chance = { factor = 1 }
         custom_effect_tooltip = ROC_central_economy.4.c_tt
         hidden_effect = { if = { limit = { ROC_ce_project_running = yes has_country_flag = ROC_ce_event_4_pending   } clr_country_flag = ROC_ce_event_4_pending  add_to_variable = { var = ROC_ce_delay_days value = 5 } subtract_from_variable = { var = ROC_ma_center_favor value = 10 } subtract_from_variable = { var = ROC_ma_right_favor value = 10 } add_to_variable = { var = ROC_ce_pressure value = 10 } ROC_ce_refresh = yes } }
@@ -124,11 +154,18 @@ country_event = {
 
     option = {
         name = ROC_central_economy.4.b
+        trigger = { ROC_ce_project_running = yes has_country_flag = ROC_ce_event_4_pending }
         ai_chance = { factor = 1 }
         custom_effect_tooltip = ROC_central_economy.4.b_tt
         hidden_effect = { if = { limit = { ROC_ce_project_running = yes has_country_flag = ROC_ce_event_4_pending   } clr_country_flag = ROC_ce_event_4_pending  add_to_variable = { var = ROC_ce_delay_days value = 10 } add_to_variable = { var = ROC_ma_left_favor value = 15 } add_to_variable = { var = ROC_ma_left_favor value = 10 } subtract_from_variable = { var = ROC_ma_right_favor value = 15 } ROC_ce_refresh = yes } }
     }
 
+    option = {
+        name = ROC_ma_story_archive
+        trigger = { NOT = { AND = { ROC_ce_project_running = yes has_country_flag = ROC_ce_event_4_pending } } }
+        ai_chance = { factor = 100 }
+        custom_effect_tooltip = ROC_ma_story_archive_tt
+    }
 }
 
 country_event = {
@@ -138,31 +175,38 @@ country_event = {
     picture = GFX_report_event_generic_factory
     is_triggered_only = yes
     timeout_days = 14
-    trigger = { tag = ROC ROC_ce_term_running = yes has_country_flag = ROC_ce_accountability_pending NOT = { has_country_flag = ROC_econ_resignation_pending } }
+    trigger = { tag = ROC ROC_ce_minister_can_act = yes has_country_flag = ROC_ce_accountability_pending }
 
     option = {
         name = ROC_central_economy.5.c
+        trigger = { ROC_ce_minister_can_act = yes has_country_flag = ROC_ce_accountability_pending }
         ai_chance = { factor = 1 }
         custom_effect_tooltip = ROC_central_economy.5.c_tt
-        hidden_effect = { if = { limit = { ROC_ce_term_running = yes has_country_flag = ROC_ce_accountability_pending NOT = { has_country_flag = ROC_econ_resignation_pending }   } clr_country_flag = ROC_ce_accountability_pending  ROC_ce_resign = yes ROC_ce_refresh = yes } }
+        hidden_effect = { if = { limit = { ROC_ce_minister_can_act = yes has_country_flag = ROC_ce_accountability_pending   } clr_country_flag = ROC_ce_accountability_pending  ROC_ce_resign = yes ROC_ce_refresh = yes } }
     }
 
     option = {
         name = ROC_central_economy.5.a
-        trigger = { ROC_ce_term_running = yes has_country_flag = ROC_ce_accountability_pending NOT = { has_country_flag = ROC_econ_resignation_pending } NOT = { has_political_power < 25 }  }
+        trigger = { ROC_ce_minister_can_act = yes has_country_flag = ROC_ce_accountability_pending NOT = { has_political_power < 25 }  }
         ai_chance = { factor = 3 }
         custom_effect_tooltip = ROC_central_economy.5.a_tt
-        hidden_effect = { if = { limit = { ROC_ce_term_running = yes has_country_flag = ROC_ce_accountability_pending NOT = { has_country_flag = ROC_econ_resignation_pending } NOT = { has_political_power < 25 }  } clr_country_flag = ROC_ce_accountability_pending add_political_power = -25 subtract_from_variable = { var = ROC_ce_pressure value = 20 } add_to_variable = { var = ROC_ma_left_favor value = 10 } add_to_variable = { var = ROC_ma_right_favor value = 10 } if = { limit = { ROC_ce_current_project = yes } add_to_variable = { var = ROC_ce_delay_days value = 7 } } ROC_ce_refresh = yes } }
+        hidden_effect = { if = { limit = { ROC_ce_minister_can_act = yes has_country_flag = ROC_ce_accountability_pending NOT = { has_political_power < 25 }  } clr_country_flag = ROC_ce_accountability_pending add_political_power = -25 subtract_from_variable = { var = ROC_ce_pressure value = 20 } add_to_variable = { var = ROC_ma_left_favor value = 10 } add_to_variable = { var = ROC_ma_right_favor value = 10 } if = { limit = { ROC_ce_current_project = yes } add_to_variable = { var = ROC_ce_delay_days value = 7 } } ROC_ce_refresh = yes } }
     }
 
     option = {
         name = ROC_central_economy.5.b
-        trigger = { ROC_ce_term_running = yes has_country_flag = ROC_ce_accountability_pending NOT = { has_country_flag = ROC_econ_resignation_pending } NOT = { has_political_power < 40 } NOT = { has_country_flag = ROC_ce_grace_used } }
+        trigger = { ROC_ce_minister_can_act = yes has_country_flag = ROC_ce_accountability_pending NOT = { has_political_power < 40 } NOT = { has_country_flag = ROC_ce_grace_used } }
         ai_chance = { factor = 1 }
         custom_effect_tooltip = ROC_central_economy.5.b_tt
-        hidden_effect = { if = { limit = { ROC_ce_term_running = yes has_country_flag = ROC_ce_accountability_pending NOT = { has_country_flag = ROC_econ_resignation_pending } NOT = { has_political_power < 40 } NOT = { has_country_flag = ROC_ce_grace_used } } clr_country_flag = ROC_ce_accountability_pending add_political_power = -40 set_country_flag = ROC_ce_grace_used set_variable = { ROC_ce_grace_reviews = 1 } subtract_from_variable = { var = ROC_ce_pressure value = 15 } ROC_ce_refresh = yes } }
+        hidden_effect = { if = { limit = { ROC_ce_minister_can_act = yes has_country_flag = ROC_ce_accountability_pending NOT = { has_political_power < 40 } NOT = { has_country_flag = ROC_ce_grace_used } } clr_country_flag = ROC_ce_accountability_pending add_political_power = -40 set_country_flag = ROC_ce_grace_used set_variable = { ROC_ce_grace_reviews = 1 } subtract_from_variable = { var = ROC_ce_pressure value = 15 } ROC_ce_refresh = yes } }
     }
 
+    option = {
+        name = ROC_ma_story_archive
+        trigger = { NOT = { AND = { ROC_ce_minister_can_act = yes has_country_flag = ROC_ce_accountability_pending } } }
+        ai_chance = { factor = 100 }
+        custom_effect_tooltip = ROC_ma_story_archive_tt
+    }
 }
 
 country_event = {
@@ -176,6 +220,7 @@ country_event = {
 
     option = {
         name = ROC_central_economy.6.c
+        trigger = { ROC_ce_administration_active = yes has_country_flag = ROC_ce_event_6_pending }
         ai_chance = { factor = 1 }
         custom_effect_tooltip = ROC_central_economy.6.c_tt
         hidden_effect = { if = { limit = { ROC_ce_administration_active = yes has_country_flag = ROC_ce_event_6_pending   } clr_country_flag = ROC_ce_event_6_pending  add_to_variable = { var = ROC_ce_pressure value = 15 } subtract_from_variable = { var = ROC_ma_right_favor value = 15 } if = { limit = { ROC_ce_current_project = yes } add_to_variable = { var = ROC_ce_delay_days value = 14 } } ROC_ce_refresh = yes } }
@@ -191,11 +236,18 @@ country_event = {
 
     option = {
         name = ROC_central_economy.6.b
+        trigger = { ROC_ce_administration_active = yes has_country_flag = ROC_ce_event_6_pending }
         ai_chance = { factor = 1 }
         custom_effect_tooltip = ROC_central_economy.6.b_tt
         hidden_effect = { if = { limit = { ROC_ce_administration_active = yes has_country_flag = ROC_ce_event_6_pending   } clr_country_flag = ROC_ce_event_6_pending  add_stability = -0.02 subtract_from_variable = { var = ROC_ma_left_favor value = 15 } add_to_variable = { var = ROC_ce_pressure value = 10 } ROC_ce_refresh = yes } }
     }
 
+    option = {
+        name = ROC_ma_story_archive
+        trigger = { NOT = { AND = { ROC_ce_administration_active = yes has_country_flag = ROC_ce_event_6_pending } } }
+        ai_chance = { factor = 100 }
+        custom_effect_tooltip = ROC_ma_story_archive_tt
+    }
 }
 
 country_event = {
@@ -209,6 +261,7 @@ country_event = {
 
     option = {
         name = ROC_central_economy.7.a
+        trigger = { ROC_ce_term_running = yes has_country_flag = ROC_econ_resignation_pending }
         ai_chance = { factor = 1 }
         custom_effect_tooltip = ROC_central_economy.7.a_tt
         hidden_effect = { if = { limit = { ROC_ce_term_running = yes has_country_flag = ROC_econ_resignation_pending } ROC_econ_remove_ministers = yes add_ideas = ROC_idea_YuShude ROC_ce_finish_appointment = yes } }
@@ -216,6 +269,7 @@ country_event = {
 
     option = {
         name = ROC_central_economy.7.b
+        trigger = { ROC_ce_term_running = yes has_country_flag = ROC_econ_resignation_pending }
         ai_chance = { factor = 1 }
         custom_effect_tooltip = ROC_central_economy.7.b_tt
         hidden_effect = { if = { limit = { ROC_ce_term_running = yes has_country_flag = ROC_econ_resignation_pending } ROC_econ_remove_ministers = yes add_ideas = ROC_idea_YanYangchu ROC_ce_finish_appointment = yes } }
@@ -223,6 +277,7 @@ country_event = {
 
     option = {
         name = ROC_central_economy.7.c
+        trigger = { ROC_ce_term_running = yes has_country_flag = ROC_econ_resignation_pending }
         ai_chance = { factor = 1 }
         custom_effect_tooltip = ROC_central_economy.7.c_tt
         hidden_effect = { if = { limit = { ROC_ce_term_running = yes has_country_flag = ROC_econ_resignation_pending } ROC_econ_remove_ministers = yes add_ideas = ROC_idea_RuanXiaoxian ROC_ce_finish_appointment = yes } }
@@ -230,6 +285,7 @@ country_event = {
 
     option = {
         name = ROC_central_economy.7.d
+        trigger = { ROC_ce_term_running = yes has_country_flag = ROC_econ_resignation_pending }
         ai_chance = { factor = 1 }
         custom_effect_tooltip = ROC_central_economy.7.d_tt
         hidden_effect = { if = { limit = { ROC_ce_term_running = yes has_country_flag = ROC_econ_resignation_pending } ROC_econ_remove_ministers = yes add_ideas = ROC_idea_ChenZanxian ROC_ce_finish_appointment = yes } }
@@ -237,9 +293,16 @@ country_event = {
 
     option = {
         name = ROC_central_economy.7.e
+        trigger = { ROC_ce_term_running = yes has_country_flag = ROC_econ_resignation_pending }
         ai_chance = { factor = 1 }
         custom_effect_tooltip = ROC_central_economy.7.e_tt
         hidden_effect = { if = { limit = { ROC_ce_term_running = yes has_country_flag = ROC_econ_resignation_pending } ROC_econ_remove_ministers = yes add_ideas = ROC_idea_XiaoZheng ROC_ce_finish_appointment = yes } }
     }
 
+    option = {
+        name = ROC_ma_story_archive
+        trigger = { NOT = { AND = { ROC_ce_term_running = yes has_country_flag = ROC_econ_resignation_pending } } }
+        ai_chance = { factor = 100 }
+        custom_effect_tooltip = ROC_ma_story_archive_tt
+    }
 }

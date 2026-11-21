@@ -60,160 +60,57 @@ ROC_scripted_effects_jianshe = {
     }
 }
 
-ROC_scripted_effects_youyi = {
+# Retain an existing unified value, then remove the legacy spirits and save data.
+ROC_committee_retire_legacy_radicalization = {
     if = {
-        limit = {
-            check_variable = {
-                ROC_VAR_youyi_base > 1
+        limit = { NOT = { has_country_flag = ROC_committee_legacy_radicalization_retired } }
+        if = {
+            limit = {
+                NOT = { has_variable = ROC_committee_radicalization }
+                OR = { has_variable = ROC_VAR_zuoyi_base has_variable = ROC_VAR_youyi_base }
             }
-        }
-        set_variable = {
-            ROC_VAR_youyi_base = 1
-        }
-    }
-    if = {
-        limit = {
-            check_variable = {
-                ROC_VAR_youyi_base < 0
+            set_variable = { ROC_committee_radicalization = 0 }
+            if = {
+                limit = { has_variable = ROC_VAR_zuoyi_base }
+                set_variable = { ROC_committee_radicalization = ROC_VAR_zuoyi_base }
             }
-        }
-        set_variable = {
-            ROC_VAR_youyi_base = 0
-        }
-    }
-    set_variable = {
-        ROC_dynamic_modifier_st = ROC_VAR_youyi_base
-    }
-    add_to_variable = {
-        var = ROC_dynamic_modifier_st
-        value = -0.5
-    }
-    multiply_variable = {
-        var = ROC_dynamic_modifier_st
-        value = -0.2
-    }
-    set_variable = {
-        ROC_dynamic_modifier_consumer_goods = ROC_VAR_youyi_base
-    }
-    add_to_variable = {
-        var = ROC_dynamic_modifier_consumer_goods
-        value = -0.5
-    }
-    multiply_variable = {
-        var = ROC_dynamic_modifier_consumer_goods
-        value = 0.4
-    }
-    set_variable = {
-        ROC_dynamic_modifier_research = ROC_VAR_youyi_base
-    }
-    add_to_variable = {
-        var = ROC_dynamic_modifier_research
-        value = -0.5
-    }
-    multiply_variable = {
-        var = ROC_dynamic_modifier_research
-        value = -0.2
-    }
-    set_variable = {
-        ROC_dynamic_modifier_pp = ROC_VAR_youyi_base
-    }
-    add_to_variable = {
-        var = ROC_dynamic_modifier_pp
-        value = -0.5
-    }
-    multiply_variable = {
-        var = ROC_dynamic_modifier_pp
-        value = -0.3
-    }
-    set_variable = {
-        ROC_dynamic_modifier_surrender_limit = ROC_VAR_youyi_base
-    }
-    add_to_variable = {
-        var = ROC_dynamic_modifier_surrender_limit
-        value = -0.5
-    }
-    multiply_variable = {
-        var = ROC_dynamic_modifier_surrender_limit
-        value = -0.2
-    }
-
-}
-
-ROC_scripted_effects_zuoyi = {
-    if = {
-        limit = {
-            check_variable = {
-                ROC_VAR_zuoyi_base > 1
+            if = {
+                limit = {
+                    has_variable = ROC_VAR_youyi_base
+                    check_variable = { var = ROC_VAR_youyi_base value = ROC_committee_radicalization compare = greater_than }
+                }
+                set_variable = { ROC_committee_radicalization = ROC_VAR_youyi_base }
             }
+            multiply_variable = { var = ROC_committee_radicalization value = 100 }
+            clamp_variable = { var = ROC_committee_radicalization min = 0 max = 100 }
         }
-        set_variable = {
-            ROC_VAR_zuoyi_base = 1
+        if = {
+            limit = { has_idea = ROC_idea_jijindu }
+            remove_ideas = ROC_idea_jijindu
         }
-    }
-    if = {
-        limit = {
-            check_variable = {
-                ROC_VAR_zuoyi_base < 0
-            }
+        if = {
+            limit = { has_dynamic_modifier = { modifier = ROC_dynamic_modifier_youyibuman } }
+            remove_dynamic_modifier = { modifier = ROC_dynamic_modifier_youyibuman }
         }
-        set_variable = {
-            ROC_VAR_zuoyi_base = 0
+        if = {
+            limit = { has_dynamic_modifier = { modifier = ROC_dynamic_modifier_zuoyibuman } }
+            remove_dynamic_modifier = { modifier = ROC_dynamic_modifier_zuoyibuman }
         }
-    }
-    set_variable = {
-        ROC_dynamic_modifier_st_zuo = ROC_VAR_zuoyi_base
-    }
-    add_to_variable = {
-        var = ROC_dynamic_modifier_st_zuo
-        value = -0.5
-    }
-    multiply_variable = {
-        var = ROC_dynamic_modifier_st_zuo
-        value = -0.2
-    }
-    set_variable = {
-        ROC_dynamic_modifier_industrial = ROC_VAR_zuoyi_base
-    }
-    add_to_variable = {
-        var = ROC_dynamic_modifier_industrial
-        value = -0.5
-    }
-    multiply_variable = {
-        var = ROC_dynamic_modifier_industrial
-        value = -0.2
-    }
-    set_variable = {
-        ROC_dynamic_modifier_conscription = ROC_VAR_zuoyi_base
-    }
-    add_to_variable = {
-        var = ROC_dynamic_modifier_conscription
-        value = -0.5
-    }
-    multiply_variable = {
-        var = ROC_dynamic_modifier_conscription
-        value = -0.3
-    }
-    set_variable = {
-        ROC_dynamic_modifier_pp_zuo = ROC_VAR_zuoyi_base
-    }
-    add_to_variable = {
-        var = ROC_dynamic_modifier_pp_zuo
-        value = -0.5
-    }
-    multiply_variable = {
-        var = ROC_dynamic_modifier_pp_zuo
-        value = -0.3
-    }
-    set_variable = {
-        ROC_dynamic_modifier_resistance = ROC_VAR_zuoyi_base
-    }
-    add_to_variable = {
-        var = ROC_dynamic_modifier_resistance
-        value = -0.5
-    }
-    multiply_variable = {
-        var = ROC_dynamic_modifier_resistance
-        value = 0.4
+        clear_variable = ROC_VAR_zuoyi_base
+        clear_variable = ROC_VAR_youyi_base
+        clear_variable = ROC_VAR_loc_zuoyi
+        clear_variable = ROC_VAR_loc_youyi
+        clear_variable = ROC_dynamic_modifier_st
+        clear_variable = ROC_dynamic_modifier_consumer_goods
+        clear_variable = ROC_dynamic_modifier_research
+        clear_variable = ROC_dynamic_modifier_pp
+        clear_variable = ROC_dynamic_modifier_surrender_limit
+        clear_variable = ROC_dynamic_modifier_st_zuo
+        clear_variable = ROC_dynamic_modifier_industrial
+        clear_variable = ROC_dynamic_modifier_conscription
+        clear_variable = ROC_dynamic_modifier_pp_zuo
+        clear_variable = ROC_dynamic_modifier_resistance
+        set_country_flag = ROC_committee_legacy_radicalization_retired
     }
 }
 
@@ -314,7 +211,6 @@ ROC_ce_initialize = {
         set_variable = { ROC_ce_pressure = 0 }
         set_variable = { ROC_ce_reviews_behind = 0 }
         set_variable = { ROC_ce_review_days = 0 }
-        set_variable = { ROC_ce_term_target = 100 }
         set_variable = { ROC_ce_preparation_days = 90 }
         set_variable = { VAR_ROC_jianshe_days_factor = 1 }
         set_variable = { VAR_ROC_jianshe_pp_factor = 1 }
@@ -444,6 +340,9 @@ ROC_ce_sync_minister_profile = {
 }
 
 ROC_ce_retire_bop = {
+    # These two industry initiatives were withdrawn with the sector focus extension.
+    if = { limit = { has_idea = ROC_ce_mining_initiative } remove_ideas = ROC_ce_mining_initiative }
+    if = { limit = { has_idea = ROC_ce_commercial_initiative } remove_ideas = ROC_ce_commercial_initiative }
     ROC_ce_policy_initialize = yes
     if = {
         limit = { has_power_balance = { id = ROC_power_balance } }
@@ -475,7 +374,6 @@ ROC_ce_begin_term = {
     set_variable = { ROC_ce_review_days = 0 }
     set_variable = { ROC_ce_reviews_behind = 0 }
     set_variable = { ROC_ce_grace_reviews = 0 }
-    set_variable = { ROC_ce_projects_completed = 0 }
     set_variable = { ROC_ce_preparation_days = 90 }
     clr_country_flag = ROC_ce_grace_used
     clr_country_flag = ROC_ce_accountability_pending
@@ -493,7 +391,7 @@ ROC_ce_refresh = {
     if = { limit = { check_variable = { ROC_ma_center_favor < 35 } } add_to_variable = { var = ROC_ce_opposition_count value = 1 } }
     if = { limit = { check_variable = { ROC_ma_right_favor < 35 } } add_to_variable = { var = ROC_ce_opposition_count value = 1 } }
     set_variable = { ROC_ce_speed = 0.556 }
-    if = { limit = { check_variable = { ROC_ce_project_id = 3 } } set_variable = { ROC_ce_speed = 0.667 } }
+    if = { limit = { check_variable = { ROC_ce_project_id = 3 } } set_variable = { ROC_ce_speed = 0.741 } }
     set_variable = { ROC_ce_support_speed = ROC_ma_left_favor }
     add_to_variable = { var = ROC_ce_support_speed value = ROC_ma_center_favor }
     add_to_variable = { var = ROC_ce_support_speed value = ROC_ma_right_favor }
@@ -524,9 +422,7 @@ ROC_ce_start_project = {
     clr_country_flag = ROC_ce_no_delivery_target
     set_variable = { ROC_ce_project_progress = 0 }
     set_variable = { ROC_ce_project_expected = 0 }
-    set_variable = { ROC_ce_project_days = 0 }
     set_variable = { ROC_ce_delay_days = 0 }
-    add_to_variable = { var = ROC_ce_project_serial value = 1 }
     set_country_flag = { flag = ROC_ce_event_2_pending days = 15 }
     country_event = { id = ROC_central_economy.2 }
     ROC_ce_refresh = yes
@@ -560,7 +456,6 @@ ROC_ce_deliver = {
         limit = { has_country_flag = ROC_ce_delivery_valid }
         if = { limit = { check_variable = { ROC_ce_project_id = 2 } } add_stability = 0.01 }
         add_to_variable = { var = ROC_ce_actual value = 20 }
-        add_to_variable = { var = ROC_ce_projects_completed value = 1 }
         subtract_from_variable = { var = ROC_ce_pressure value = 8 }
         add_to_variable = { var = ROC_ma_center_favor value = 5 }
         set_variable = { ROC_ma_day_credit = 30 }
@@ -582,8 +477,7 @@ ROC_ce_deliver = {
 ROC_ce_project_daily = {
     if = {
         limit = { ROC_ce_project_running = yes }
-        add_to_variable = { var = ROC_ce_project_days value = 1 }
-        if = { limit = { check_variable = { ROC_ce_project_id = 3 } } add_to_variable = { var = ROC_ce_project_expected value = 0.667 } }
+        if = { limit = { check_variable = { ROC_ce_project_id = 3 } } add_to_variable = { var = ROC_ce_project_expected value = 0.741 } }
         else = { add_to_variable = { var = ROC_ce_project_expected value = 0.556 } }
         clamp_variable = { var = ROC_ce_project_expected min = 0 max = 100 }
         if = { limit = { check_variable = { ROC_ce_delay_days > 0 } } subtract_from_variable = { var = ROC_ce_delay_days value = 1 } }
@@ -1699,15 +1593,100 @@ ROC_committee_clear = {
     clr_country_flag = ROC_committee_objection_pending
 }
 
+# Historical concessions and conflicts affect the same pressure score as the weekly reaction.
+ROC_committee_reaction_calm_2 = {
+    if = {
+        limit = { hidden_trigger = { ROC_committee_reaction_available = yes } }
+        custom_effect_tooltip = ROC_committee_reaction_calm_2_tt
+        hidden_effect = {
+            subtract_from_variable = { var = ROC_committee_radicalization value = 2 }
+            clamp_variable = { var = ROC_committee_radicalization min = 0 max = 100 }
+        }
+    }
+}
+
+ROC_committee_reaction_calm_5 = {
+    if = {
+        limit = { hidden_trigger = { ROC_committee_reaction_available = yes } }
+        custom_effect_tooltip = ROC_committee_reaction_calm_5_tt
+        hidden_effect = {
+            subtract_from_variable = { var = ROC_committee_radicalization value = 5 }
+            clamp_variable = { var = ROC_committee_radicalization min = 0 max = 100 }
+        }
+    }
+}
+
+ROC_committee_reaction_calm_10 = {
+    if = {
+        limit = { hidden_trigger = { ROC_committee_reaction_available = yes } }
+        custom_effect_tooltip = ROC_committee_reaction_calm_10_tt
+        hidden_effect = {
+            subtract_from_variable = { var = ROC_committee_radicalization value = 10 }
+            clamp_variable = { var = ROC_committee_radicalization min = 0 max = 100 }
+        }
+    }
+}
+
+ROC_committee_reaction_calm_20 = {
+    if = {
+        limit = { hidden_trigger = { ROC_committee_reaction_available = yes } }
+        custom_effect_tooltip = ROC_committee_reaction_calm_20_tt
+        hidden_effect = {
+            subtract_from_variable = { var = ROC_committee_radicalization value = 20 }
+            clamp_variable = { var = ROC_committee_radicalization min = 0 max = 100 }
+        }
+    }
+}
+
+ROC_committee_reaction_raise_5 = {
+    if = {
+        limit = { hidden_trigger = { ROC_committee_reaction_available = yes } }
+        custom_effect_tooltip = ROC_committee_reaction_raise_5_tt
+        hidden_effect = {
+            add_to_variable = { var = ROC_committee_radicalization value = 5 }
+            clamp_variable = { var = ROC_committee_radicalization min = 0 max = 100 }
+        }
+    }
+}
+
+ROC_committee_reaction_raise_8 = {
+    if = {
+        limit = { hidden_trigger = { ROC_committee_reaction_available = yes } }
+        custom_effect_tooltip = ROC_committee_reaction_raise_8_tt
+        hidden_effect = {
+            add_to_variable = { var = ROC_committee_radicalization value = 8 }
+            clamp_variable = { var = ROC_committee_radicalization min = 0 max = 100 }
+        }
+    }
+}
+
+ROC_committee_reaction_max = {
+    if = {
+        limit = { hidden_trigger = { ROC_committee_reaction_available = yes } }
+        custom_effect_tooltip = ROC_committee_reaction_max_tt
+        hidden_effect = {
+            set_variable = { ROC_committee_radicalization = 100 }
+        }
+    }
+}
+
 ROC_committee_daily = {
+    ROC_committee_retire_legacy_radicalization = yes
     ROC_committee_refresh_timing = yes
     ROC_committee_refresh_progress = yes
-    clamp_variable = { var = ROC_committee_radicalization min = 0 max = 100 }
     if = {
-        limit = { NOT = { has_country_flag = ROC_committee_initialized } }
-        # Reading an old save restores completed counts, without charging another weekly reaction.
-        set_country_flag = ROC_committee_initialized
-        set_country_flag = { flag = ROC_committee_weekly_tick days = 7 }
+        limit = { ROC_has_gemingweiyuanhui = yes }
+        if = {
+            limit = { NOT = { has_variable = ROC_committee_radicalization } }
+            set_variable = { ROC_committee_radicalization = 0 }
+        }
+        clamp_variable = { var = ROC_committee_radicalization min = 0 max = 100 }
+        if = {
+            limit = { NOT = { has_country_flag = ROC_committee_initialized } }
+            # An old save restores its completed counts without charging a weekly reaction.
+            set_country_flag = ROC_committee_initialized
+            set_country_flag = { flag = ROC_committee_weekly_tick days = 7 }
+        }
     }
     if = {
         limit = { ROC_econ_race_active = yes }
@@ -5081,7 +5060,7 @@ ROC_ma_committee_left = {
                     check_variable = { var = ROC_ce_minister_profile_id value = 4 compare = equals }
                 }
             }
-            set_variable = { ROC_ma_day_credit = 7 }
+            set_variable = { ROC_ma_day_credit = 5 }
             ROC_ma_advance_days = yes
         }
         else_if = {
@@ -5091,11 +5070,11 @@ ROC_ma_committee_left = {
                     check_variable = { var = ROC_ce_minister_profile_id value = 2 compare = equals }
                 }
             }
-            set_variable = { ROC_ma_day_delay = 7 }
+            set_variable = { ROC_ma_day_delay = 5 }
             ROC_ma_delay_days = yes
         }
         else = {
-            set_variable = { ROC_ma_day_delay = 21 }
+            set_variable = { ROC_ma_day_delay = 15 }
             ROC_ma_delay_days = yes
         }
     }
@@ -5104,7 +5083,7 @@ ROC_ma_committee_left = {
 ROC_ma_committee_center = {
     if = {
         limit = { ROC_ma_can_run = yes }
-        set_variable = { ROC_ma_day_credit = 14 }
+        set_variable = { ROC_ma_day_credit = 10 }
         ROC_ma_advance_days = yes
     }
 }
@@ -5118,7 +5097,7 @@ ROC_ma_committee_right = {
                     check_variable = { var = ROC_ce_minister_profile_id value = 5 compare = equals }
                 }
             }
-            set_variable = { ROC_ma_day_credit = 7 }
+            set_variable = { ROC_ma_day_credit = 5 }
             ROC_ma_advance_days = yes
         }
         else_if = {
@@ -5128,11 +5107,11 @@ ROC_ma_committee_right = {
                     check_variable = { var = ROC_ce_minister_profile_id value = 2 compare = equals }
                 }
             }
-            set_variable = { ROC_ma_day_delay = 7 }
+            set_variable = { ROC_ma_day_delay = 5 }
             ROC_ma_delay_days = yes
         }
         else = {
-            set_variable = { ROC_ma_day_delay = 21 }
+            set_variable = { ROC_ma_day_delay = 15 }
             ROC_ma_delay_days = yes
         }
     }
@@ -5493,6 +5472,62 @@ ROC_ma_policy_adopt_public_holding = {
 #============================================================
 ### merged from ROC_postwar_transition.txt
 #============================================================
+# Open the postwar economic desk if unification preempted the wartime survey.
+# Old offices already processed their focus rewards. Only an unopened office has arrears.
+ROC_pw_open_economic_office = {
+    if = {
+        limit = {
+            original_tag = ROC
+            has_country_flag = ROC_postwar_active
+            NOT = { ROC_ce_administration_active = yes }
+        }
+        set_country_flag = ROC_pw_economic_office_open
+        ROC_ce_initialize = yes
+        if = { limit = { has_completed_focus = ROC_pw_state_guilds } ROC_ce_policy_public_020 = yes }
+        if = { limit = { has_completed_focus = ROC_pw_privatization } ROC_ce_policy_market_030 = yes }
+        if = { limit = { has_completed_focus = ROC_pw_private_investment } ROC_ce_policy_market_020 = yes }
+        if = { limit = { has_completed_focus = ROC_pw_public_foundations } ROC_ce_policy_public_020 = yes }
+    }
+}
+
+ROC_reward_jingtingbindegouxiang = {
+    if = {
+        limit = { hidden_trigger = { NOT = { has_country_flag = ROC_prewar_completed_jingtingbindegouxiang } } }
+        add_political_power = 75
+        hidden_effect = { set_country_flag = ROC_prewar_completed_jingtingbindegouxiang }
+    }
+}
+
+ROC_reward_sunwendexinnian = {
+    if = {
+        limit = { hidden_trigger = { NOT = { has_country_flag = ROC_prewar_completed_sunwendexinnian } } }
+        add_tech_bonus = {
+            name = ROC_sunwendexinnian_construction_bonus
+            bonus = 1.00
+            uses = 1
+            category = construction_tech
+        }
+        hidden_effect = { set_country_flag = ROC_prewar_completed_sunwendexinnian }
+    }
+}
+
+ROC_reward_zhangtaiyandezhuiqiu = {
+    if = {
+        limit = { hidden_trigger = { NOT = { has_country_flag = ROC_prewar_completed_zhangtaiyandezhuiqiu } } }
+        add_stability = 0.05
+        hidden_effect = { set_country_flag = ROC_prewar_completed_zhangtaiyandezhuiqiu }
+    }
+}
+
+ROC_restore_completed_thought_rewards = {
+    if = {
+        limit = { has_focus_tree = ROC_gonghe }
+        if = { limit = { has_completed_focus = jingtingbindegouxiang } ROC_reward_jingtingbindegouxiang = yes }
+        if = { limit = { has_completed_focus = sunwendexinnian } ROC_reward_sunwendexinnian = yes }
+        if = { limit = { has_completed_focus = zhangtaiyandezhuiqiu } ROC_reward_zhangtaiyandezhuiqiu = yes }
+    }
+}
+
 ROC_enter_postwar_tree = {
     if = {
         limit = {
@@ -5500,6 +5535,15 @@ ROC_enter_postwar_tree = {
             has_cosmetic_tag = ROC_tongyi
             NOT = { has_country_flag = ROC_postwar_active }
         }
+        ROC_restore_completed_thought_rewards = yes
+        if = {
+            limit = {
+                has_focus_tree = ROC_gonghe
+                NOT = { has_completed_focus = zhonghuayongyuangonghe }
+            }
+            complete_national_focus = zhonghuayongyuangonghe
+        }
+        set_country_flag = ROC_prewar_completed_zhonghuayongyuangonghe
         if = {
             limit = { has_completed_focus = gemingweiyuanhui }
             set_country_flag = ROC_prewar_completed_gemingweiyuanhui
@@ -5593,6 +5637,15 @@ ROC_enter_postwar_tree = {
         set_country_flag = ROC_postwar_active
         ROC_econ_finish_race = yes
         load_focus_tree = { tree = ROC_datong_postwar keep_completed = yes }
+    }
+    else_if = {
+        limit = {
+            tag = ROC
+            has_cosmetic_tag = ROC_tongyi
+            has_country_flag = ROC_postwar_active
+            NOT = { has_country_flag = ROC_prewar_completed_zhonghuayongyuangonghe }
+        }
+        set_country_flag = ROC_prewar_completed_zhonghuayongyuangonghe
     }
 }
 

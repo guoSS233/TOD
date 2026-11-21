@@ -6,6 +6,39 @@ on_actions = {
 					country_exists = GPS
 				}
 				GPS = {
+					GPS_renew_reconstruction = yes
+					# Each old total below comes from a single completed focus.
+					if = {
+						limit = {
+							has_completed_focus = GPS_jiesangongxie
+							check_variable = { GPS_kaifuyitongsansi_xiaofeiping = -0.15 }
+						}
+						set_variable = { GPS_kaifuyitongsansi_xiaofeiping = -0.1 }
+					}
+					if = {
+						limit = {
+							has_completed_focus = GPS_zhongquanchuji
+							check_variable = { GPS_junshiguanli_xiaofeiping = -0.1 }
+						}
+						set_variable = { GPS_junshiguanli_xiaofeiping = -0.05 }
+					}
+					if = {
+						limit = { OR = { has_variable = GPS_lujunjingyan has_variable = GPS_lujunjingyanhuafei } }
+						clear_variable = GPS_lujunjingyan
+						clear_variable = GPS_lujunjingyanhuafei
+					}
+					# An ongoing original uprising proves these conditional victory slots were still unpaid.
+					if = {
+						limit = { country_exists = SRC has_country_flag = GPS_liaoyangqiyi NOT = { has_country_flag = GPS_pingluanshengli } }
+						if = {
+							limit = { has_completed_focus = GPS_zhuijiaochifei NOT = { has_country_flag = GPS_zhuijiaochifei_victory_pending } NOT = { has_country_flag = GPS_zhuijiaochifei_victory_paid } }
+							set_country_flag = GPS_zhuijiaochifei_victory_pending
+						}
+						if = {
+							limit = { has_completed_focus = GPS_fangshouyibo NOT = { has_country_flag = GPS_fangshouyibo_victory_pending } NOT = { has_country_flag = GPS_fangshouyibo_victory_paid } }
+							set_country_flag = GPS_fangshouyibo_victory_pending
+						}
+					}
 					# Deliver the old focus's unused rifle-cost reward once.
 					if = {
 						limit = {

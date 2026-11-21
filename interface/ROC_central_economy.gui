@@ -2,12 +2,12 @@ guiTypes = {
 	containerWindowType = {
 		name = "ROC_central_economy_window"
 		position = { x = 0 y = 0 }
-		size = { width = 500 height = 630 }
+		size = { width = 500 height = 662 }
 		background = { name = "ROC_decor_background" quadTextureSprite = "GFX_welcome_bg" alwaystransparent = yes }
 		containerWindowType = {
 			name = "ROC_decor_panel"
-			position = { x = 20 y = 42 }
-			size = { width = 460 height = 578 }
+			position = { x = 14 y = 34 }
+			size = { width = 472 height = 616 }
 			background = { name = "ROC_decor_frame" quadTextureSprite = "GFX_BusinessHub_view_button_background_2" alwaystransparent = yes }
 		}
 		instantTextBoxType = {
@@ -62,6 +62,7 @@ guiTypes = {
 			position = { x = 50 y = 180 }
 			font = "hoi_16mbs"
 			text = "[ROOT.ROC_ma_current_action_desc]"
+			pdx_tooltip = "ROC_ce_minister_route_tt"
 			maxWidth = 400
 			maxHeight = 40
 			format = left
@@ -171,8 +172,18 @@ guiTypes = {
 			pdx_tooltip = "ROC_ce_structure_tiers_tt"
 		}
 		instantTextBoxType = {
-			name = "ROC_ce_gui_parties_heading"
+			name = "ROC_ce_gui_sector_policies"
 			position = { x = 50 y = 450 }
+			font = "hoi_16mbs"
+			text = "ROC_ce_gui_sector_policies"
+			maxWidth = 400
+			maxHeight = 20
+			format = left
+			pdx_tooltip = "ROC_ce_gui_sector_effects_tt"
+		}
+		instantTextBoxType = {
+			name = "ROC_ce_gui_parties_heading"
+			position = { x = 50 y = 472 }
 			font = "hoi_16mbs"
 			text = "ROC_ce_gui_parties_heading"
 			maxWidth = 400
@@ -181,7 +192,7 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "ROC_ce_gui_left_favor"
-			position = { x = 50 y = 470 }
+			position = { x = 50 y = 492 }
 			font = "hoi_16mbs"
 			text = "[ROOT.ROC_ce_left_favor_text]"
 			maxWidth = 400
@@ -190,7 +201,7 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "ROC_ce_gui_center_favor"
-			position = { x = 50 y = 490 }
+			position = { x = 50 y = 512 }
 			font = "hoi_16mbs"
 			text = "[ROOT.ROC_ce_center_favor_text]"
 			maxWidth = 400
@@ -199,7 +210,7 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "ROC_ce_gui_right_favor"
-			position = { x = 50 y = 510 }
+			position = { x = 50 y = 532 }
 			font = "hoi_16mbs"
 			text = "[ROOT.ROC_ce_right_favor_text]"
 			maxWidth = 400
@@ -208,7 +219,7 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "ROC_ce_gui_committee_heading"
-			position = { x = 50 y = 534 }
+			position = { x = 50 y = 556 }
 			font = "hoi_16mbs"
 			text = "ROC_ce_gui_committee_heading"
 			maxWidth = 400
@@ -218,7 +229,7 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "ROC_ce_gui_head"
-			position = { x = 50 y = 558 }
+			position = { x = 50 y = 580 }
 			font = "hoi_16mbs"
 			text = "ROC_ce_gui_head"
 			maxWidth = 400

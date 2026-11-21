@@ -111,6 +111,7 @@ class SectorsAndTransition(unittest.TestCase):
         self.assertEqual(s.missions,{'ROC_decision_bop_jingjidahui':1000})
         self.assertEqual(s.decisions,{'ROC_econ_yu_pilot'})
         self.assertIn('ROC_prewar_completed_'+PEOPLE[0][2],s.flags)
+        self.assertIn('ROC_prewar_completed_zhonghuayongyuangonghe', s.flags)
         self.assertNotIn('ROC_prewar_completed_jingchenghezuo',s.flags)
         self.assertTrue(s.passes([('ROC_has_gemingweiyuanhui','yes')]))
         self.assertTrue(s.passes([('ROC_econ_left_allies_present','yes')]))
@@ -124,6 +125,44 @@ class SectorsAndTransition(unittest.TestCase):
             s=self.state();s.tag=tag;s.cosmetic_tag=cosmetic
             self.effect(s,'ROC_enter_postwar_tree')
             self.assertEqual(len(s.loaded_trees),expected)
+            self.assertEqual('ROC_prewar_completed_zhonghuayongyuangonghe' in s.flags, bool(expected))
+
+    def test_old_unified_save_recovers_memorial_without_reloading_the_tree(self):
+        s = self.state()
+        s.cosmetic_tag = 'ROC_tongyi'
+        s.focus_tree = 'ROC_datong_postwar'
+        s.flags.add('ROC_postwar_active')
+        self.effect(s, 'ROC_enter_postwar_tree')
+        self.assertIn('ROC_prewar_completed_zhonghuayongyuangonghe', s.flags)
+        self.assertEqual(s.loaded_trees, [])
+        self.assertEqual(s.events, [])
+
+    def test_thought_focus_rewards_pay_once_and_recover_only_completed_choices(self):
+        focuses = dict(
+            (one(focus, 'id'), focus)
+            for key, tree in read_script('common/national_focus/ROC.txt') if key == 'focus_tree'
+            for key, focus in tree if key == 'focus'
+        )
+        choices = ('jingtingbindegouxiang', 'sunwendexinnian', 'zhangtaiyandezhuiqiu')
+        bonus = {'name': 'ROC_sunwendexinnian_construction_bonus', 'bonus': '1.00',
+                 'uses': '1', 'category': 'construction_tech'}
+        for choice in choices:
+            self.assertCountEqual(one(focuses[choice], 'mutually_exclusive'),
+                                  [('focus', other) for other in choices if other != choice])
+            for immediate in (False, True):
+                with self.subTest(choice=choice, immediate=immediate):
+                    s = self.state()
+                    s.focuses.add(choice)
+                    if immediate:
+                        s.run(one(focuses[choice], 'completion_reward'))
+                    self.effect(s, 'ROC_restore_completed_thought_rewards')
+                    s.cosmetic_tag = 'ROC_tongyi'
+                    self.effect(s, 'ROC_enter_postwar_tree')
+                    s.run(one(focuses[choice], 'completion_reward'))
+                    self.assertEqual(s.pp, 275 if choice == choices[0] else 200)
+                    self.assertAlmostEqual(s.stability, .55 if choice == choices[2] else .5)
+                    self.assertEqual(s.tech_bonuses, [bonus] if choice == choices[1] else [])
+                    self.assertSetEqual({name for name in choices if 'ROC_prewar_completed_'+name in s.flags}, {choice})
 
     def test_unification_entry_and_daily_migration_are_wired(self):
         p=(ROOT/'common/decisions/MNG.txt').read_text(encoding='utf-8-sig')

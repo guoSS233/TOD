@@ -32,6 +32,7 @@ class RocEconomicDecisionUnlocks(unittest.TestCase):
             ROC_econ_stage=3,
             ROC_ce_project_id=0,
         )
+        state.missions["ROC_ma_current_action"] = 180
         state.flags.update({
             "ROC_ce_program_done",
             "ROC_ce_industry_unlocked",
@@ -123,6 +124,28 @@ class RocEconomicDecisionUnlocks(unittest.TestCase):
         self.assertEqual(state.vars["ROC_ma_days_remaining"], 159)
         self.assertEqual(state.missions["ROC_ma_current_action"], 159)
 
+    def test_personal_and_agriculture_decisions_reject_both_due_clocks_and_old_owner(self):
+        for profile, slug in SLUGS:
+            decisions = [f"ROC_ma_{slug}_{number}_decision" for number in (1, 2)]
+            if slug in ("ruan", "chen"):
+                decisions.append("ROC_ma_agriculture_collectivized_decision")
+            elif slug == "xiao":
+                decisions.append("ROC_ma_agriculture_household_decision")
+            for decision_id in decisions:
+                decision = self.personal[decision_id]
+                for invalidation in ("ROC_ma_current_action", "ROC_decision_bop_jingjidahui", "owner"):
+                    with self.subTest(decision=decision_id, invalidation=invalidation):
+                        state = self.state(profile, (f"ROC_ma_{slug}_1", f"ROC_ma_{slug}_step2"))
+                        self.assertTrue(self.available(state, decision))
+                        if invalidation == "owner":
+                            state.vars["ROC_ma_clock_owner"] = profile % 5 + 1
+                        else:
+                            state.missions[invalidation] = 0
+                        self.assertFalse(self.available(state, decision))
+                        before = (dict(state.vars), dict(state.missions), set(state.ideas), state.pp, list(state.events))
+                        state.run(block_value(decision, "complete_effect"))
+                        self.assertEqual(before, (state.vars, state.missions, state.ideas, state.pp, state.events))
+
     def test_retained_focus_history_and_legacy_flags_do_not_leak_personal_decisions(self):
         all_focuses = {
             f"ROC_ma_{slug}_{suffix}"
@@ -171,6 +194,9 @@ class RocEconomicDecisionUnlocks(unittest.TestCase):
                     self.assertTrue(self.visible(valid, decision))
                     self.assertTrue(self.available(valid, decision))
 
+                    valid.missions["ROC_decision_bop_jingjidahui"] = 0
+                    self.assertFalse(self.available(valid, decision))
+                    valid.missions["ROC_decision_bop_jingjidahui"] = 700
                     no_route = self.state(profile, ("kuodamincuhuifanwei", "qianghuagonghuiquanli"))
                     self.assertFalse(self.visible(no_route, decision))
                     self.assertFalse(self.available(no_route, decision))

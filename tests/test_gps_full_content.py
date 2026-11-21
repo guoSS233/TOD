@@ -153,7 +153,9 @@ class GpsFullContent(unittest.TestCase):
             "GPS_dongbeianminling_xiaoguo": ("每日政治点数", "+0.15"),
             "GPS_jiakongtangdudu_xiaoguo": ("每日政治点数", "-0.10"),
             "GPS_kuodawuqichanneng_xiaoguo": ("每日政治点数", "-0.15"),
-            "GPS_zhongquanchuji_xiaoguo": ("每日政治点数", "-0.10"),
+            "GPS_jiesangongxie_xiaoguo": ("生活消费品工厂系数", "-10.0%"),
+            "GPS_zhongquanchuji_xiaoguo": ("生活消费品工厂系数", "-5.0%", "每日政治点数", "-0.10"),
+            "GPS_shengchanjunshihua_xiaoguo": ("步兵装备生产花费", "-10.0%"),
             "GPS_jianglingjitilingdao_xiaoguo": ("堑壕上限", "+0.05"),
             "GPS_fuyuguotietequan_xiaoguo": ("补给中心范围", "+0.10"),
         }
@@ -172,7 +174,7 @@ class GpsFullContent(unittest.TestCase):
         self.assertAlmostEqual(state.stability, .45)
         policy = first(first(self.scripts["common/ideas/GPS_idea.txt"], "ideas"), "country")
         bonus = first(first(first(policy, "GPS_shengchanjunshihua_policy"), "equipment_bonus"), "infantry_equipment")
-        self.assertEqual(first(bonus, "build_cost_ic"), "-0.15")
+        self.assertEqual(first(bonus, "build_cost_ic"), "-0.1")
         self.assertEqual(first(bonus, "instant"), "yes")
         daily = first(first(self.scripts["common/on_actions/GPS_on_actions.txt"], "on_actions"), "on_daily")
         scope = first(first(first(daily, "effect"), "if"), "GPS")

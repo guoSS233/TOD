@@ -3,6 +3,10 @@ on_actions = {
         effect = {
             ROC = {
                 ROC_enter_postwar_tree = yes
+                if = {
+                    limit = { has_country_flag = ROC_postwar_active NOT = { ROC_ce_administration_active = yes } OR = { has_completed_focus = ROC_pw_assembly has_completed_focus = ROC_pw_mixed_economy } }
+                    ROC_pw_open_economic_office = yes
+                }
                 if = { limit = { NOT = { ROC_econ_race_active = yes } OR = { ROC_has_jixugeming = yes ROC_has_lunliuzuozhuang = yes ROC_has_jingchenghezuo = yes } } ROC_econ_finish_race = yes }
                 ROC_ce_initialize = yes
                 ROC_econ_bootstrap = yes

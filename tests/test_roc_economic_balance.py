@@ -70,6 +70,7 @@ class RocEconomy(unittest.TestCase):
             profile,route=routes[ident]
             s=ScriptState(effects,ROC_ce_minister_profile_id=profile);s.focuses.update({'gaizaojingjidezhunbei',route})
             s.bop=False
+            s.missions['ROC_decision_bop_jingjidahui']=700
             self.assertTrue(s.passes(one(block,'available')),ident)
             s.decisions={next(iter(policies))}
             self.assertFalse(s.passes(one(block,'available')),ident)

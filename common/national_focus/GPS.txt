@@ -786,13 +786,16 @@
 		available = {
 		}
 		completion_reward = {
-			add_to_variable = {
-				GPS_diguogongyexinzang_xiaofeiping = -0.1
+			if = {
+				limit = { has_dynamic_modifier = { modifier = GPS_fengyupiaodang } }
+				hidden_effect = {
+					add_to_variable = { GPS_diguogongyexinzang_xiaofeiping = -0.1 }
+				}
+				custom_effect_tooltip = GPS_yazhidifangshantou_xiaoguo
 			}
 			country_event = {
 				id = GPSevents.23
 			}
-			custom_effect_tooltip = GPS_yazhidifangshantou_xiaoguo
 		}
 	}
 	#分化当地将领
@@ -814,13 +817,16 @@
 		available = {
 		}
 		completion_reward = {
-			add_to_variable = {
-				GPS_diguogongyexinzang_xiaofeiping = -0.1
+			if = {
+				limit = { has_dynamic_modifier = { modifier = GPS_fengyupiaodang } }
+				hidden_effect = {
+					add_to_variable = { GPS_diguogongyexinzang_xiaofeiping = -0.1 }
+				}
+				custom_effect_tooltip = GPS_fenhuadangdijiangling_xiaoguo
 			}
 			country_event = {
 				id = GPSevents.24
 			}
-			custom_effect_tooltip = GPS_fenhuadangdijiangling_xiaoguo
 		}
 	}
 	#强化都督府指挥权
@@ -865,6 +871,7 @@
 		continue_if_invalid = no
 		available_if_capitulated = no
 		available = {
+			has_completed_focus = GPS_fenhuadangdijiangling
 		}
 		completion_reward = {
 			army_experience = 15
@@ -955,7 +962,7 @@
 		}
 		completion_reward = {
 			add_to_variable = {
-				GPS_kaifuyitongsansi_xiaofeiping = -0.15
+				GPS_kaifuyitongsansi_xiaofeiping = -0.1
 			}
 			add_stability = -0.05
 			country_event = {
@@ -1038,13 +1045,9 @@
 			add_to_variable = {
 				GPS_kaifuyitongsansi_gongji = 0.1
 			}
-			if = {
-				limit = {
-					NOT = {
-						country_exists = SRC
-					}
-				}
-				add_research_slot = 1
+			hidden_effect = {
+				if = { limit = { NOT = { has_country_flag = GPS_zhuijiaochifei_victory_paid } } set_country_flag = GPS_zhuijiaochifei_victory_pending }
+				GPS_deliver_victory_rewards = yes
 			}
 			country_event = {
 				id = GPSevents.29
@@ -1380,17 +1383,9 @@
 			add_to_variable = {
 				GPS_fengzhaojiaofei_gongji = 0.2
 			}
-			if = {
-				limit = {
-					NOT = {
-						country_exists = SRC
-					}
-				}
-				add_research_slot = 1
-				remove_dynamic_modifier = {
-					modifier = GPS_fengyupiaodang
-				}
-				add_ideas = GPS_junzhengtuanjie
+			hidden_effect = {
+				if = { limit = { NOT = { has_country_flag = GPS_fangshouyibo_victory_paid } } set_country_flag = GPS_fangshouyibo_victory_pending }
+				GPS_deliver_victory_rewards = yes
 			}
 			custom_effect_tooltip = GPS_fangshouyibo_xiaoguo
 			country_event = {
@@ -1485,8 +1480,9 @@
 		}
 		completion_reward = {
 			add_to_variable = {
-				GPS_zhanhouchongjian_shijian = 180
+				GPS_zhanhouchongjian_shijian = 90
 			}
+			hidden_effect = { GPS_renew_reconstruction = yes }
 			add_to_variable = {
 				GPS_zhanhouchongjian_jungong = 0.1
 			}
@@ -1597,8 +1593,9 @@
 		completion_reward = {
 			add_stability = -0.05
 			add_to_variable = {
-				GPS_zhanhouchongjian_shijian = 180
+				GPS_zhanhouchongjian_shijian = 90
 			}
+			hidden_effect = { GPS_renew_reconstruction = yes }
 			add_to_variable = {
 				GPS_zhanhouchongjian_jianzao = 0.1
 			}
@@ -1679,7 +1676,7 @@
 		completion_reward = {
 			add_stability = -0.1
 			add_to_variable = {
-				GPS_junshiguanli_xiaofeiping = -0.1
+				GPS_junshiguanli_xiaofeiping = -0.05
 			}
 			add_to_variable = {
 				GPS_junshiguanli_zhengzhi = -0.1
@@ -1710,8 +1707,9 @@
 		}
 		completion_reward = {
 			add_to_variable = {
-				GPS_zhanhouchongjian_shijian = 180
+				GPS_zhanhouchongjian_shijian = 90
 			}
+			hidden_effect = { GPS_renew_reconstruction = yes }
 			add_to_variable = {
 				GPS_zhanhouchongjian_mingong = 0.1
 			}
@@ -1741,8 +1739,9 @@
 		}
 		completion_reward = {
 			add_to_variable = {
-				GPS_zhanhouchongjian_shijian = 180
+				GPS_zhanhouchongjian_shijian = 90
 			}
+			hidden_effect = { GPS_renew_reconstruction = yes }
 			add_to_variable = {
 				GPS_zhanhouchongjian_jijian = 0.1
 			}
@@ -1869,7 +1868,7 @@
 		prerequisite = {
 			focus = GPS_goujiankanluantizhi
 		}
-		x = 8
+		x = 7
 		y = 7
 		ai_will_do = {
 			factor = 10
