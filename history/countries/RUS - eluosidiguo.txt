@@ -103,3 +103,16 @@ if = {
 		puppet = FET
 	}
 }
+
+# 两种附庸设定均沿用波罗的总督府原有的执政派及总督。
+BLT = {
+	if = {
+		limit = {
+			is_subject_of = RUS
+			has_character = BLT_Bermondt_Avalov
+			has_government = conservative_democracy
+		}
+		set_politics = { ruling_party = authoritarian_oligarchy }
+		promote_character = BLT_Bermondt_Avalov
+	}
+}

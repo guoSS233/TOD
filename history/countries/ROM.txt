@@ -2,6 +2,16 @@
 
 oob = "empty"
 
+recruit_character = ROM_Constantin_Argetoianu
+recruit_character = ROM_Emil_Cioran
+recruit_character = ROM_Corneliu_Cotileanu
+recruit_character = ROM_Alexandru_Cuza
+recruit_character = ROM_Vintila_Bratianu
+recruit_character = ROM_Ion_Duca
+recruit_character = ROM_George_Diamandi
+recruit_character = ROM_Ion_Mihalache
+recruit_character = ROM_Ilia_Cotereu
+
 set_politics = {
 	ruling_party = conservative_democracy
 	last_election = "1936.1.1"
@@ -13,13 +23,7 @@ set_popularities = {
 	conservative_democracy = 100
 }
 
-recruit_character = ROM_Constantin_Argetoianu
-recruit_character = ROM_Emil_Cioran
-recruit_character = ROM_Corneliu_Cotileanu
-recruit_character = ROM_Alexandru_Cuza
-recruit_character = ROM_Vintila_Bratianu
-recruit_character = ROM_Ion_Duca
-recruit_character = ROM_George_Diamandi
-recruit_character = ROM_Ion_Mihalache
-recruit_character = ROM_Ilia_Cotereu
-
+# 同一人兼任两派领袖，开局按国家保守党执政身份就任。
+ROM_Constantin_Argetoianu = {
+	promote_character = { ideology = conservative_democracy_subtype }
+}

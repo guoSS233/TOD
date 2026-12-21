@@ -176,10 +176,22 @@ class ReportedGpsEvents(unittest.TestCase):
                 self.assertEqual(one(event, "fire_only_once"), "yes")
                 self.assertEqual(one(event, "is_triggered_only"), "yes")
                 self.assertEqual(one(event, "trigger"), [("tag", "GPS")])
-                keys = [one(event, "title"), one(event, "desc")]
+                keys = [one(event, "title")]
+                if number in (57, 58):
+                    tag = "STG" if number == 57 else "XBJ"
+                    existing, former = [desc for field, desc in event if field == "desc"]
+                    self.assertEqual(one(existing, "trigger"), [("country_exists", tag)])
+                    self.assertEqual(one(former, "trigger"), [("NOT", [("country_exists", tag)])])
+                    self.assertNotEqual(one(existing, "text"), one(former, "text"))
+                    keys.extend([one(existing, "text"), one(former, "text")])
+                else:
+                    keys.append(one(event, "desc"))
                 for _, option in [(k, v) for k, v in event if k == "option"]:
                     keys.append(one(option, "name"))
                     allowed = {"name", "country_event"} if number < 57 else {"name", "trigger", "set_country_flag", "XBJ", "STG", "unlock_decision_category_tooltip"}
+                    if number == 59:
+                        allowed.add("custom_effect_tooltip")
+                        keys.extend(v for k, v in option if k == "custom_effect_tooltip")
                     self.assertTrue(all(k in allowed for k, _ in option), "The event must not repeat numerical focus rewards")
                 for key in set(keys):
                     self.assertEqual(len(re.findall(rf'^\s*{re.escape(key)}:0\s+".+"\s*$', loc, re.M)), 1)
@@ -200,6 +212,8 @@ class ReportedGpsEvents(unittest.TestCase):
         self.assertEqual(len(choices), 3)
         for index, (tag, other, flag) in enumerate((("XBJ", "STG", "GPS_huijianjiaotongxi"), ("STG", "XBJ", "GPS_huijianwubeixi"))):
             choice = choices[index]
+            self.assertEqual(one(choice, "custom_effect_tooltip"), f"GPS_join_{tag}_tt")
+            self.assertNotEqual(one(choice, "name"), one(choices[1 - index], "name"))
             state = GPSState()
             state.flags.add(flag)
             for alive, rival, expected in ((True, False, True), (False, False, False), (True, True, False)):

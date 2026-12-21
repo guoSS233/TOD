@@ -10,6 +10,7 @@ WJP_han_assembly_legislative_category = {
 		days_re_enable = 25
 		fire_only_once = no
 		complete_effect = {
+			custom_effect_tooltip = WJP_han_assembly_domain_budget_effect_tt
 			custom_effect_tooltip = WJP_han_assembly_current_support_tt
 			hidden_effect = {
 				add_to_variable = { WJP_han_tosa_satsuma = 5 }
@@ -29,6 +30,7 @@ WJP_han_assembly_legislative_category = {
 		days_re_enable = 25
 		fire_only_once = no
 		complete_effect = {
+			custom_effect_tooltip = WJP_han_assembly_central_reserve_effect_tt
 			custom_effect_tooltip = WJP_han_assembly_current_support_tt
 			hidden_effect = {
 				add_to_variable = { WJP_han_tosa_choshu = 5 }
@@ -48,6 +50,7 @@ WJP_han_assembly_legislative_category = {
 		days_re_enable = 20
 		fire_only_once = no
 		complete_effect = {
+			custom_effect_tooltip = WJP_han_assembly_ship_plan_effect_tt
 			custom_effect_tooltip = WJP_han_assembly_current_support_tt
 			hidden_effect = {
 				add_to_variable = { WJP_han_tosa_satsuma = 3 }
@@ -67,6 +70,7 @@ WJP_han_assembly_legislative_category = {
 		days_re_enable = 20
 		fire_only_once = no
 		complete_effect = {
+			custom_effect_tooltip = WJP_han_assembly_railway_effect_tt
 			custom_effect_tooltip = WJP_han_assembly_current_support_tt
 			hidden_effect = {
 				add_to_variable = { WJP_han_tosa_choshu = 3 }
@@ -88,6 +92,7 @@ WJP_han_assembly_legislative_category = {
 		days_re_enable = 25
 		fire_only_once = no
 		complete_effect = {
+			custom_effect_tooltip = WJP_han_assembly_mori_army_meeting_effect_tt
 			custom_effect_tooltip = WJP_han_assembly_current_support_tt
 			add_command_power = -5
 			hidden_effect = {
@@ -108,6 +113,7 @@ WJP_han_assembly_legislative_category = {
 		days_re_enable = 25
 		fire_only_once = no
 		complete_effect = {
+			custom_effect_tooltip = WJP_han_assembly_shimazu_navy_inspection_effect_tt
 			custom_effect_tooltip = WJP_han_assembly_current_support_tt
 			add_command_power = -5
 			hidden_effect = {
@@ -126,6 +132,7 @@ WJP_han_assembly_legislative_category = {
 		days_re_enable = 15
 		fire_only_once = no
 		complete_effect = {
+			custom_effect_tooltip = WJP_han_assembly_audience_east_taikun_effect_tt
 			custom_effect_tooltip = WJP_han_assembly_current_support_tt
 			hidden_effect = {
 				add_to_variable = { WJP_han_tosa_satsuma = 3 }
@@ -143,6 +150,7 @@ WJP_han_assembly_legislative_category = {
 		days_re_enable = 15
 		fire_only_once = no
 		complete_effect = {
+			custom_effect_tooltip = WJP_han_assembly_audience_ming_envoy_effect_tt
 			custom_effect_tooltip = WJP_han_assembly_current_support_tt
 			hidden_effect = {
 				add_to_variable = { WJP_han_hizen_choshu = 3 }
@@ -341,3 +349,78 @@ WJP_parliament_legislation_category = {
 	}
 }
 
+# 内阁工程须另行拨款，工期届满后才交付。
+WJP_fiscal_projects = {
+	WJP_capital_works = {
+		icon = GFX_decision_generic_factory
+		visible = {
+			has_completed_focus = WJP_new_infrastructure
+			NOT = { has_country_flag = WJP_capital_works_done }
+		}
+		available = {
+			capital_scope = { is_owned_by = ROOT is_controlled_by = ROOT }
+		}
+		cost = 35
+		days_remove = 35
+		fire_only_once = no
+		ai_will_do = { factor = 1 }
+		remove_effect = {
+			custom_effect_tooltip = WJP_capital_works_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						has_completed_focus = WJP_new_infrastructure
+						NOT = { has_country_flag = WJP_capital_works_done }
+						capital_scope = { is_owned_by = ROOT is_controlled_by = ROOT }
+					}
+					capital_scope = {
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					}
+					set_country_flag = WJP_capital_works_done
+				}
+				else_if = {
+					limit = { NOT = { has_country_flag = WJP_capital_works_done } }
+					add_political_power = 35
+				}
+			}
+		}
+	}
+
+	WJP_ship_orders = {
+		icon = GFX_decision_generic_naval
+		visible = {
+			has_completed_focus = WJP_promote_trade
+			NOT = { has_country_flag = WJP_ship_orders_done }
+		}
+		available = {
+			any_owned_state = { is_controlled_by = ROOT is_core_of = ROOT is_coastal = yes }
+		}
+		cost = 35
+		days_remove = 35
+		fire_only_once = no
+		ai_will_do = { factor = 1 }
+		remove_effect = {
+			custom_effect_tooltip = WJP_ship_orders_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						has_completed_focus = WJP_promote_trade
+						NOT = { has_country_flag = WJP_ship_orders_done }
+						any_owned_state = { is_controlled_by = ROOT is_core_of = ROOT is_coastal = yes }
+					}
+					random_owned_controlled_state = {
+						limit = { is_core_of = ROOT is_coastal = yes }
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = { type = dockyard level = 1 instant_build = yes }
+					}
+					set_country_flag = WJP_ship_orders_done
+				}
+				else_if = {
+					limit = { NOT = { has_country_flag = WJP_ship_orders_done } }
+					add_political_power = 35
+				}
+			}
+		}
+	}
+}

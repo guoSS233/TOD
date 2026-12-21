@@ -7480,7 +7480,14 @@ country_event = {
 country_event = {
 	id = GPSevents.57
 	title = GPSevents.57.t
-	desc =GPSevents.57.d
+	desc = {
+		trigger = { country_exists = STG }
+		text = GPSevents.57.d
+	}
+	desc = {
+		trigger = { NOT = { country_exists = STG } }
+		text = GPSevents.57.d_former
+	}
 	picture = GFX_report_event_chinese_soldiers_fighting
 
 	fire_only_once = yes
@@ -7497,7 +7504,14 @@ country_event = {
 country_event = {
 	id = GPSevents.58
 	title = GPSevents.58.t
-	desc =GPSevents.58.d
+	desc = {
+		trigger = { country_exists = XBJ }
+		text = GPSevents.58.d
+	}
+	desc = {
+		trigger = { NOT = { country_exists = XBJ } }
+		text = GPSevents.58.d_former
+	}
 	picture = GFX_report_event_chinese_soldiers_fighting
 
 	fire_only_once = yes
@@ -7529,6 +7543,7 @@ country_event = {
 			NOT = {country_exists = STG}
 		}
 		name = GPSevents.59.a
+		custom_effect_tooltip = GPS_join_XBJ_tt
 		XBJ = {
 			set_autonomy = {
 				target = GPS
@@ -7543,7 +7558,8 @@ country_event = {
 			country_exists = STG
 			NOT = {country_exists = XBJ}
 		}
-		name = GPSevents.59.a
+		name = GPSevents.59.c
+		custom_effect_tooltip = GPS_join_STG_tt
 		STG = {
 			set_autonomy = {
 				target = GPS

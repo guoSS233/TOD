@@ -66,7 +66,13 @@ country_event = {
 	is_triggered_only = yes
 	trigger = { tag = WJP has_country_flag = WJP_parliament_bill_passed }
 	immediate = { hidden_effect = { WJP_parliament_budget_archive_migrate_effect = yes } }
-	option = { name = WJP_parliament.100.a }
+	option = {
+		name = WJP_parliament.100.a
+		hidden_effect = {
+			clr_country_flag = WJP_okubo_settlement_pending
+			WJP_complete_okubo_mandate_effect = yes
+		}
+	}
 }
 
 country_event = {

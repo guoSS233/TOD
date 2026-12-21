@@ -282,7 +282,6 @@ country_event = {
         set_global_flag = global_flag_ROC_SRC_hetan_zhengzhi_1_zhudao
         ROC_SRC_hetan_scripted_effects = yes
         country_event = { id = ROC_SRC_hetan_event.12 days = 15 }
-        set_country_flag = country_flag_ROC_SRC_hetan_zhengzhi_zhizheng_1
         if = {
             limit = {
                 original_tag = SRC
@@ -357,11 +356,10 @@ country_event = {
 
     option = {
         name = ROC_SRC_hetan_event.9.a
-        custom_effect_tooltip = ROC_SRC_hetan_zhengzhi_1_zhudao_tooltip
+        custom_effect_tooltip = ROC_SRC_hetan_zhengzhi_1_pianxiang_tooltip
         set_global_flag = global_flag_ROC_SRC_hetan_zhengzhi_1_hezuo
         country_event = { id = ROC_SRC_hetan_event.12 days = 15 }
         ROC_SRC_hetan_scripted_effects = yes
-        set_country_flag = country_flag_ROC_SRC_hetan_zhengzhi_zhizheng_2
         if = {
             limit = {
                 original_tag = SRC
@@ -502,7 +500,7 @@ country_event = {
         set_global_flag = global_flag_ROC_SRC_hetan_zhengzhi_1_jingxuan
         custom_effect_tooltip = ROC_SRC_hetan_zhengzhi_1_jingxuan_tooltip
         country_event = { id = ROC_SRC_hetan_event.12 days = 15 }
-        add_to_variable = { hetan_ROC_SRC_var_fenqi = 2 }
+        set_country_flag = country_flag_ROC_SRC_hetan_zhengzhi_zhizheng_3
         ROC_SRC_hetan_scripted_effects = yes
         if = {
             limit = {
@@ -512,7 +510,6 @@ country_event = {
                 set_country_flag = country_flag_ROC_SRC_hetan_zhengzhi_zhizheng_3
                 country_event = ROC_SRC_hetan_event.1000
                 ROC_SRC_hetan_scripted_effects = yes
-                add_to_variable = { hetan_ROC_SRC_var_fenqi = 2 }
             }
         }
         else_if = {
@@ -523,7 +520,6 @@ country_event = {
                 set_country_flag = country_flag_ROC_SRC_hetan_zhengzhi_zhizheng_3
                 country_event = ROC_SRC_hetan_event.1000
                 ROC_SRC_hetan_scripted_effects = yes
-                add_to_variable = { hetan_ROC_SRC_var_fenqi = 2 }
             }
         }
         ai_chance = {
@@ -534,6 +530,7 @@ country_event = {
         name = ROC_SRC_hetan_event.11.b
         set_global_flag = global_flag_ROC_SRC_hetan_zhengzhi_1_lose
         custom_effect_tooltip = ROC_SRC_hetan_zhengzhi_1_lose_tooltip
+        add_to_variable = { hetan_ROC_SRC_var_fenqi = 2 }
         country_event = { id = ROC_SRC_hetan_event.12 days = 15 }
         if = {
             limit = {
@@ -541,6 +538,7 @@ country_event = {
             }
             ROC = {
                 country_event = ROC_SRC_hetan_event.1001
+                add_to_variable = { hetan_ROC_SRC_var_fenqi = 2 }
                 ROC_SRC_hetan_scripted_effects = yes
             }
         }
@@ -550,6 +548,7 @@ country_event = {
             }
             SRC = {
                 country_event = ROC_SRC_hetan_event.1001
+                add_to_variable = { hetan_ROC_SRC_var_fenqi = 2 }
                 ROC_SRC_hetan_scripted_effects = yes
             }
         }
@@ -1171,7 +1170,7 @@ country_event = {
                 original_tag = ROC
             }
             SRC = {
-                country_event = ROC_SRC_hetan_event.15
+                country_event = ROC_SRC_hetan_event.1000
                 set_country_flag = country_flag_ROC_SRC_hetan_junshi_5
                 ROC_SRC_hetan_scripted_effects = yes
             }
@@ -1181,7 +1180,7 @@ country_event = {
                 original_tag = SRC
             }
             ROC = {
-                country_event = ROC_SRC_hetan_event.15
+                country_event = ROC_SRC_hetan_event.1000
                 set_country_flag = country_flag_ROC_SRC_hetan_junshi_5
                 ROC_SRC_hetan_scripted_effects = yes
             }
@@ -1367,11 +1366,11 @@ country_event = {
         }
     }
     option = {
-        name = ROC_SRC_hetan_event.17.b
+        name = ROC_SRC_hetan_event.17.c
         trigger = {
             has_global_flag = global_flag_ROC_SRC_hetan_junshi_2_zhengzhiweiyuan
         }
-        set_global_flag = global_flag_ROC_SRC_hetan_junshi_2_zhengzhiweiyuan
+        custom_effect_tooltip = ROC_SRC_hetan_junshi_2_zhengzhiweiyuan_tooltip
         set_global_flag = global_flag_ROC_SRC_hetan_junshi_2_complete
         set_country_flag = country_flag_ROC_SRC_hetan_junshi_zhengzhiweiyuan
         set_global_flag = global_flag_ROC_SRC_hetan_junshi_zhengzhiweiyuan
@@ -1405,7 +1404,7 @@ country_event = {
         }
     }
     option = {
-        name = ROC_SRC_hetan_event.16.c
+        name = ROC_SRC_hetan_event.17.b
         trigger = {
             has_global_flag = global_flag_ROC_SRC_hetan_junshi_2_zhengzhiweiyuan
         }
@@ -1443,7 +1442,7 @@ country_event = {
         }
     }
     option = {
-        name = ROC_SRC_hetan_event.17.e
+        name = ROC_SRC_hetan_event.17.f
         trigger = {
             has_global_flag = global_flag_ROC_SRC_hetan_junshi_2_junshishouce
         }
@@ -1481,7 +1480,7 @@ country_event = {
         }
     }
     option = {
-        name = ROC_SRC_hetan_event.16.f
+        name = ROC_SRC_hetan_event.17.e
         trigger = {
             has_global_flag = global_flag_ROC_SRC_hetan_junshi_2_junshishouce
         }
@@ -1520,7 +1519,7 @@ country_event = {
         }
     }
     option = {
-        name = ROC_SRC_hetan_event.16.g
+        name = ROC_SRC_hetan_event.17.h
         trigger = {
             has_global_flag = global_flag_ROC_SRC_hetan_junshi_2_weichixianzhuang
         }
@@ -1558,7 +1557,7 @@ country_event = {
         }
     }
     option = {
-        name = ROC_SRC_hetan_event.16.g
+        name = ROC_SRC_hetan_event.17.g
         trigger = {
             has_global_flag = global_flag_ROC_SRC_hetan_junshi_2_weichixianzhuang
         }
@@ -2142,6 +2141,7 @@ country_event = {
         }
         custom_effect_tooltip = ROC_SRC_hetan_jingji_1_lose_tooltip
         set_country_flag = country_flag_ROC_SRC_hetan_jingji_suoyouzhi_lose
+        set_global_flag = global_flag_ROC_SRC_hetan_jingji_suoyouzhi_lose
         country_event = { id = ROC_SRC_hetan_event.20 days = 15 }
         if = {
             limit = {
@@ -2619,7 +2619,7 @@ country_event = {
             has_global_flag = global_flag_ROC_SRC_hetan_jingji_shouduan_qiangzhihebing
         }
         custom_effect_tooltip = ROC_SRC_hetan_jingji_2_lose_tooltip
-        set_global_flag = country_flag_ROC_SRC_hetan_jingji_shouduan_lose
+        set_country_flag = country_flag_ROC_SRC_hetan_jingji_shouduan_lose
         set_global_flag = global_flag_ROC_SRC_hetan_jingji_complete
         set_global_flag = global_flag_ROC_SRC_hetan_jingji_shouduan_lose
         if = {
@@ -2628,7 +2628,7 @@ country_event = {
             }
             SRC = {
                 country_event = ROC_SRC_hetan_event.1001
-                set_global_flag = country_flag_ROC_SRC_hetan_jingji_shouduan_lose
+                set_country_flag = country_flag_ROC_SRC_hetan_jingji_shouduan_lose
                 ROC_SRC_hetan_scripted_effects = yes
             }
         }
@@ -2638,7 +2638,7 @@ country_event = {
             }
             ROC = {
                 country_event = ROC_SRC_hetan_event.1001
-                set_global_flag = country_flag_ROC_SRC_hetan_jingji_shouduan_lose
+                set_country_flag = country_flag_ROC_SRC_hetan_jingji_shouduan_lose
                 ROC_SRC_hetan_scripted_effects = yes
             }
         }
@@ -2728,7 +2728,7 @@ country_event = {
             has_global_flag = global_flag_ROC_SRC_hetan_jingji_shouduan_zhengshou
         }
         custom_effect_tooltip = ROC_SRC_hetan_jingji_2_lose_tooltip
-        set_global_flag = country_flag_ROC_SRC_hetan_jingji_shouduan_lose
+        set_country_flag = country_flag_ROC_SRC_hetan_jingji_shouduan_lose
         set_global_flag = global_flag_ROC_SRC_hetan_jingji_complete
         set_global_flag = global_flag_ROC_SRC_hetan_jingji_shouduan_lose
         if = {
@@ -2737,7 +2737,7 @@ country_event = {
             }
             SRC = {
                 country_event = ROC_SRC_hetan_event.1001
-                set_global_flag = country_flag_ROC_SRC_hetan_jingji_shouduan_lose
+                set_country_flag = country_flag_ROC_SRC_hetan_jingji_shouduan_lose
                 ROC_SRC_hetan_scripted_effects = yes
             }
         }
@@ -2747,7 +2747,7 @@ country_event = {
             }
             ROC = {
                 country_event = ROC_SRC_hetan_event.1001
-                set_global_flag = country_flag_ROC_SRC_hetan_jingji_shouduan_lose
+                set_country_flag = country_flag_ROC_SRC_hetan_jingji_shouduan_lose
                 ROC_SRC_hetan_scripted_effects = yes
             }
         }

@@ -47,3 +47,28 @@ WJP_parliament_bill_can_submit = {
 		NOT = { has_country_flag = WJP_parliament_bill_active }
 	}
 }
+
+# 归档中的年度预算优先。旧档缺失预算栏时，只认唯一的原始预算选择。
+WJP_budget_allows_expansion = {
+	has_country_flag = WJP_parliament_bill_passed
+	OR = {
+		check_variable = { var = WJP_parliament_budget_archive_budget value = 2 compare = equals }
+		AND = {
+			check_variable = { var = WJP_parliament_budget_archive_budget value = 0 compare = equals }
+			has_country_flag = WJP_parliament_budget_kokumu
+			NOT = { has_country_flag = WJP_parliament_budget_minsei }
+		}
+	}
+}
+
+WJP_budget_allows_austerity = {
+	has_country_flag = WJP_parliament_bill_passed
+	OR = {
+		check_variable = { var = WJP_parliament_budget_archive_budget value = 1 compare = equals }
+		AND = {
+			check_variable = { var = WJP_parliament_budget_archive_budget value = 0 compare = equals }
+			has_country_flag = WJP_parliament_budget_minsei
+			NOT = { has_country_flag = WJP_parliament_budget_kokumu }
+		}
+	}
+}

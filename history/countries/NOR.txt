@@ -2,6 +2,11 @@
 
 oob = "empty"
 
+if = {
+	limit = { NOT = { has_character = NOR_Johan_Nygaardsvold } }
+	recruit_character = NOR_Johan_Nygaardsvold
+}
+
 	set_politics = {
 		ruling_party = social_democrat
 		last_election = "1936.1.1"
@@ -22,12 +27,5 @@ oob = "empty"
 		agroindustrial_socialism = 0
 		sacred_revivalism = 0
 	}
-	
-	create_country_leader = {
-		name = "Thorvald Stauning"
-		desc = "POLITICS_THORVALD_STAUNING_DESC"
-		picture = "gfx/leaders/DEN/Portrait_DEN_Thorvald_Stauning.png"
-		expire = "1965.1.1"
-		ideology = social_democrat_subtype
-	}
 
+promote_character = NOR_Johan_Nygaardsvold

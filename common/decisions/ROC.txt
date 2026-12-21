@@ -1326,18 +1326,20 @@ ROC_focus_quanguogeming = {#全国革命
 	    }
 		visible = {
 			has_completed_focus = yueguoshanhaiguan
+			country_exists = GPS
+			NOT = { has_war_with = GPS }
+		}
+		cancel_trigger = {
 			OR = {
-				country_exists = GPS 
-				GPS = {
-					NOT = { has_war_with = ROC }
-				}
+				NOT = { country_exists = GPS }
+				has_war_with = GPS
 			}
 		}
 		remove_effect = {
 			declare_war_on = { target = GPS type = annex_everything }
 		}
 	}
-	ROC_decision_geming_hongjun = {#对东北宣战
+	ROC_decision_geming_hongjun = {#和谈破裂后对红军宣战
 		icon = generic_civil_support	
 		cost = 10
 		days_remove = 10
@@ -1351,19 +1353,24 @@ ROC_focus_quanguogeming = {#全国革命
 	    }
 		visible = {
 			has_completed_focus = yueguoshanhaiguan
-			OR = {
-				country_exists = SRC 
-				SRC = {
-					NOT = { has_war_with = SRC }
-				}
-			}
+			country_exists = SRC
+			NOT = { has_war_with = SRC }
 			OR = {
 				has_global_flag = global_flag_hetan_ROC_SRC_fail
 				has_global_flag = global_flag_ROC_SRC_hetan_lose
 			}
 		}
+		cancel_trigger = {
+			OR = {
+				NOT = { country_exists = SRC }
+				has_war_with = SRC
+			}
+		}
 		remove_effect = {
-			declare_war_on = { target = SCG type = annex_everything }
+			if = {
+				limit = { country_exists = SCG NOT = { has_war_with = SCG } }
+				declare_war_on = { target = SCG type = annex_everything }
+			}
 			declare_war_on = { target = SRC type = annex_everything }
 		}
 	}
@@ -1430,7 +1437,7 @@ ROC_focus_quanguogeming = {#全国革命
 			declare_war_on = { target = MOB type = annex_everything }
 		}
 	}
-	ROC_decision_geming_SCG = {#对漠北宣战
+	ROC_decision_geming_SCG = {#和平统一四川红军
 		icon = generic_civil_support	
 		cost = 10
 		days_remove = 10

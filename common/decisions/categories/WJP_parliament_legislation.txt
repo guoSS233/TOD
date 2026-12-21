@@ -7,3 +7,15 @@ WJP_parliament_legislation_category = {
 	}
 	priority = 130
 }
+
+WJP_fiscal_projects = {
+	icon = GFX_decision_generic_construction
+	allowed = { tag = WJP }
+	visible = {
+		OR = {
+			AND = { has_completed_focus = WJP_new_infrastructure NOT = { has_country_flag = WJP_capital_works_done } }
+			AND = { has_completed_focus = WJP_promote_trade NOT = { has_country_flag = WJP_ship_orders_done } }
+		}
+	}
+	priority = 129
+}

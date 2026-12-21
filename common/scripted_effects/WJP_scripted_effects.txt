@@ -427,11 +427,11 @@ WJP_parliament_budget_archive_snapshot_effect = {
 			set_variable = { WJP_parliament_budget_archive_plan = 2 }
 		}
 		if = {
-			limit = { has_country_flag = WJP_parliament_budget_minsei }
+			limit = { has_country_flag = WJP_parliament_budget_minsei NOT = { has_country_flag = WJP_parliament_budget_kokumu } }
 			set_variable = { WJP_parliament_budget_archive_budget = 1 }
 		}
 		else_if = {
-			limit = { has_country_flag = WJP_parliament_budget_kokumu }
+			limit = { has_country_flag = WJP_parliament_budget_kokumu NOT = { has_country_flag = WJP_parliament_budget_minsei } }
 			set_variable = { WJP_parliament_budget_archive_budget = 2 }
 		}
 		set_country_flag = WJP_parliament_budget_archived
@@ -566,6 +566,7 @@ WJP_parliament_bill_maintenance_effect = {
 	WJP_parliament_attitudes_initialize_effect = yes
 	WJP_parliament_attitudes_refresh_effect = yes
 	WJP_parliament_budget_archive_migrate_effect = yes
+	WJP_complete_okubo_mandate_effect = yes
 	if = {
 		limit = {
 			has_country_flag = WJP_economic_bill_submitted
@@ -600,6 +601,7 @@ WJP_parliament_bill_resolve_timeout_effect = {
 			clr_country_flag = WJP_parliament_bill_active
 			clr_country_flag = WJP_parliament_bill_rejected
 			set_variable = { WJP_parliament_review_days = 0 }
+			set_country_flag = WJP_okubo_settlement_pending
 			country_event = { id = WJP_parliament.100 days = 1 }
 		}
 		else = {
@@ -798,5 +800,44 @@ WJP_parliament_social_archive_snapshot_effect = {
 		if = { limit = { has_country_flag = WJP_national_social_health_act_passed } set_country_flag = WJP_national_social_health_act_archived }
 		if = { limit = { has_country_flag = WJP_workplace_safety_act_passed } set_country_flag = WJP_workplace_safety_act_archived }
 		set_country_flag = WJP_parliament_social_archived
+	}
+}
+
+# 结算选项确认后授命。旧档已结算且没有待确认的事件，可由每日维护补接。
+WJP_complete_okubo_mandate_effect = {
+	if = {
+		limit = {
+			tag = WJP
+			has_country_flag = WJP_parliament_bill_passed
+			NOT = { has_country_flag = WJP_okubo_settlement_pending }
+			has_completed_focus = WJP_waiting_for_godot
+			NOT = { has_completed_focus = WJP_okubo_mandate }
+		}
+		complete_national_focus = WJP_okubo_mandate
+	}
+}
+
+# 只替换仍生效的财荒，避免把已消除的旧惩罚带回。先前广岛救济的四种结果在此合流。
+WJP_relieve_depression_effect = {
+	if = {
+		limit = {
+			OR = {
+				has_idea = WJP_depression_strike
+				has_idea = WJP_depression_recovery
+				has_idea = WJP_depression_stable
+				has_idea = WJP_depression_stable_recovery
+			}
+		}
+		remove_ideas = WJP_depression_strike
+		remove_ideas = WJP_depression_recovery
+		remove_ideas = WJP_depression_stable
+		remove_ideas = WJP_depression_stable_recovery
+		add_ideas = WJP_depression_prices
+	}
+}
+WJP_settle_depression_effect = {
+	if = {
+		limit = { has_idea = WJP_depression_prices }
+		swap_ideas = { remove_idea = WJP_depression_prices add_idea = WJP_depression_restructured }
 	}
 }

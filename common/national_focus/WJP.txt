@@ -233,4 +233,360 @@ focus_tree = {
 			hidden_effect = { WJP_steady_improvement_reward_effect = yes }
 		}
 	}
+
+	# 大久保内阁与年度财政方针
+	focus = {
+		id = WJP_okubo_mandate
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = WJP_waiting_for_godot }
+		available = { custom_trigger_tooltip = { tooltip = WJP_okubo_mandate_available_tt hidden_trigger = { always = no } } }
+		cost = 1
+		x = 8
+		y = 6
+		completion_reward = {
+			custom_effect_tooltip = WJP_okubo_mandate_reward_tt
+			hidden_effect = {}
+		}
+	}
+
+	focus = {
+		id = WJP_overcome_depression
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = WJP_okubo_mandate }
+		cost = 1
+		x = 8
+		y = 7
+		completion_reward = {
+			custom_effect_tooltip = WJP_overcome_depression_reward_tt
+			hidden_effect = { add_political_power = 25 }
+		}
+	}
+
+	focus = {
+		id = WJP_fiscal_expansion
+		icon = GFX_goal_generic_construction
+		prerequisite = { focus = WJP_overcome_depression }
+		mutually_exclusive = { focus = WJP_fiscal_austerity }
+		available = { custom_trigger_tooltip = { tooltip = WJP_budget_expansion_tt hidden_trigger = { WJP_budget_allows_expansion = yes } } }
+		cost = 1
+		x = 4
+		y = 8
+		completion_reward = {
+			custom_effect_tooltip = WJP_fiscal_expansion_reward_tt
+			hidden_effect = {
+				set_variable = { WJP_fiscal_cap = 0.05 }
+				set_variable = { WJP_fiscal_growth = 0 }
+				set_variable = { WJP_fiscal_population = 0 }
+				set_variable = { WJP_fiscal_trade = 0 }
+				set_variable = { WJP_fiscal_stability = 0 }
+				set_variable = { WJP_fiscal_construction = 0 }
+				add_dynamic_modifier = { modifier = WJP_expansion_program }
+			}
+		}
+	}
+
+	focus = {
+		id = WJP_agricultural_council
+		icon = GFX_goal_generic_consumer_goods
+		prerequisite = { focus = WJP_fiscal_expansion }
+		cost = 2
+		x = 2
+		y = 9
+		completion_reward = {
+			custom_effect_tooltip = WJP_agricultural_council_reward_tt
+			hidden_effect = { add_to_variable = { WJP_fiscal_population = 0.10 } }
+		}
+	}
+
+	focus = {
+		id = WJP_financial_relief
+		icon = GFX_goal_generic_positive_trade_relations
+		prerequisite = { focus = WJP_fiscal_expansion }
+		cost = 3
+		x = 6
+		y = 9
+		completion_reward = {
+			custom_effect_tooltip = WJP_financial_relief_reward_tt
+			hidden_effect = { set_variable = { WJP_fiscal_cap = 0.10 } }
+		}
+	}
+
+	focus = {
+		id = WJP_farm_price_coordination
+		icon = GFX_goal_generic_consumer_goods
+		prerequisite = { focus = WJP_agricultural_council }
+		prerequisite = { focus = WJP_financial_relief }
+		cost = 3
+		x = 0
+		y = 10
+		completion_reward = {
+			custom_effect_tooltip = WJP_farm_price_coordination_reward_tt
+			hidden_effect = { WJP_relieve_depression_effect = yes }
+		}
+	}
+
+	focus = {
+		id = WJP_rural_irrigation
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = WJP_agricultural_council }
+		cost = 1
+		x = 2
+		y = 10
+		completion_reward = {
+			custom_effect_tooltip = WJP_rural_irrigation_reward_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = { is_controlled_by = ROOT infrastructure < 5 }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = WJP_yen_exchange
+		icon = GFX_goal_generic_trade
+		prerequisite = { focus = WJP_financial_relief }
+		cost = 3
+		x = 6
+		y = 10
+		completion_reward = {
+			custom_effect_tooltip = WJP_yen_exchange_reward_tt
+			hidden_effect = { set_variable = { WJP_fiscal_trade = -0.10 } }
+		}
+	}
+
+	focus = {
+		id = WJP_curb_farm_extortion
+		icon = GFX_goal_generic_civilian_oversight
+		prerequisite = { focus = WJP_farm_price_coordination }
+		prerequisite = { focus = WJP_rural_irrigation }
+		cost = 2
+		x = 1
+		y = 11
+		completion_reward = {
+			custom_effect_tooltip = WJP_curb_farm_extortion_reward_tt
+			hidden_effect = { WJP_settle_depression_effect = yes }
+		}
+	}
+
+	focus = {
+		id = WJP_simple_insurance
+		icon = GFX_goal_generic_construct_public_housing
+		prerequisite = { focus = WJP_yen_exchange }
+		cost = 3
+		x = 4
+		y = 11
+		completion_reward = {
+			custom_effect_tooltip = WJP_simple_insurance_reward_tt
+			hidden_effect = { set_variable = { WJP_fiscal_growth = 0.05 } }
+		}
+	}
+
+	focus = {
+		id = WJP_private_mutual_aid
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = WJP_yen_exchange }
+		cost = 2
+		x = 7
+		y = 11
+		completion_reward = {
+			custom_effect_tooltip = WJP_private_mutual_aid_reward_tt
+			hidden_effect = { add_to_variable = { WJP_fiscal_population = 0.10 } }
+		}
+	}
+
+	focus = {
+		id = WJP_new_infrastructure
+		icon = GFX_goal_generic_railroad
+		prerequisite = { focus = WJP_curb_farm_extortion }
+		prerequisite = { focus = WJP_simple_insurance }
+		cost = 3
+		x = 1
+		y = 12
+		completion_reward = {
+			custom_effect_tooltip = WJP_new_infrastructure_reward_tt
+			hidden_effect = {
+				set_variable = { WJP_fiscal_stability = 0.05 }
+				set_variable = { WJP_fiscal_construction = 0.10 }
+			}
+		}
+	}
+
+	focus = {
+		id = WJP_public_healthcare
+		icon = GFX_goal_generic_construct_public_housing
+		prerequisite = { focus = WJP_new_infrastructure }
+		prerequisite = { focus = WJP_simple_insurance }
+		cost = 2
+		x = 4
+		y = 13
+		completion_reward = {
+			custom_effect_tooltip = WJP_public_healthcare_reward_tt
+			hidden_effect = {
+				add_stability = 0.05
+				set_variable = { WJP_fiscal_trade = 0 }
+			}
+		}
+	}
+
+	focus = {
+		id = WJP_fiscal_austerity
+		icon = GFX_goal_generic_consumer_goods
+		prerequisite = { focus = WJP_overcome_depression }
+		mutually_exclusive = { focus = WJP_fiscal_expansion }
+		available = { custom_trigger_tooltip = { tooltip = WJP_budget_austerity_tt hidden_trigger = { WJP_budget_allows_austerity = yes } } }
+		cost = 1
+		x = 13
+		y = 8
+		completion_reward = {
+			custom_effect_tooltip = WJP_fiscal_austerity_reward_tt
+			hidden_effect = {
+				set_variable = { WJP_fiscal_administration = 0 }
+				set_variable = { WJP_fiscal_growth = 0 }
+				set_variable = { WJP_fiscal_trade = 0 }
+				add_dynamic_modifier = { modifier = WJP_austerity_program }
+			}
+		}
+	}
+
+	focus = {
+		id = WJP_halt_blind_construction
+		icon = GFX_goal_generic_construction2
+		prerequisite = { focus = WJP_fiscal_austerity }
+		cost = 3
+		x = 9
+		y = 9
+		completion_reward = {
+			custom_effect_tooltip = WJP_halt_blind_construction_reward_tt
+			hidden_effect = { add_political_power = 20 }
+		}
+	}
+
+	focus = {
+		id = WJP_bank_holiday
+		icon = GFX_goal_generic_civilian_oversight
+		prerequisite = { focus = WJP_fiscal_austerity }
+		cost = 2
+		x = 11
+		y = 9
+		completion_reward = {
+			custom_effect_tooltip = WJP_bank_holiday_reward_tt
+			hidden_effect = {
+				add_political_power = 30
+				add_stability = -0.01
+			}
+		}
+	}
+
+	focus = {
+		id = WJP_sell_state_assets
+		icon = GFX_goal_generic_construct_civilian
+		prerequisite = { focus = WJP_fiscal_austerity }
+		cost = 1
+		x = 13
+		y = 9
+		completion_reward = {
+			custom_effect_tooltip = WJP_sell_state_assets_reward_tt
+			hidden_effect = { add_political_power = 15 }
+		}
+	}
+
+	focus = {
+		id = WJP_reduce_staff
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = WJP_fiscal_austerity }
+		cost = 4
+		x = 15
+		y = 9
+		completion_reward = {
+			custom_effect_tooltip = WJP_reduce_staff_reward_tt
+			hidden_effect = { set_variable = { WJP_fiscal_administration = 0.05 } }
+		}
+	}
+
+	focus = {
+		id = WJP_relax_grain_prices
+		icon = GFX_goal_generic_consumer_goods
+		prerequisite = { focus = WJP_fiscal_austerity }
+		cost = 3
+		x = 17
+		y = 9
+		completion_reward = {
+			custom_effect_tooltip = WJP_relax_grain_prices_reward_tt
+			hidden_effect = { set_variable = { WJP_fiscal_trade = 0.05 } }
+		}
+	}
+
+	focus = {
+		id = WJP_abandon_zombies
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = WJP_halt_blind_construction }
+		cost = 3
+		x = 9
+		y = 10
+		completion_reward = {
+			custom_effect_tooltip = WJP_abandon_zombies_reward_tt
+			hidden_effect = { WJP_relieve_depression_effect = yes }
+		}
+	}
+
+	focus = {
+		id = WJP_precious_metals
+		icon = GFX_goal_generic_trade
+		prerequisite = { focus = WJP_bank_holiday }
+		prerequisite = { focus = WJP_sell_state_assets }
+		cost = 2
+		x = 12
+		y = 10
+		completion_reward = {
+			custom_effect_tooltip = WJP_precious_metals_reward_tt
+			hidden_effect = { set_variable = { WJP_fiscal_growth = 0.05 } }
+		}
+	}
+
+	focus = {
+		id = WJP_reduce_official_pay
+		icon = GFX_goal_generic_civilian_oversight
+		prerequisite = { focus = WJP_reduce_staff }
+		cost = 3
+		x = 15
+		y = 10
+		completion_reward = {
+			custom_effect_tooltip = WJP_reduce_official_pay_reward_tt
+			hidden_effect = {
+				set_variable = { WJP_fiscal_administration = 0.10 }
+				add_stability = -0.01
+			}
+		}
+	}
+
+	focus = {
+		id = WJP_grain_exports
+		icon = GFX_goal_generic_trade
+		prerequisite = { focus = WJP_relax_grain_prices }
+		cost = 3
+		x = 17
+		y = 10
+		completion_reward = {
+			custom_effect_tooltip = WJP_grain_exports_reward_tt
+			hidden_effect = { set_variable = { WJP_fiscal_trade = 0.10 } }
+		}
+	}
+
+	focus = {
+		id = WJP_promote_trade
+		icon = GFX_goal_generic_positive_trade_relations
+		prerequisite = { focus = WJP_abandon_zombies }
+		prerequisite = { focus = WJP_precious_metals }
+		prerequisite = { focus = WJP_reduce_official_pay }
+		prerequisite = { focus = WJP_grain_exports }
+		cost = 3
+		x = 13
+		y = 11
+		completion_reward = {
+			custom_effect_tooltip = WJP_promote_trade_reward_tt
+			hidden_effect = { WJP_settle_depression_effect = yes }
+		}
+	}
 }

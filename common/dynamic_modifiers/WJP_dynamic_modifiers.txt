@@ -1,0 +1,20 @@
+# 同一财政方针只显示一项修正，数值均为各阶段总值。
+WJP_expansion_program = {
+	icon = GFX_idea_WJP_slave_of_dragon
+	enable = { always = yes }
+	production_factory_max_efficiency_factor = WJP_fiscal_cap
+	production_factory_efficiency_gain_factor = WJP_fiscal_growth
+	monthly_population = WJP_fiscal_population
+	trade_opinion_factor = WJP_fiscal_trade
+	stability_factor = WJP_fiscal_stability
+	production_speed_buildings_factor = WJP_fiscal_construction
+}
+
+WJP_austerity_program = {
+	icon = GFX_idea_great_depression
+	enable = { always = yes }
+	consumer_goods_factor = -0.05
+	political_power_factor = WJP_fiscal_administration
+	production_factory_efficiency_gain_factor = WJP_fiscal_growth
+	trade_opinion_factor = WJP_fiscal_trade
+}
