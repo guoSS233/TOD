@@ -190,8 +190,14 @@ class DisplayRegressionTests(unittest.TestCase):
         ideas = read("common/ideas/WJP_ideas.txt")
         self.assertNotRegex(ideas, r"(?m)^(<<<<<<<|=======|>>>>>>>)")
         for token in ("WJP_rice_unrest", "WJP_tunhuojuqi"):
-            self.assertNotRegex(history, rf"(?m)^\s*{token}\s*$")
-            self.assertNotRegex(ideas, rf"(?m)^\s*{token}\s*=\s*\{{")
+            self.assertEqual(len(re.findall(rf"(?m)^\s*{token}\s*$", history)), 1, token)
+        country = block(block(parse_entries(ideas), "ideas"), "country")
+        self.assertEqual(block(country, "WJP_rice_unrest"), [("picture", "WJP_rice_unrest")])
+        hoarding = block(country, "WJP_tunhuojuqi")
+        self.assertIn(("picture", "great_depression"), hoarding)
+        self.assertEqual({k: float(v) for k, v in block(hoarding, "modifier")}, {
+            "consumer_goods_factor": 0.10, "production_speed_buildings_factor": -0.10,
+        })
         for token in ("WJP_han_inclination_choshu", "WJP_Mori_Motoaki_hog_con"):
             self.assertRegex(ideas, rf"(?m)^\s*{token}\s*=\s*\{{")
 

@@ -105,9 +105,9 @@ class FiscalTest(unittest.TestCase):
             self.assertEqual(first(other, "focus"), "WJP_fiscal_" + b)
         for name, days in (("rural_irrigation", 7), ("new_infrastructure", 21)):
             self.assertEqual(int(first(self.focus["WJP_" + name], "cost")) * 7, days)
-        for obsolete in ("WJP_rice_unrest", "WJP_tunhuojuqi"):
-            self.assertNotIn(obsolete, self.loc)
-            self.assertNotIn(obsolete + "_desc", self.loc)
+        for spirit, name in (("WJP_rice_unrest", "米骚动的阴影"), ("WJP_tunhuojuqi", "囤货居奇")):
+            self.assertEqual(self.loc[spirit], name)
+            self.assertTrue(self.loc[spirit + "_desc"].strip())
 
     def test_vote_waits_for_confirmation_and_rejection_grants_nothing(self):
         for attitude in (-2, 2):

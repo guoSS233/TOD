@@ -443,7 +443,8 @@ class WJPFirstStageTests(unittest.TestCase):
     def test_introductory_choices_apply_modifiers_once_and_preserve_other_spirits(self):
         runtime = Runtime()
         state = runtime.country
-        state.ideas.update({"WJP_slave_of_dragon", "WJP_depression_strike", "WJP_overseas_japanese_in_sanchen"})
+        preserved = {"WJP_overseas_japanese_in_sanchen", "WJP_rice_unrest", "WJP_tunhuojuqi"}
+        state.ideas.update({"WJP_slave_of_dragon", "WJP_depression_strike"} | preserved)
 
         runtime.execute_effect("WJP_first_stage_reward_year_effect")
         runtime.choose("WJP_politics.1", "WJP_politics.1.a")
@@ -467,8 +468,7 @@ class WJPFirstStageTests(unittest.TestCase):
         runtime.choose("WJP_politics.4", "WJP_politics.4.a")
         self.assertNotIn("WJP_depression_strike", state.ideas)
         self.assertIn("WJP_depression_recovery", state.ideas)
-        self.assertIn("WJP_overseas_japanese_in_sanchen", state.ideas)
-        self.assertFalse({"WJP_rice_unrest", "WJP_tunhuojuqi"} & state.ideas)
+        self.assertTrue(preserved.issubset(state.ideas))
 
         runtime.execute_effect("WJP_first_stage_reward_parties_effect")
         runtime.choose("WJP_politics.5", "WJP_politics.5.a")
