@@ -1,8 +1,8 @@
 ITA_power_balance = {
+	# 保留权力区间与数值，领袖任命交给 TOD 的意大利政治脚本。
 	initial_value = 0.35
 	left_side = ITA_mussolini_side
 	right_side = ITA_grand_council_side	
-	decision_category = ITA_balance_of_power_category
 
 	### 平衡
 	range = {
@@ -61,24 +61,6 @@ ITA_power_balance = {
 			modifier = {
 				stability_weekly = -0.001
 			}
-			on_activate = {
-				#Depose the Duce or whoever is in charge because the dude sucks at it
-				if = {
-					limit = {
-						NOT = {
-							has_country_leader = {
-								character = ITA_grand_council
-								ruling_only = yes
-							}
-						}
-						### NOT = { has_completed_focus = ITA_crush_opposition } # vanilla focus tree is not loaded
-						always = yes
-					}
-					hidden_effect = {
-						country_event = BBA_italy_council_deposes_duce.1
-					}
-				}
-			}
 			on_deactivate = {
 				
 			}
@@ -91,19 +73,6 @@ ITA_power_balance = {
 			modifier = {
 				offensive_war_stability_factor = -0.2
 				war_support_factor = -0.15
-			}
-			on_activate = {
-				if = {
-					limit = {
-						### NOT = { has_completed_focus = ITA_crush_opposition } # vanilla focus tree is not loaded
-						always = yes
-					}
-					hidden_effect = {
-						country_event = BBA_italy_civil_war.1
-					}
-					
-					
-				}
 			}
 			on_deactivate = {
 				
@@ -124,21 +93,6 @@ ITA_power_balance = {
 				political_power_factor = 0.05
 				war_support_factor = 0.02
 				stability_factor = 0.02
-			}
-			on_activate = {
-				if = {
-					limit = {
-						NOT = {
-							has_country_leader = {
-								character = ITA_benito_mussolini
-							}
-						}
-					}
-					promote_character = {
-						character = ITA_benito_mussolini
-						ideology = fascism
-					}
-				}
 			}
 			on_deactivate = {
 				
@@ -225,21 +179,6 @@ ITA_power_balance = {
 				experience_gain_army = 0.05 #Good
 				experience_gain_air = 0.05 #Good
 			}
-			on_activate = {
-				if = {
-					limit = {
-						NOT = {
-							has_country_leader = {
-								character = ITA_italo_balbo
-							}
-						}
-					}
-					promote_character = {
-						character = ITA_italo_balbo
-						ideology = fascism
-					}
-				}
-			}
 			on_deactivate = {
 				
 			}
@@ -323,21 +262,6 @@ ITA_power_balance = {
 				trade_laws_cost_factor = -0.1 #Good
 				mobilization_laws_cost_factor = -0.1 #Good
 				economy_cost_factor = -0.1 #Good
-			}
-			on_activate = {
-				if = {
-					limit = {
-						NOT = {
-							has_country_leader = {
-								character = ITA_dino_grandi
-							}
-						}
-					}
-					promote_character = {
-						character = ITA_dino_grandi
-						ideology = fascism
-					}
-				}
 			}
 			on_deactivate = {
 				
@@ -425,48 +349,6 @@ ITA_power_balance = {
 				experience_gain_army = 0.02
 				max_surrender_limit_offset = 0.02
 			}
-			on_activate = {
-				if = {
-					limit = {
-						NOT = {
-							has_country_leader = {
-								character = ITA_vittorio_emanuele_iii
-							}
-						}
-					}
-					if = {
-						limit = {
-								### has_completed_focus = ITA_christian_democracy # vanilla focus tree is not loaded
-								always = no
-						}
-						promote_character = {
-							character = ITA_alcide_de_gasperi
-							ideology = democratic
-						}
-					}
-					else_if = {
-						limit = {
-								### has_completed_focus = ITA_democratic_king # vanilla focus tree is not loaded
-								always = no
-						}
-						promote_character = {
-							character = ITA_vittorio_emanuele_iii
-							ideology = democratic
-						}
-					}
-					else = {
-						promote_character = {
-							character = ITA_vittorio_emanuele_iii
-							ideology = neutrality
-						}
-					}
-					### hidden_effect = {
-					### 	ITA_grand_council = {
-					### 		set_character_name = ITA_grand_council
-					### 	}
-					### } # character ID is not defined by this mod
-				}
-			}
 			on_deactivate = {
 				
 			}
@@ -500,25 +382,6 @@ ITA_power_balance = {
 				political_power_factor = -0.1
 				drift_defence_factor = 0.1
 				annex_cost_factor = -0.05
-			}
-			on_activate = {
-				if = {
-					limit = {
-						has_character = ITA_vittorio_emanuele_iii
-						NOT = {
-							has_country_leader = {
-								character = ITA_vittorio_emanuele_iii
-								ruling_only = yes
-							}
-						}
-						OR = {
-							has_government = neutrality
-							has_government = fascism
-						}
-					}
-					ITA_vittorio_emanuele_iii = { promote_character = yes }
-					ITA_add_king_vittorio_emanuele_back_as_idea = yes
-				}
 			}
 			on_deactivate = {
 				
@@ -568,26 +431,6 @@ ITA_power_balance = {
 				experience_gain_army = 0.02
 				max_surrender_limit_offset = 0.02
 			}
-			on_activate = {
-				if = {
-					limit = {
-						NOT = {
-							has_country_leader = {
-								character = ITA_prince_umberto
-							}
-						}
-					}
-					promote_character = {
-						character = ITA_prince_umberto
-						ideology = neutrality
-					}
-				}
-				### hidden_effect = {
-				### 	ITA_grand_council = {
-				### 		set_character_name = ITA_grand_council
-				### 	}
-				### } # character ID is not defined by this mod
-			}
 			on_deactivate = {
 				
 			}
@@ -622,24 +465,6 @@ ITA_power_balance = {
 				political_power_factor = -0.1
 				drift_defence_factor = 0.1
 				annex_cost_factor = -0.05
-			}
-			on_activate = {
-				if = {
-					limit = {
-						has_character = ITA_prince_umberto
-						NOT = {
-							has_country_leader = {
-								character = ITA_prince_umberto
-								ruling_only = yes
-							}
-						}
-						OR = {
-							has_government = neutrality
-							has_government = fascism
-						}
-					}
-					ITA_promote_umberto_to_country_leader = yes
-				}
 			}
 			on_deactivate = {
 				
@@ -903,24 +728,6 @@ ITA_power_balance = {
 				enemy_justify_war_goal_time = 0.15
 				war_support_factor = -0.05
 				offensive_war_stability_factor = -0.1
-			}
-			on_activate = {
-				#Depose whoever is in charge because it's Pope time
-				if = {
-					limit = {
-						NOT = {
-							has_country_leader = {
-								character = ITA_papa_pio_xi
-								ruling_only = yes
-							}
-							has_country_leader = {
-								character = ITA_papa_pio_xii
-								ruling_only = yes
-							}
-						}
-					}
-					country_event = BBA_italy_interaction_events.38
-				}
 			}
 			on_deactivate = {
 				

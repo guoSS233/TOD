@@ -732,36 +732,12 @@ AST_australia_first_spirit = {
 
 }
 
+# TOD 没有原版四种政体，因此移除条件中的原版政体判断恒为假。
 AST_imperial_pressure_spirit = { 
 	enable = { always = yes }
 	icon = GFX_idea_AST_imperial_pressure	
 
-	remove_trigger = { 
-		OR = {
-			NOT = {
-				is_subject_of = ENG
-			}
-
-			AND = {
-				ENG = {
-					has_government = communism
-				}
-				AST = {
-					has_government = communism
-				}
-			}
-
-			AND = {
-				ENG = {
-					has_government = fascism
-				}
-				AST = {
-					has_government = fascism
-				}
-			}
-		}
-
-	}
+	remove_trigger = { NOT = { is_subject_of = ENG } }
 
 	democratic_drift = AST_imperial_pressure_democratic_drift
 	stability_factor = AST_imperial_pressure_stability_factor

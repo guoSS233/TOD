@@ -79,21 +79,20 @@ MSR_assistance_from_people = {
 MES_push_fronts = {
 	MES_push_imperial_front = {
 		allowed = { tag = MES }
-		visible = { 
-			country_exists = MEX
-			#has_war_with = MEX
-		}
+		visible = { country_exists = MEX }
 		available = {
-			NOT = {
-				has_idea = MES_imperial_front
-				has_idea = MES_socialist_front
-				has_idea = MES_christian_front
-				has_idea = MES_libertarian_front
-			}
+			has_war_with = MEX
+			NOT = { has_decision = MES_push_socialist_front }
+			NOT = { has_decision = MES_push_christian_front }
+			NOT = { has_decision = MES_push_libertarian_front }
+			NOT = { has_idea = MES_imperial_front }
+			NOT = { has_idea = MES_socialist_front }
+			NOT = { has_idea = MES_christian_front }
+			NOT = { has_idea = MES_libertarian_front }
 		}
 		custom_cost_trigger = {
-			command_power > 25
-			has_political_power > 25
+			command_power > 24.99
+			has_political_power > 24
 		}
 		days_re_enable = 120
 		fire_only_once = no
@@ -106,30 +105,32 @@ MES_push_fronts = {
 		}
 		days_remove = 10
 		remove_effect = {
-			add_timed_idea = { 
-				idea = MES_imperial_front
-				days = 80
+			if = {
+				limit = { country_exists = MEX has_war_with = MEX }
+				add_timed_idea = { idea = MES_imperial_front days = 80 }
 			}
-			custom_effect_tooltip = CP_25_PP_25_tt
+			else = {
+				add_political_power = 25
+				add_command_power = 25
+			}
 		}
 	}
 	MES_push_socialist_front = {
 		allowed = { tag = MES }
-		visible = { 
-			country_exists = MSR
-			#has_war_with = MSR
-		}
+		visible = { country_exists = MSR }
 		available = {
-			NOT = {
-				has_idea = MES_imperial_front
-				has_idea = MES_socialist_front
-				has_idea = MES_christian_front
-				has_idea = MES_libertarian_front
-			}
+			has_war_with = MSR
+			NOT = { has_decision = MES_push_imperial_front }
+			NOT = { has_decision = MES_push_christian_front }
+			NOT = { has_decision = MES_push_libertarian_front }
+			NOT = { has_idea = MES_imperial_front }
+			NOT = { has_idea = MES_socialist_front }
+			NOT = { has_idea = MES_christian_front }
+			NOT = { has_idea = MES_libertarian_front }
 		}
 		custom_cost_trigger = {
-			command_power > 25
-			has_political_power > 25
+			command_power > 24.99
+			has_political_power > 24
 		}
 		days_re_enable = 120
 		fire_only_once = no
@@ -142,30 +143,32 @@ MES_push_fronts = {
 		}
 		days_remove = 10
 		remove_effect = {
-			add_timed_idea = { 
-				idea = MES_socialist_front
-				days = 80
+			if = {
+				limit = { country_exists = MSR has_war_with = MSR }
+				add_timed_idea = { idea = MES_socialist_front days = 80 }
 			}
-			custom_effect_tooltip = CP_25_PP_25_tt
+			else = {
+				add_political_power = 25
+				add_command_power = 25
+			}
 		}
 	}
 	MES_push_christian_front = {
 		allowed = { tag = MES }
-		visible = { 
-			country_exists = CRI
-			#has_war_with = CRI
-		}
+		visible = { country_exists = CRI }
 		available = {
-			NOT = {
-				has_idea = MES_imperial_front
-				has_idea = MES_socialist_front
-				has_idea = MES_christian_front
-				has_idea = MES_libertarian_front
-			}
+			has_war_with = CRI
+			NOT = { has_decision = MES_push_imperial_front }
+			NOT = { has_decision = MES_push_socialist_front }
+			NOT = { has_decision = MES_push_libertarian_front }
+			NOT = { has_idea = MES_imperial_front }
+			NOT = { has_idea = MES_socialist_front }
+			NOT = { has_idea = MES_christian_front }
+			NOT = { has_idea = MES_libertarian_front }
 		}
 		custom_cost_trigger = {
-			command_power > 25
-			has_political_power > 25
+			command_power > 24.99
+			has_political_power > 24
 		}
 		days_re_enable = 120
 		fire_only_once = no
@@ -178,30 +181,32 @@ MES_push_fronts = {
 		}
 		days_remove = 10
 		remove_effect = {
-			add_timed_idea = { 
-				idea = MES_christian_front
-				days = 80
+			if = {
+				limit = { country_exists = CRI has_war_with = CRI }
+				add_timed_idea = { idea = MES_christian_front days = 80 }
 			}
-			custom_effect_tooltip = CP_25_PP_25_tt
+			else = {
+				add_political_power = 25
+				add_command_power = 25
+			}
 		}
 	}
 	MES_push_libertarian_front = {
 		allowed = { tag = MES }
-		visible = { 
-			country_exists = USM
-			#has_war_with = USM
-		}
+		visible = { country_exists = USM }
 		available = {
-			NOT = {
-				has_idea = MES_imperial_front
-				has_idea = MES_socialist_front
-				has_idea = MES_christian_front
-				has_idea = MES_libertarian_front
-			}
+			has_war_with = USM
+			NOT = { has_decision = MES_push_imperial_front }
+			NOT = { has_decision = MES_push_socialist_front }
+			NOT = { has_decision = MES_push_christian_front }
+			NOT = { has_idea = MES_imperial_front }
+			NOT = { has_idea = MES_socialist_front }
+			NOT = { has_idea = MES_christian_front }
+			NOT = { has_idea = MES_libertarian_front }
 		}
 		custom_cost_trigger = {
-			command_power > 25
-			has_political_power > 25
+			command_power > 24.99
+			has_political_power > 24
 		}
 		days_re_enable = 120
 		fire_only_once = no
@@ -215,11 +220,14 @@ MES_push_fronts = {
 		}
 		days_remove = 10
 		remove_effect = {
-			add_timed_idea = { 
-				idea = MES_libertarian_front
-				days = 80
+			if = {
+				limit = { country_exists = USM has_war_with = USM }
+				add_timed_idea = { idea = MES_libertarian_front days = 80 }
 			}
-			custom_effect_tooltip = CP_25_PP_25_tt
+			else = {
+				add_political_power = 25
+				add_command_power = 25
+			}
 		}
 	}
 }

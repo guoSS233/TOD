@@ -128,7 +128,20 @@ country_event = {
 		tag = HUN
 		has_war_with = RUS
 		195 = { controller = { OR = { tag = HUN is_in_faction_with = HUN } } }
-		217 = { controller = { OR = { tag = HUN is_in_faction_with = HUN } } }
+		OR = {
+			217 = { controller = { OR = { tag = HUN is_in_faction_with = HUN } } }
+			# 伏尔加格勒在独立且中立的高加索手中时，仍须突破伏尔加河防线。
+			AND = {
+				217 = { is_owned_by = CAU is_controlled_by = CAU }
+				CAU = {
+					is_subject = no
+					NOT = { is_in_faction_with = RUS }
+					NOT = { has_war_with = HUN }
+					NOT = { has_war_with = RUS }
+				}
+				239 = { controller = { OR = { tag = HUN is_in_faction_with = HUN } } }
+			}
+		}
 		252 = { controller = { OR = { tag = HUN is_in_faction_with = HUN } } }
 	}
 	option = {

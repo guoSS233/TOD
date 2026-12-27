@@ -113,6 +113,59 @@ def localization(path, prefix=None):
 
 
 class DisplayRegressionTests(unittest.TestCase):
+    def test_politics_lists_only_tod_ideologies(self):
+        self.assertIn(("replace_path", '"common/ideologies"'), parse_entries(read("descriptor.mod")))
+        groups = []
+        for path in (ROOT / "common/ideologies").glob("*.txt"):
+            for key, entries in parse_entries(read(path)):
+                if key == "ideologies":
+                    groups.extend(entries)
+        self.assertCountEqual([name for name, _ in groups], (
+            "vanguard_socialism", "council_socialism", "moderate_socialism",
+            "agroindustrial_socialism", "social_democrat", "liberal_democracy",
+            "consociationalism", "conservative_democracy", "authoritarian_oligarchy",
+            "leader_despotism", "sacred_revivalism", "national_corporatism",
+        ))
+        subtypes = [name for _, group in groups for name, _ in block(group, "types")]
+        self.assertEqual(len(subtypes), len(set(subtypes)))
+        self.assertIn("datonglism_subtype", subtypes)
+        self.assertIn("HeZhong_Socialism_subtype", subtypes)
+        for directory, field, valid in (
+            ("history/countries", "ruling_party", dict(groups)),
+            ("common/characters", "ideology", set(subtypes)),
+        ):
+            for path in (ROOT / directory).glob("*.txt"):
+                code = re.sub(r"#[^\n]*", "", read(path))
+                for token in re.findall(rf'\b{field}\s*=\s*"?([\w.]+)', code):
+                    self.assertIn(token, valid, path.name)
+
+    def test_vanilla_compatibility_does_not_require_extra_parties(self):
+        vanilla = r"(?:democratic|fascism|communism|neutrality)"
+        references = set()
+        for directory in ("common/bop", "common/dynamic_modifiers"):
+            for path in (ROOT / directory).glob("*.txt"):
+                code = re.sub(r"#[^\n]*", "", read(path))
+                self.assertNotRegex(code, rf"\b(?:ideology|has_government)\s*=\s*{vanilla}\b", path.name)
+                references.update(re.findall(rf"\b({vanilla}_(?:drift|acceptance))\s*=", code))
+        definitions = [key for path in (ROOT / "common/modifier_definitions").glob("*.txt")
+                       for key, _ in parse_entries(read(path))]
+        for key in references:
+            self.assertEqual(definitions.count(key), 1, key)
+
+    def test_russian_revanchism_applies_to_all_opponents(self):
+        history = read("history/countries/RUS - eluosidiguo.txt")
+        self.assertRegex(history, r"(?s)add_ideas\s*=\s*\{[^}]*\bRUS_fuchouzhuyi\b")
+        self.assertRegex(history, r"(?s)add_ideas\s*=\s*\{[^}]*\bRUS_shuailuodezhongyangzhengfu\b")
+        self.assertNotRegex(history, r"add_dynamic_modifier\s*=\s*\{\s*modifier\s*=\s*RUS_shuailuodezhongyangzhengfu\b")
+        country = block(block(parse_entries(read("common/ideas/RUS_idea.txt")), "ideas"), "country")
+        idea = block(country, "RUS_fuchouzhuyi")
+        self.assertNotIn("targeted_modifier", dict(idea))
+        self.assertCountEqual(
+            [(key, float(value)) for key, value in block(idea, "modifier")],
+            [("army_attack_factor", 0.05), ("army_defence_factor", 0.03),
+             ("mobilization_speed", 0.20), ("surrender_limit", 0.10)],
+        )
+
     def test_legacy_subtype_is_registered_once_outside_the_politics_tab(self):
         categories = block(parse_entries(read("common/idea_tags/00_idea.txt")), "idea_categories")
         owners = [

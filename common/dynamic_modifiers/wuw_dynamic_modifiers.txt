@@ -131,6 +131,7 @@ eben_emael_raided_limited_success_modifier = {
 
 ############### AUSTRIA ##################
 
+# TOD 没有原版四种政体，因此移除条件中的原版政体判断恒为假。
 AUS_austrofascism = {
 	enable = { always = yes }
 	icon = GFX_idea_AUS_austrofascissm
@@ -153,14 +154,7 @@ AUS_austrofascism = {
 	mobilization_laws_cost_factor = AUS_austrofascism_mobilization_laws_cost_factor
 	trade_laws_cost_factor = AUS_austrofascism_trade_laws_cost_factor
 	justify_war_goal_time = AUS_austrofascism_justify_war_goal_time
-	remove_trigger = {
-		NOT = {
-			OR = {
-				has_government = neutrality
-				has_government = fascism
-			}
-		}
-	}
+	remove_trigger = { always = yes }
 }
 
 AUS_habsburg_monarchy_restored = {
@@ -176,11 +170,7 @@ AUS_habsburg_monarchy_restored = {
 	research_speed_factor = AUS_habsburg_monarchy_restored_research_speed_factor
 	conscription_factor = AUS_habsburg_monarchy_restored_conscription_factor
 	war_support_factor = AUS_habsburg_monarchy_restored_war_support_factor
-	remove_trigger = {
-		NOT = {
-			has_government = neutrality
-		}
-	}
+	remove_trigger = { always = yes }
 }
 
 AUS_austrian_monarchy_restored = {
@@ -196,11 +186,7 @@ AUS_austrian_monarchy_restored = {
 	research_speed_factor = AUS_habsburg_monarchy_restored_research_speed_factor
 	conscription_factor = AUS_habsburg_monarchy_restored_conscription_factor
 	war_support_factor = AUS_habsburg_monarchy_restored_war_support_factor
-	remove_trigger = {
-		NOT = {
-			has_government = neutrality
-		}
-	}
+	remove_trigger = { always = yes }
 }
 
 AUS_farr = {
@@ -235,6 +221,7 @@ AUS_aggression = {
 	production_factory_efficiency_gain_factor = AUS_agrression_production_factory_efficiency_gain_factor
 }
 
+# TOD 未载入原版奥地利革命国策，以下三项修正的移除条件均不成立。
 AUS_austromarxism = {
 	enable = { always = yes}
 	icon = GFX_idea_AUS_austromarxism
@@ -254,14 +241,7 @@ AUS_austromarxism = {
 	command_power_gain_mult = AUS_austromarxism_command_power_gain_mult
 	planning_speed = AUS_austromarxism_planning_speed
 	max_planning_factor = AUS_austromarxism_max_planning_factor
-	remove_trigger = {
-		AND = {
-			has_completed_focus = AUS_revolution
-			NOT = {
-				has_government = communism
-			}
-		}
-	}
+	remove_trigger = { always = no }
 }
 
 AUS_austrostalinism = {
@@ -283,14 +263,7 @@ AUS_austrostalinism = {
 	command_power_gain_mult = AUS_austromarxism_command_power_gain_mult
 	planning_speed = AUS_austromarxism_planning_speed
 	max_planning_factor = AUS_austromarxism_max_planning_factor
-	remove_trigger = {
-		AND = {
-			has_completed_focus = AUS_revolution
-			NOT = {
-				has_government = communism
-			}
-		}
-	}
+	remove_trigger = { always = no }
 }
 
 AUS_austrotrotskyism = {
@@ -312,14 +285,7 @@ AUS_austrotrotskyism = {
 	command_power_gain_mult = AUS_austromarxism_command_power_gain_mult
 	planning_speed = AUS_austromarxism_planning_speed
 	max_planning_factor = AUS_austromarxism_max_planning_factor
-	remove_trigger = {
-		AND = {
-			has_completed_focus = AUS_revolution
-			NOT = {
-				has_government = communism
-			}
-		}
-	}
+	remove_trigger = { always = no }
 }
 
 AUS_peoples_army = {
@@ -852,11 +818,7 @@ GER_stasi_modifier = {
 	enable = { always = yes }
 	icon = GFX_idea_generic_spy_intel
 
-	remove_trigger = {
-		NOT = { 
-			has_government = communism
-		}
-	}
+	remove_trigger = { always = yes }
 
 	drift_defence_factor = GER_communist_intel_drift_defence_factor
 	communism_drift = GER_communist_intel_communism_drift
@@ -873,11 +835,7 @@ GER_politburo_modifier = {
 	enable = { always = yes }
 	icon = GFX_idea_trotskyite_plot_purged
 
-	remove_trigger = {
-		NOT = { 
-			has_government = communism
-		}
-	}
+	remove_trigger = { always = yes }
 
 	defensive_war_stability_factor = GER_politburo_defensive_war_stability_factor
 	offensive_war_stability_factor = GER_politburo_offensive_war_stability_factor
@@ -940,9 +898,7 @@ GER_alfred_rosenberg_modifier = { # Alfred Rosenberg NS
 GER_the_inner_circle_dm = {
 	icon = GFX_idea_generic_fascism_drift_2
 	enable = { always = yes }
-	remove_trigger = {
-		NOT = { has_government = fascism }
-	}
+	remove_trigger = { always = yes }
 
 	custom_modifier_tooltip = GER_the_inner_circle_dm_tt
 	#custom_modifier_tooltip = idea_desc|GER_todt_reich_engineer
@@ -1154,18 +1110,7 @@ GER_proletariat_uprising_modifier = {
 	enable = { always = yes }
 	icon = GFX_modifiers_GER_socialist_movement
 
-	remove_trigger = {
-		OR = {
-			GER = {
-				has_government = communism
-			}
-			ROOT = { 
-				NOT = {
-					controller = { original_tag = GER }
-				}
-			}
-		}
-	}
+	remove_trigger = { ROOT = { NOT = { controller = { original_tag = GER } } } }
 
 	state_production_speed_buildings_factor = -0.25
 	state_resources_factor = -0.25
@@ -1601,14 +1546,7 @@ COG_rwandan_separatism_modifier = {
 	icon = GFX_modifiers_COG_rwandan_separatism
 
 	remove_trigger = {
-		OR = {
-			ROOT = { is_owned_and_controlled_by = RWA } # ROOT refers to the state on which the modifier is added
-			COG = {
-				has_completed_focus = COG_the_pro_german_mwami_focus
-				has_completed_focus = COG_the_umwami_of_rwanda_focus
-			}
-		}
-		
+		ROOT = { is_owned_and_controlled_by = RWA }
 	}
 
 	production_speed_buildings_factor = -0.1
@@ -1623,12 +1561,7 @@ COG_burundian_separatism_modifier = {
 	icon = GFX_modifiers_COG_burundian_separatism
 
 	remove_trigger = {
-		OR = {
-			ROOT = { is_owned_and_controlled_by = BRD } # ROOT refers to the state on which the modifier is added
-			COG = {
-				has_completed_focus = COG_the_mwami_of_burundi_focus
-			}
-		}
+		ROOT = { is_owned_and_controlled_by = BRD }
 	}
 
 	production_speed_buildings_factor = -0.1

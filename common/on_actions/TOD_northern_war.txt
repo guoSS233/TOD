@@ -1,0 +1,46 @@
+on_actions = {
+	# ROOT 为投降国，FROM 为游戏判定的战胜国。第三方受降不触发北欧统一。
+	on_capitulation = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						AND = { tag = FIN FROM = { tag = SWE } }
+						AND = { tag = SWE FROM = { tag = FIN } }
+					}
+					TOD_nordic_unification_open = yes
+					FROM = { has_capitulated = no }
+				}
+				set_global_flag = TOD_great_northern_war_concluded
+				FIN = { remove_ideas = FIN_nordic_unification_offensive }
+				SWE = { remove_ideas = SWE_nordic_unification_offensive }
+				FROM = {
+					set_country_flag = TOD_nordic_unification_winner
+					if = {
+						limit = { tag = FIN }
+						country_event = { id = Finland.2 }
+					}
+					else = { country_event = { id = Finland.3 } }
+				}
+			}
+		}
+	}
+
+	# 兼容旧存档、第三方受降和单独媾和。两国均可独立退场。
+	on_daily_FIN = {
+		effect = {
+			if = {
+				limit = { has_idea = FIN_nordic_unification_offensive TOD_nordic_offensive_active = no }
+				remove_ideas = FIN_nordic_unification_offensive
+			}
+		}
+	}
+	on_daily_SWE = {
+		effect = {
+			if = {
+				limit = { has_idea = SWE_nordic_unification_offensive TOD_nordic_offensive_active = no }
+				remove_ideas = SWE_nordic_unification_offensive
+			}
+		}
+	}
+}

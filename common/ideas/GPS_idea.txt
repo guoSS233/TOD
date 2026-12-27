@@ -11,6 +11,17 @@
 				}
 			}
 		}
+		# 帅府集权后保留“辽东虎帅”一档的军政修正，原权力平衡随即关闭。
+		GPS_liaodonghushuai = {
+			picture = GPS_junzhengtuanjie
+			allowed = { original_tag = GPS }
+			removal_cost = -1
+			modifier = {
+				political_power_gain = 0.35
+				command_power_gain = 0.35
+				land_doctrine_cost_factor = 0.1
+			}
+		}
 		#军政团结
 		GPS_junzhengtuanjie = {
 			name = GPS_junzhengtuanjie

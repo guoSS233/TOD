@@ -62,12 +62,11 @@ JAP_imperial_influence_communist_dm = {
 	custom_modifier_tooltip = JAP_imperial_influence_dm_tt
 }
 
+# TOD 没有原版四种政体，因此移除条件中的原版政体判断恒为假。
 JAP_state_shinotism_dm = {
 	icon = GFX_idea_state_shintoism
 	enable = { always = yes }
-	remove_trigger = {
-		has_government = communism
-	}
+	remove_trigger = { always = no }
 
 	surrender_limit = JAP_state_shinotism_surrender_limit
 	war_support_factor = JAP_state_shinotism_war_support_factor
@@ -81,12 +80,7 @@ JAP_state_shinotism_dm = {
 JAP_showa_statism_modifier = {
 	icon = GFX_idea_JAP_showa_statism
 	enable = { always = yes }
-	remove_trigger = {
-		OR = {
-			has_government = communism
-			has_government = democratic
-		}
-	}
+	remove_trigger = { always = no }
 
 	stability_factor = JAP_showa_statism_stability_factor
 	conscription_factor = JAP_showa_statism_conscription_factor
@@ -107,12 +101,7 @@ JAP_showa_statism_modifier = {
 JAP_the_imperial_way_dm = {
 	icon = GFX_idea_JAP_the_imperial_way
 	enable = { always = yes }
-	remove_trigger = {
-		OR = {
-			has_government = communism
-			has_government = democratic
-		}
-	}
+	remove_trigger = { always = no }
 
 	war_support_factor = JAP_the_imperial_way_war_support_factor
 	drift_defence_factor = JAP_the_imperial_way_drift_defence_factor
@@ -128,12 +117,7 @@ JAP_the_imperial_way_dm = {
 JAP_civilian_cabinet_modifier = {
 	icon = GFX_idea_JAP_the_civilian_cabinet
 	enable = { always = yes }
-	remove_trigger = {
-		OR = {
-			has_government = neutrality
-			has_government = fascism
-		}
-	}
+	remove_trigger = { always = no }
 
 	high_command_cost_factor = JAP_civilian_cabinet_high_command_cost_factor
 	army_chief_cost_factor = JAP_civilian_cabinet_army_chief_cost_factor 
@@ -156,12 +140,7 @@ JAP_civilian_cabinet_modifier = {
 JAP_communist_party_modifier = {
 	icon = GFX_idea_JAP_the_japanese_communist_party
 	enable = { always = yes }
-	remove_trigger = {
-		OR = {
-			has_government = neutrality
-			has_government = fascism
-		}
-	}
+	remove_trigger = { always = no }
 
 	communism_drift = JAP_communist_party_communism_drift 
 	political_power_factor = JAP_communist_party_political_power_factor
@@ -183,12 +162,7 @@ JAP_communist_party_modifier = {
 JAP_rounouha_modifier = {
 	icon = GFX_idea_JAP_rounou_ha
 	enable = { always = yes }
-	remove_trigger = {
-		OR = {
-			has_government = neutrality
-			has_government = fascism
-		}
-	}
+	remove_trigger = { always = no }
 
 	communism_drift = JAP_communist_party_communism_drift 
 	political_power_factor = JAP_communist_party_political_power_factor
@@ -439,9 +413,7 @@ JAP_the_economic_mirale_dm = {
 JAP_east_asia_co_prosperity_sphere_dm = {
 	icon = GFX_idea_JAP_east_asian_co_prosperity
 	enable = { always = yes }
-	remove_trigger = {
-		has_government = communism
-	}
+	remove_trigger = { always = no }
 
 	autonomy_manpower_share_from_subjects = JAP_east_asia_co_prosperity_sphere_autonomy_manpower_share_from_subjects
 	resources_to_overlord_factor = JAP_east_asia_co_prosperity_sphere_resources_to_overlord_factor
@@ -760,13 +732,7 @@ CHI_the_political_tutelage_dm = {
 	production_speed_industrial_complex_factor = CHI_the_political_tutelage_dm_production_speed_industrial_complex_factor
 	global_building_slots = CHI_the_political_tutelage_dm_global_building_slots
 
-	remove_trigger = {
-		OR = { # Remove this and thus all the ticking democratic support if you have been subjugated or changed from the starting ideology/or democracy 
-			is_subject = yes
-			has_government = communism
-			has_government = fascism
-		}
-	}
+	remove_trigger = { is_subject = yes }
 
 }
 
@@ -784,13 +750,7 @@ CHI_the_political_tutelage_upgraded_dm = {
 	political_power_factor = CHI_the_political_tutelage_dm_political_power_factor
 	drift_defence_factor = CHI_the_political_tutelage_dm_drift_defence_factor
 
-	remove_trigger = {
-		OR = { # Remove this and thus all the ticking democratic support if you have been subjugated or changed from the starting ideology/or democracy 
-			is_subject = yes
-			has_government = communism
-			has_government = fascism
-		}
-	}
+	remove_trigger = { is_subject = yes }
 
 }
 

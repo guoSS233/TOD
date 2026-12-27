@@ -1004,8 +1004,11 @@ ROC_focus_gonggubianjie = {#巩固边界
 			add_stability = -0.02
 		}
 		remove_effect = {
-			custom_effect_tooltip = ROC_decision_shusifangyu_tt
-			set_country_flag = ROC_decision_fangyu
+			if = {
+				limit = { has_dynamic_modifier = ROC_dynamic_modifiers_nanguozhengfa }
+				custom_effect_tooltip = ROC_decision_shusifangyu_tt
+				set_country_flag = ROC_decision_fangyu
+			}
 		}
 	}
 	ROC_decision_kuaisujianlidangzuzhi = {#快速建立党组织
@@ -1188,8 +1191,11 @@ ROC_focus_beifa = {#北伐
 			add_stability = -0.02
 		}
 		remove_effect = {
-			custom_effect_tooltip = ROC_decision_shusifangyu_tt
-			set_country_flag = ROC_decision_fangyu
+			if = {
+				limit = { has_dynamic_modifier = ROC_dynamic_modifiers_nanguozhengfa }
+				custom_effect_tooltip = ROC_decision_shusifangyu_tt
+				set_country_flag = ROC_decision_fangyu
+			}
 		}
 	}
 	ROC_decision_kuaisujianlidangzuzhi_1 = {#快速建立党组织

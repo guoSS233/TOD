@@ -12,6 +12,7 @@ focus_tree = {
 	}
 	focus = {
 		id = FRL_everything_will_be_fine
+		icon = GFX_goal_generic_national_unity
 		cost = 10
 		completion_reward = {
 			add_political_power = 100
@@ -24,8 +25,10 @@ focus_tree = {
 	}
 	focus = {
 		id = FRL_what_how
+		icon = GFX_goal_generic_political_pressure
 		cost = 30
 		completion_reward = {
+			add_political_power = 50
 		}
 		prerequisite = {
 			focus = FRL_everything_will_be_fine
@@ -46,14 +49,7 @@ focus_tree = {
 			focus = FRL_radicals_have_won
 			focus = FRL_social_democrat_hope
 		}
-		select_effect = {
-			log = "[GetDateText]: [Root.GetName]: Select Focus FRL_what_how"
-			country_event = {
-				id = frl.5
-				days = 80
-				random_days = 20
-			}
-		}
+
 		relative_position_id = FRL_what_how
 		x = -8
 		y = 1
@@ -79,7 +75,7 @@ focus_tree = {
 			### reverse_add_opinion_modifier = { # no target or modifier was supplied; keep disabled until both are defined
 			### }
 		}
-		search_filters = { FOCUS_FILTER_FRLITICAL }
+		search_filters = { FOCUS_FILTER_POLITICAL }
 	}
 	focus = {
 		id = FRL_conservative_is_stable
@@ -99,7 +95,7 @@ focus_tree = {
 			add_political_power = 25
 			add_stability = 0.1
 		}
-		search_filters = { FOCUS_FILTER_FRLITICAL FOCUS_FILTER_STABILITY }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 	}
 	focus = {
 		id = FRL_fix_constitution
@@ -117,9 +113,8 @@ focus_tree = {
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus FRL_fix_constitution"
 			add_political_power = 200
-			country_event = FRL.6
 		}
-		search_filters = { FOCUS_FILTER_FRLITICAL }
+		search_filters = { FOCUS_FILTER_POLITICAL }
 	}
 	focus = {
 		id = FRL_the_conservative_choice
@@ -139,7 +134,7 @@ focus_tree = {
 			add_political_power = 50
 			add_ideas = FRL_the_conservative_choice
 		}
-		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_FRLITICAL }
+		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_POLITICAL }
 	}
 	focus = {
 		id = FRL_consociationalism_get_their_place
@@ -201,21 +196,7 @@ focus_tree = {
 	focus = {
 		id = FRL_we_must_help_poor
 		icon = GFX_focus_generic_treaty
-		available = {
-			has_war = no
-			is_subject = no
-			AUS = {
-				is_subject = no
-				has_war = no
-			}
-			OR = {
-				AUS = { has_subject = GAL }
-				88 = { is_owned_and_controlled_by = AUS }
-			}
-		}
-		bypass = {
-			owns_state = 88
-		}
+		available = { has_war = no is_subject = no }
 		prerequisite = {
 			focus = FRL_consociationalism_will_fix
 		}
@@ -227,18 +208,15 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus FRL_we_must_help_poor"
-			add_state_claim = 88
-			add_state_claim = 89
-			add_state_claim = 91
-			AUS = { country_event = poland.131 }
+			add_stability = 0.03
+			add_political_power = 25
 		}
 	}
 	focus = {
 		id = FRL_relief_for_work
 		icon = GFX_focus_generic_treaty
 		available = {
-			88 = { is_owned_and_controlled_by = ROOT }
+			capital_scope = { is_owned_and_controlled_by = ROOT }
 		}
 		prerequisite = {
 			focus = FRL_we_must_help_poor
@@ -252,7 +230,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus FRL_relief_for_work"
-			88 = {
+			capital_scope = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = industrial_complex
@@ -277,7 +255,7 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus POL_austrian_tech_sharing"
+			add_stability = 0.03
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
 	}
@@ -319,6 +297,7 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			add_political_power = 50
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 	}
@@ -461,7 +440,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus FRL_NIRA"
-			add_ideas = POL_german_research_idea
+			add_ideas = FRL_NIRA_idea
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
 	}
@@ -523,14 +502,7 @@ focus_tree = {
 			focus = FRL_conservative_win
 			focus = FRL_social_democrat_hope
 		}
-		select_effect = {
-			log = "[GetDateText]: [Root.GetName]: Select Focus POL_a_new_constitution"
-			country_event = {
-				id = poland.209
-				days = 80
-				random_days = 20
-			}
-		}
+
 		relative_position_id = FRL_what_how
 		x = 1
 		y = 1
@@ -548,12 +520,19 @@ focus_tree = {
 ### Post Civil War ###
 	focus = {# Victory in the Civil War
 		id = FRL_victory_in_the_civil_war
-		icon = GFX_goal_FRL_victory
+		icon = GFX_goal_generic_major_war
 		cost = 6
 		available = {
 			OR = {
 				has_global_flag = FRL_civil_war_over_flag
 				has_global_flag = PSA_rockies_ceasefire
+				AND = {
+					has_country_flag = TOD_NA_sixth_north_american_war
+					NOT = { country_exists = USA }
+					has_capitulated = no
+					is_subject = no
+					has_civil_war = no
+				}
 			}
 		}
 		x = 29
@@ -566,14 +545,8 @@ focus_tree = {
 			factor = 100
 		}
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus FRL_victory_in_the_civil_war"
-			if = {
-				limit = { has_government = authoritarian_oligarchy }
-				country_event = { id = ustates.116 days = 1 }
-			}
-			else = {
-				country_event = { id = ustates.117 days = 1 }
-			}
+			set_global_flag = FRL_civil_war_over_flag
+			add_ideas = FRL_civil_war_aftermath_idea5
 		}
 	}
 
@@ -583,7 +556,10 @@ focus_tree = {
 		icon = GFX_goal_support_democracy
 		cost = 0
 		available = {
-			hidden_trigger = { always = no }
+			NOT = { has_government = authoritarian_oligarchy }
+		}
+		mutually_exclusive = {
+			focus = FRL_american_caesar
 		}
 		prerequisite = {
 			focus = FRL_victory_in_the_civil_war
@@ -595,14 +571,13 @@ focus_tree = {
 			factor = 50
 		}
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus FRL_democracy_triumphs"
-			custom_effect_tooltip = unlock_focuses
+			add_political_power = 25
 		}
 	}
 
 	focus = {# Restore Legitimacy
 		id = FRL_restore_legitimacy
-		icon = GFX_goal_Winterhilfe
+		icon = GFX_focus_generic_election
 		cost = 6
 		available = {
 			has_global_flag = FRL_civil_war_over_flag
@@ -627,7 +602,7 @@ focus_tree = {
 
 	focus = {# Bill of Rights
 		id = FRL_bill_of_rights
-		icon = GFX_goal_constitutional_guarantees
+		icon = GFX_focus_generic_freedom_council
 		cost = 6
 		prerequisite = {
 			focus = FRL_restore_legitimacy
@@ -646,7 +621,7 @@ focus_tree = {
 	
 		focus = {# American Values
 		id = FRL_american_values1
-		icon = GFX_goal_generic_positive_trade_relations_gold
+		icon = GFX_goal_generic_positive_trade_relations
 		cost = 6
 		prerequisite = {
 			focus = FRL_restore_legitimacy
@@ -666,7 +641,7 @@ focus_tree = {
 
 	focus = {# Defend Democracy
 		id = FRL_defend_democracy
-		icon = GFX_goal_COS_Ferrer_Coup
+		icon = GFX_focus_generic_home_defense
 		cost = 6
 		available = {
 			has_global_flag = FRL_civil_war_over_flag
@@ -688,7 +663,7 @@ focus_tree = {
 
 	focus = {# Land of the Free
 		id = FRL_land_of_the_free
-		icon = GFX_focus_FRL_guarantee_the_american_dream
+		icon = GFX_goal_generic_political_pressure
 		cost = 6
 		available = {
 			has_global_flag = FRL_civil_war_over_flag
@@ -722,23 +697,13 @@ focus_tree = {
 			factor = 100
 		}
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus FRL_destroy_radicalism"
-			if = {
-				limit = { NOT = { has_country_flag = FRL_ACW_compromise_rejected } }
-				set_country_flag = FRL_can_purge_syndicalists
-				unlock_decision_tooltip = FRL_fight_socialist_terrorists
-			}
-			if = {
-				limit = { NOT = { has_country_flag = FRL_ACW_austerity_rejected } }
-				set_country_flag = FRL_can_purge_longists
-				unlock_decision_tooltip = FRL_fight_longist_terrorists
-			}
+			add_stability = 0.03
 		}
 	}
 
 	focus = {# Malice and Charity
 		id = FRL_malice_and_charity
-		icon = GFX_HON_peace_in_our_time
+		icon = GFX_goal_generic_improve_relations
 		cost = 6
 		prerequisite = {
 			focus = FRL_destroy_radicalism
@@ -750,14 +715,13 @@ focus_tree = {
 			factor = 50
 		}
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus FRL_malice_and_charity"
-			country_event = { id = ustates.118 days = 1 }
+			add_stability = 0.03
 		}
 	}
 
 	focus = {# Education Reforms
 		id = FRL_democratic_education
-		icon = GFX_goal_KTG_Bookstack
+		icon = GFX_focus_generic_education
 		cost = 6
 		prerequisite = {
 			focus = FRL_land_of_the_free
@@ -777,7 +741,7 @@ focus_tree = {
 
 	focus = {# For the People
 		id = FRL_for_the_people
-		icon = GFX_goal_FRL_eagle_deal
+		icon = GFX_goal_generic_consumer_goods
 		cost = 6
 		prerequisite = {
 			focus = FRL_land_of_the_free
@@ -798,7 +762,7 @@ focus_tree = {
 
 	focus = {# Home of the Brave
 		id = FRL_home_of_the_brave
-		icon = GFX_EGY_Palestine_Defence
+		icon = GFX_goal_generic_defence
 		cost = 6
 		prerequisite = {
 			focus = FRL_land_of_the_free
@@ -818,7 +782,7 @@ focus_tree = {
 
 	focus = {# Ensure Political Stability
 		id = FRL_ensure_political_stability
-		icon = GFX_goal_generic_stable_government
+		icon = GFX_focus_generic_advisors
 		cost = 6
 		prerequisite = {
 			focus = FRL_democratic_education
@@ -843,7 +807,7 @@ focus_tree = {
 
 	focus = {# Strengthen Democracy
 		id = FRL_strengthen_democracy
-		icon = GFX_goal_Fight_for_Freedom
+		icon = GFX_goal_generic_national_unity
 		cost = 6
 		prerequisite = {
 			focus = FRL_ensure_political_stability
@@ -856,7 +820,6 @@ focus_tree = {
 		}
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus FRL_strengthen_democracy"
-			country_event = { id = ustates.119 days = 1 }
 			add_war_support = 0.05
 		}
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
@@ -888,7 +851,7 @@ focus_tree = {
 
 	focus = {# Protect Democracy
 		id = FRL_protect_democracy
-		icon = GFX_focus_generic_bastion_of_democracy
+		icon = GFX_focus_generic_defensive_reorganization
 		cost = 6
 		prerequisite = {
 			focus = FRL_ensure_political_stability
@@ -908,7 +871,7 @@ focus_tree = {
 
 	focus = {# A more Perfect Union
 		id = FRL_a_more_perfect_union
-		icon = GFX_goal_collaborate_local_elites
+		icon = GFX_goal_generic_alliance
 		cost = 6
 		prerequisite = {
 			focus = FRL_civil_liberties
@@ -934,7 +897,7 @@ focus_tree = {
 	### Post Civil War - Reconstruction ###
 	focus = {# Begin Reconstruction
 		id = FRL_begin_reconstruction
-		icon = GFX_goal_generic_destruction_civil_war
+		icon = GFX_goal_generic_construct_civilian
 		cost = 6
 		available = {
 			has_global_flag = FRL_civil_war_over_flag
@@ -1043,7 +1006,7 @@ focus_tree = {
 
 	focus = {# Fate of the Unions
 		id = FRL_esmwt
-		icon = GFX_GBR_fate_of_unions
+		icon = GFX_focus_generic_industrial_experts
 		cost = 6
 		prerequisite = {
 			focus = FRL_rebuild_americas_industry
@@ -1058,14 +1021,13 @@ focus_tree = {
 			factor = 40
 		}
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus FRL_esmwt"
-			country_event = { id = ustates.125 days = 1 }
+			add_tech_bonus = { name = FRL_esmwt bonus = 0.5 uses = 1 category = industry }
 		}
 	}
 
 	focus = {# Trial of American Companies
 		id = FRL_trial_of_american_companies
-		icon = GFX_goal_DOM_The_Trial
+		icon = GFX_focus_generic_expropriate_industrialist
 		cost = 6
 		available = {
 			373 = { is_owned_by = FRL } #Missouri
@@ -1091,20 +1053,14 @@ focus_tree = {
 			factor = 40
 		}
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus FRL_trial_of_american_companies"
-			custom_effect_tooltip = FRL_trial_of_american_companies_tooltip
-			hidden_effect = {
-				country_event = {
-					id = ustates.129
-					days = 30
-				}
-			}
+			add_political_power = 50
+			add_stability = 0.02
 		}
 	}
 
 	focus = {# American Industry
 		id = FRL_american_industry
-		icon = GFX_goal_economic_control
+		icon = GFX_focus_generic_industry_1
 		cost = 6
 		prerequisite = {
 			focus = FRL_business_subsidies
@@ -1124,7 +1080,7 @@ focus_tree = {
 
 	focus = {# Economic Investments
 		id = FRL_economic_investments
-		icon = GFX_goal_generic_deals
+		icon = GFX_focus_generic_industry_investment
 		cost = 6
 		prerequisite = {
 			focus = FRL_american_industry
@@ -1182,7 +1138,7 @@ is_metropolis_state = no
 
 	focus = {# Maritime Industry
 		id = FRL_maritime_industry
-		icon = GFX_goal_generic_shipyard
+		icon = GFX_focus_generic_merchant_fleet
 		cost = 6
 		prerequisite = {
 			focus = FRL_american_industry
@@ -1276,7 +1232,7 @@ is_metropolis_state = no
 
 	focus = {# Aviation Industry
 		id = FRL_aviation_industry
-		icon = GFX_focus_generic_jet
+		icon = GFX_goal_generic_air_production
 		cost = 6
 		prerequisite = {
 			focus = FRL_american_industry
@@ -1393,7 +1349,7 @@ is_metropolis_state = no
 
 	focus = {# Reconstruction Finished
 		id = FRL_reconstruction_finished
-		icon = GFX_goal_generic_cash_stimulus_plan
+		icon = GFX_goal_generic_construct_civ_factory
 		cost = 6
 		prerequisite = {
 			focus = FRL_economic_investments
@@ -1411,26 +1367,13 @@ is_metropolis_state = no
 			factor = 100
 		}
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus FRL_reconstruction_finished"
 			remove_ideas = FRL_civil_reconstruction_idea
-			hidden_effect = {
-				country_event = {
-					id = ustates.301
-					days = 90
-					random = 6480
-				}
-				country_event = {
-					id = ustates.308
-					days = 90
-					random = 6480
-				}
-			}
 		}
 	}
 
 	focus = {# Rebuild Railroads
 		id = FRL_rebuild_railroads
-		icon = GFX_goal_generic_railway_construction
+		icon = GFX_goal_generic_construct_infrastructure
 		cost = 6
 		prerequisite = {
 			focus = FRL_begin_reconstruction
@@ -1504,7 +1447,7 @@ free_building_slots = { building = infrastructure size > 0 }
 
 	focus = {# Rebuild The roads
 		id = FRL_rebuild_the_roads
-		icon = GFX_goal_generic_road_construction
+		icon = GFX_goal_generic_construct_infrastructure
 		cost = 6
 		prerequisite = {
 			focus = FRL_rebuild_railroads
@@ -1578,7 +1521,7 @@ free_building_slots = { building = infrastructure size > 0 }
 
 	focus = {# rebuild agriculture
 		id = FRL_rebuild_agriculture
-		icon = GFX_focus_AUS_agriculture
+		icon = GFX_focus_generic_farmland
 		cost = 6
 		prerequisite = {
 			focus = FRL_begin_reconstruction
@@ -1603,7 +1546,7 @@ free_building_slots = { building = infrastructure size > 0 }
 
 	focus = {# Synthetic Oil
 		id = FRL_synthetic_oil
-		icon = GFX_goal_further_oil
+		icon = GFX_goal_generic_oil_refinery
 		cost = 6
 		prerequisite = {
 			focus = FRL_rebuild_agriculture
@@ -1628,7 +1571,7 @@ free_building_slots = { building = infrastructure size > 0 }
 
 	focus = {# Farming Subsidies
 		id = FRL_farming_subsidies
-		icon = GFX_goal_agrarian_reform
+		icon = GFX_focus_generic_agricultural_subsidies
 		cost = 6
 		prerequisite = {
 			focus = FRL_synthetic_oil
@@ -1651,7 +1594,7 @@ free_building_slots = { building = infrastructure size > 0 }
 
 	focus = {# Electrification
 		id = FRL_electrification
-		icon = GFX_goal_Schelle
+		icon = GFX_focus_generic_electrification
 		cost = 6
 		prerequisite = {
 			focus = FRL_rebuild_agriculture
@@ -1677,10 +1620,16 @@ free_building_slots = { building = infrastructure size > 0 }
 	### Post Civil War - Mac Arthur ###
 	focus = {# American Caesar
 		id = FRL_american_caesar
-		icon = GFX_goal_FRL_general_macarthur
+		icon = GFX_focus_generic_military_dictatorship
 		cost = 0
 		available = {
-			hidden_trigger = { always = no }
+			OR = {
+				has_government = authoritarian_oligarchy
+				has_country_flag = FRL_postwar_military_mandate
+			}
+		}
+		mutually_exclusive = {
+			focus = FRL_democracy_triumphs
 		}
 		prerequisite = {
 			focus = FRL_victory_in_the_civil_war
@@ -1689,14 +1638,13 @@ free_building_slots = { building = infrastructure size > 0 }
 		x = 9
 		y = 1
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus FRL_american_caesar"
-			custom_effect_tooltip = unlock_focuses
+			add_political_power = 25
 		}
 	}
 
 	focus = {# Empower the Army
 		id = FRL_empower_the_army
-		icon = GFX_goal_military_academy
+		icon = GFX_goal_generic_position_armies
 		cost = 6
 		available = {
 			has_global_flag = FRL_civil_war_over_flag
@@ -1741,7 +1689,7 @@ free_building_slots = { building = infrastructure size > 0 }
 
 	focus = {# The American Legion
 		id = FRL_the_american_legion
-		icon = GFX_goal_FRL_troops
+		icon = GFX_focus_generic_military_academy
 		cost = 6
 		prerequisite = {
 			focus = FRL_loyal_officers
@@ -1780,7 +1728,7 @@ free_building_slots = { building = infrastructure size > 0 }
 
 	focus = {# Nationalize the Boy Scouts
 		id = FRL_nationalize_boy_scouts
-		icon = GFX_goal_Desert_Officers_2
+		icon = GFX_goal_generic_allies_build_infantry
 		cost = 6
 		prerequisite = {
 			focus = FRL_the_american_legion
@@ -1800,7 +1748,7 @@ free_building_slots = { building = infrastructure size > 0 }
 
 	focus = {# Americanism
 		id = FRL_americanism
-		icon = GFX_goal_FRL
+		icon = GFX_goal_generic_national_unity
 		cost = 6
 		prerequisite = {
 			focus = FRL_the_american_legion
@@ -1819,7 +1767,7 @@ free_building_slots = { building = infrastructure size > 0 }
 
 	focus = {# Root out Traitors
 		id = FRL_root_out_traitors
-		icon = GFX_goal_purge_opposition
+		icon = GFX_goal_generic_intelligence_exchange
 		cost = 6
 		available = {
 			has_global_flag = FRL_civil_war_over_flag
@@ -1834,18 +1782,13 @@ free_building_slots = { building = infrastructure size > 0 }
 			factor = 50
 		}
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus FRL_root_out_traitors"
-			custom_effect_tooltip = TEX_fight_terrorists_tooltip
-			set_country_flag = FRL_can_purge_syndicalists
-			set_country_flag = FRL_can_purge_longists
-			unlock_decision_tooltip = FRL_fight_socialist_terrorists
-			unlock_decision_tooltip = FRL_fight_longist_terrorists
+			add_war_support = 0.03
 		}
 	}
 
 	focus = {# Alien and Sedition Acts
 		id = FRL_allien_sedition_acts
-		icon = GFX_goal_HOL_crackdown_radsoc
+		icon = GFX_goal_generic_political_pressure
 		cost = 6
 		prerequisite = {
 			focus = FRL_root_out_traitors
@@ -1865,7 +1808,7 @@ free_building_slots = { building = infrastructure size > 0 }
 
 	focus = {# National Rehabilitation
 		id = FRL_national_rehabilition
-		icon = GFX_goal_generic_army_cooperation
+		icon = GFX_focus_generic_limited_social_mobilization
 		cost = 6
 		available = {
 			has_global_flag = FRL_civil_war_over_flag
@@ -1880,14 +1823,13 @@ free_building_slots = { building = infrastructure size > 0 }
 			factor = 50
 		}
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus FRL_national_rehabilition"
-			country_event = { id = ustates.120 days = 1 }
+			add_stability = 0.03
 		}
 	}
 
 	focus = {# Martial Law
 		id = FRL_martial_law
-		icon = GFX_focus_generic_oppression
+		icon = GFX_goal_generic_military_sphere
 		cost = 6
 		available = {
 			has_global_flag = FRL_civil_war_over_flag
@@ -1910,7 +1852,7 @@ free_building_slots = { building = infrastructure size > 0 }
 
 	focus = {# Control Congress
 		id = FRL_control_congress
-		icon = GFX_goal_Centralised_Government
+		icon = GFX_goal_generic_forceful_treaty
 		cost = 6
 		prerequisite = {
 			focus = FRL_martial_law
@@ -1931,7 +1873,7 @@ free_building_slots = { building = infrastructure size > 0 }
 
 	focus = {# Loyalty to MacArthur
 		id = FRL_loyalty_to_macarthur
-		icon = GFX_goal_FRL_police_state
+		icon = GFX_goal_generic_political_pressure
 		cost = 6
 		prerequisite = {
 			focus = FRL_national_rehabilition
@@ -1956,7 +1898,7 @@ free_building_slots = { building = infrastructure size > 0 }
 
 	focus = {# FBI's COINTELPRO
 		id = FRL_fbi_cointelpro
-		icon = GFX_goal_secret_agents
+		icon = GFX_focus_generic_conspiracy
 		cost = 6
 		prerequisite = {
 			focus = FRL_martial_law
@@ -1975,7 +1917,7 @@ free_building_slots = { building = infrastructure size > 0 }
 
 	focus = {# Office of War Information
 		id = FRL_office_of_war_information
-		icon = GFX_goal_HOL_progressive_tax
+		icon = GFX_goal_generic_propaganda
 		cost = 6
 		prerequisite = {
 			focus = FRL_fbi_cointelpro
@@ -2000,7 +1942,7 @@ free_building_slots = { building = infrastructure size > 0 }
 
 	focus = {# American Stratocracy
 		id = FRL_american_stratocracy
-		icon = GFX_goal_generic_join_faction
+		icon = GFX_focus_generic_army_doctrines_2
 		cost = 6
 		prerequisite = {
 			focus = FRL_americanism
@@ -2028,7 +1970,7 @@ free_building_slots = { building = infrastructure size > 0 }
 ### Military - Army ###
 	focus = {
 		id = FRL_war_department
-		icon = GFX_focus_FRL_build_the_pentagon
+		icon = GFX_focus_generic_military_academy
 
 		cost = 5
 		x = 58
@@ -2052,24 +1994,18 @@ free_building_slots = { building = infrastructure size > 0 }
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus FRL_war_department"
 			add_ideas = FRL_war_department_idea
-			country_event = ustates.600
 		}
 		search_filters = { FOCUS_FILTER_ARMY_BONUS }
 	}
 	focus = {
 		id = FRL_reform_plan
-		icon = GFX_goal_FRL_army
+		icon = GFX_goal_generic_army_doctrines
 		cost = 5
 		prerequisite = {
 			focus = FRL_war_department
 		}
 		available = {
-			OR = {
-				country_exists = CSA
-				country_exists = TEX
-				country_exists = PSA
-				has_global_flag = FRL_civil_war_over_flag
-			}
+			has_global_flag = FRL_civil_war_over_flag
 		}
 		ai_will_do = {
 			factor = 40
@@ -2078,31 +2014,18 @@ free_building_slots = { building = infrastructure size > 0 }
 		y = 1
 		relative_position_id = FRL_war_department
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus FRL_reform_plan"
-			country_event = ustates.602
-			hidden_effect = {
-				country_event = { id = ustates.619 days = 670 }
-				country_event = { id = ustates.621 days = 15 }
-				country_event = { id = ustates.625 days = 45 }
-				country_event = { id = ustates.626 days = 70 }
-				country_event = { id = ustates.616 days = 140 }
-			}
+			army_experience = 10
 		}
 	}
 	focus = {
 		id = FRL_air_force_debate
-		icon = GFX_goal_FRL_domain
+		icon = GFX_goal_generic_air_doctrine
 		cost = 5
 		prerequisite = {
 			focus = FRL_war_department
 		}
 		available = {
-			OR = {
-				country_exists = CSA
-				country_exists = TEX
-				country_exists = PSA
-				has_global_flag = FRL_civil_war_over_flag
-			}
+			has_global_flag = FRL_civil_war_over_flag
 		}
 		x = 6
 		y = 1
@@ -2111,22 +2034,18 @@ free_building_slots = { building = infrastructure size > 0 }
 		}
 		relative_position_id = FRL_war_department
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus FRL_air_force_debate"
-			country_event = ustates.603
-			hidden_effect = {
-				country_event = { id = ustates.623 days = 75 }
-			}
+			air_experience = 10
 		}
 	}
 	focus = {
 		id = FRL_chaffee_plan
-		icon = GFX_goal_generic_army_tanks3
+		icon = GFX_focus_generic_army_tanks2
 		cost = 5
 		prerequisite = {
 			focus = FRL_reform_plan
 		}
 		available = {
-			always = no
+			has_global_flag = FRL_civil_war_over_flag
 		}
 		mutually_exclusive = {
 			focus = FRL_McNair_Plan
@@ -2151,21 +2070,18 @@ free_building_slots = { building = infrastructure size > 0 }
 				uses = 1
 				category = land_doctrine
 			}
-			hidden_effect = {
-				country_event = { id = ustates.613 days = 200 random_days = 600 }
-			}
 		}
 		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_RESEARCH }
 	}
 	focus = {
 		id = FRL_McNair_Plan
-		icon = GFX_focus_generic_air_defense2
+		icon = GFX_goal_generic_army_artillery
 		cost = 5
 		prerequisite = {
 			focus = FRL_reform_plan
 		}
 		available = {
-			always = no
+			has_global_flag = FRL_civil_war_over_flag
 		}
 		mutually_exclusive = {
 			focus = FRL_chaffee_plan
@@ -2190,15 +2106,12 @@ free_building_slots = { building = infrastructure size > 0 }
 				uses = 1
 				category = land_doctrine
 			}
-			hidden_effect = {
-				country_event = { id = ustates.612 days = 200 random_days = 600 }
-			}
 		}
 		search_filters = { FOCUS_FILTER_ARMY_BONUS FOCUS_FILTER_RESEARCH }
 	}
 	focus = {
 		id = FRL_standardize_the_M1
-		icon = GFX_goal_Arms_Export
+		icon = GFX_goal_generic_small_arms
 		cost = 5
 		prerequisite = {
 			focus = FRL_chaffee_plan
@@ -2233,7 +2146,7 @@ free_building_slots = { building = infrastructure size > 0 }
 	}
 	focus = {
 		id = FRL_defense_contractors
-		icon = GFX_goal_manage_industries
+		icon = GFX_focus_generic_arms_trade
 		cost = 5
 		prerequisite = {
 			focus = FRL_standardize_the_M1
@@ -2296,7 +2209,7 @@ is_metropolis_state = no
 	}
 	focus = {
 		id = FRL_efficient_production_program
-		icon = GFX_goal_production
+		icon = GFX_focus_generic_mass_production
 		cost = 5
 		prerequisite = {
 			focus = FRL_restart_examining_boards
@@ -2374,7 +2287,7 @@ is_metropolis_state = no
 	}
 	focus = {
 		id = FRL_take_the_fight_abroad
-		icon = GFX_goal_planning_bonus
+		icon = GFX_focus_generic_army_attack
 		cost = 5
 		prerequisite = {
 			focus = FRL_armored_cavalry
@@ -2392,14 +2305,7 @@ is_metropolis_state = no
 				NOT = { has_global_flag = FRL_civil_war_over_flag }
 			}
 		}
-		available = {
-			has_global_flag = FRL_civil_war_over_flag
-			NOT = {
-				country_exists = TEX
-				country_exists = CSA
-				country_exists = PSA
-			}
-		}
+		available = { has_global_flag = FRL_civil_war_over_flag }
 		x = 0
 		y = 1
 		relative_position_id = FRL_shock_and_awe
@@ -2411,13 +2317,6 @@ is_metropolis_state = no
 				uses = 2
 				category = land_doctrine
 			}
-			hidden_effect = {
-				country_event = { id = ustates.627 days = 70 } #Pentagon Construction
-				country_event = { id = ustates.651 days = 35 } #AUS Trials
-				country_event = { id = ustates.652 days = 45 } #PSA Trials
-				country_event = { id = ustates.614 days = 100 random_days = 200 } #Release of the Joint Army/Navy Phonetic Alphabet
-			}
-			custom_effect_tooltip = FRL_trials_will_begin
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
 	}
@@ -2439,11 +2338,7 @@ is_metropolis_state = no
 			}
 		}
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus FRL_military_research"
-			country_event = {
-				id = ustates.300
-				days = 1
-			}
+			add_tech_bonus = { name = FRL_military_research bonus = 0.5 uses = 1 category = infantry_weapons }
 		}
 
 	}
@@ -2472,7 +2367,7 @@ is_metropolis_state = no
 	}
 	focus = {
 		id = FRL_liberty_bonds
-		icon = GFX_goal_Fight_for_Freedom
+		icon = GFX_focus_generic_currency_reforms
 		cost = 5
 		prerequisite = {
 			focus = FRL_increase_military_spending
@@ -2531,7 +2426,7 @@ is_metropolis_state = no
 	}
 	focus = {
 		id = FRL_walkie_talkies
-		icon = GFX_goal_radio
+		icon = GFX_goal_generic_radar
 		cost = 5
 		prerequisite = {
 			focus = FRL_army_rangers
@@ -2559,7 +2454,7 @@ is_metropolis_state = no
 	}
 	focus = {
 		id = FRL_defense_logistics_agency
-		icon = GFX_goal_generic_war_in_the_plate
+		icon = GFX_goal_generic_army_motorized
 		cost = 5
 		prerequisite = {
 			focus = FRL_walkie_talkies
@@ -2630,7 +2525,7 @@ is_metropolis_state = no
 	}
 	focus = {
 		id = FRL_tank_competition
-		icon = GFX_goal_generic_army_tanks2
+		icon = GFX_goal_generic_army_tanks
 		cost = 5
 		prerequisite = {
 			focus = FRL_increase_military_production
@@ -2646,14 +2541,12 @@ is_metropolis_state = no
 		}
 		relative_position_id = FRL_increase_military_production
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus FRL_tank_competition"
-			country_event = ustates.605
-			custom_effect_tooltip = FRL_tank_competition_choice_tooltip
+			country_event = { id = frl.7 }
 		}
 	}
 	focus = {
 		id = FRL_armored_cavalry
-		icon = GFX_goal_generic_army_tanks2
+		icon = GFX_focus_generic_tank_assault
 		cost = 5
 		prerequisite = {
 			focus = FRL_tank_competition
@@ -2697,7 +2590,6 @@ is_metropolis_state = no
 			}
 			else = {
 				custom_effect_tooltip = FRL_armored_cavalry_effect_tooltip
-				custom_effect_tooltip = tooltip_white_line
 				custom_effect_tooltip = FRL_armored_cavalry_choice_tooltip
 			}
 		}
@@ -2705,7 +2597,7 @@ is_metropolis_state = no
 	}
 	focus = {
 		id = FRL_gi_bill
-		icon = GFX_goal_brain
+		icon = GFX_focus_generic_education
 		cost = 5
 		prerequisite = {
 			focus = FRL_military_research
@@ -2729,7 +2621,7 @@ is_metropolis_state = no
 	}
 	focus = {
 		id = FRL_fighter_development
-		icon = GFX_goal_generic_air_fighter_new
+		icon = GFX_goal_generic_air_fighter
 		cost = 5
 		prerequisite = {
 			focus = FRL_expand_the_FRLAC
@@ -2746,13 +2638,7 @@ is_metropolis_state = no
 			}
 		}
 		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus FRL_fighter_development"
-			### 	add_tech_bonus = {
-			### 		name = FRL_fighter_development
-			### 		bonus = 1
-			### 		uses = 1
-			### 		category = fighter_techs
-			### }
+			add_tech_bonus = { name = FRL_fighter_development bonus = 0.5 uses = 1 category = light_fighter }
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
 	}
@@ -2782,7 +2668,7 @@ is_metropolis_state = no
 	}
 	focus = {
 		id = FRL_expand_wasps
-		icon = GFX_focus_generic_female_pilots
+		icon = GFX_focus_generic_women_in_military
 		cost = 5
 		prerequisite = {
 			focus = FRL_expand_air_corps_tactical_school
@@ -2809,7 +2695,7 @@ is_metropolis_state = no
 	}
 	focus = {
 		id = FRL_screaming_eagles
-		icon = GFX_goal_FRL_screaming_eagles
+		icon = GFX_goal_generic_special_forces
 		cost = 5
 		prerequisite = {
 			focus = FRL_expand_air_corps_tactical_school
@@ -2830,10 +2716,7 @@ is_metropolis_state = no
 		}
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus FRL_screaming_eagles"
-			custom_effect_tooltip = tech_better_paratroopers_effect
-			hidden_effect = {
-				set_technology = { paratroopers2 = 1 popup = no }
-			}
+			set_technology = { paratroopers2 = 1 popup = no }
 			if = {
 				limit = { NOT = { has_tech = paratroopers } }
 				set_technology = { paratroopers = 1 }
@@ -2846,7 +2729,6 @@ is_metropolis_state = no
 					category = para_tech
 				}
 			}
-			country_event = ustates.608
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
 	}
@@ -2880,7 +2762,7 @@ is_metropolis_state = no
 	}
 	focus = {
 		id = FRL_expand_the_FRLAC
-		icon = GFX_goal_FRL_FRLac
+		icon = GFX_goal_generic_build_airforce
 		cost = 5
 		prerequisite = {
 			focus = FRL_air_force_debate
@@ -2889,7 +2771,7 @@ is_metropolis_state = no
 			focus = FRL_create_the_FRLAF
 		}
 		available = {
-			always = no
+			has_global_flag = FRL_civil_war_over_flag
 		}
 		ai_will_do = {
 			factor = 1
@@ -2909,7 +2791,7 @@ is_metropolis_state = no
 	}
 	focus = {
 		id = FRL_create_the_FRLAF
-		icon = GFX_goal_FRL_airforce
+		icon = GFX_goal_generic_air_doctrine
 		cost = 5
 		prerequisite = {
 			focus = FRL_air_force_debate
@@ -2918,7 +2800,7 @@ is_metropolis_state = no
 			focus = FRL_expand_the_FRLAC
 		}
 		available = {
-			always = no
+			has_global_flag = FRL_civil_war_over_flag
 		}
 		x = 3
 		y = 1
@@ -2933,9 +2815,6 @@ is_metropolis_state = no
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus FRL_create_the_FRLAF"
 			add_ideas = FRL_FRLAF_Formed1
-			hidden_effect = {
-				country_event = { id = ustates.610 days = 30 }
-			}
 		}
 		search_filters = { FOCUS_FILTER_AIRFORCE_BONUS }
 	}
@@ -2990,13 +2869,12 @@ is_metropolis_state = no
 				remove_idea = FRL_Chaffee_plan1
 				add_idea = FRL_Chaffee_plan2
 			}
-			country_event = ustates.606
 		}
 		search_filters = { FOCUS_FILTER_ARMY_BONUS }
 	}
 	focus = {
 		id = FRL_top_notch_artillery
-		icon = GFX_goal_national_artillery
+		icon = GFX_goal_generic_army_artillery2
 		cost = 5
 		prerequisite = {
 			focus = FRL_efficient_production_program
@@ -3034,7 +2912,7 @@ is_metropolis_state = no
 	}
 	focus = {
 		id = FRL_production_priority
-		icon = GFX_focus_FRL_tank_destroyer_doctrine
+		icon = GFX_goal_generic_army_artillery2
 		cost = 5
 		prerequisite = {
 			focus = FRL_efficient_production_program
@@ -3051,15 +2929,27 @@ is_metropolis_state = no
 		relative_position_id = FRL_efficient_production_program
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus FRL_production_priority"
-			custom_effect_tooltip = FRL_production_priority_effect_tooltip
-			custom_effect_tooltip = tooltip_white_line
-			country_event = ustates.607
-			custom_effect_tooltip = FRL_production_priority_choice_tooltip
+			if = {
+				limit = { has_idea = FRL_McNair_plan3 }
+				if = {
+					limit = { has_completed_focus = FRL_top_notch_artillery }
+					swap_ideas = {
+						remove_idea = FRL_McNair_plan3
+						add_idea = FRL_McNair_plan4_AA
+					}
+				}
+				else = {
+					swap_ideas = {
+						remove_idea = FRL_McNair_plan3
+						add_idea = FRL_McNair_plan4_AT
+					}
+				}
+			}
 		}
 	}
 	focus = {
 		id = FRL_CAS_doctrine
-		icon = GFX_focus_generic_eagle
+		icon = GFX_focus_generic_armored_air_support
 		cost = 5
 		prerequisite = {
 			focus = FRL_expand_the_FRLAC
@@ -3087,7 +2977,7 @@ is_metropolis_state = no
 	}
 	focus = {
 		id = FRL_CAS_model
-		icon = GFX_goal_generic_air_CAS_new
+		icon = GFX_goal_generic_CAS
 		cost = 5
 		prerequisite = {
 			focus = FRL_expand_the_FRLAC
@@ -3106,10 +2996,7 @@ is_metropolis_state = no
 			log = "[GetDateText]: [Root.GetName]: Focus FRL_CAS_model"
 			if = {
 				limit = { NOT = { has_tech = CAS2 } }
-				hidden_effect = {
-					set_technology = { CAS2 = 1 }
-				}
-				custom_effect_tooltip = TEX_unlock_CAS
+				set_technology = { CAS2 = 1 }
 			}
 			else = {
 				add_tech_bonus = {
@@ -3124,7 +3011,7 @@ is_metropolis_state = no
 	}
 	focus = {
 		id = FRL_strategic_bomber_development
-		icon = GFX_goal_generic_air_strategic_bomber_new
+		icon = GFX_goal_generic_air_bomber
 		cost = 5
 		prerequisite = {
 			focus = FRL_create_the_FRLAF
@@ -3143,10 +3030,7 @@ is_metropolis_state = no
 			log = "[GetDateText]: [Root.GetName]: Focus FRL_strategic_bomber_development"
 			if = {
 				limit = { NOT = { has_tech = strategic_bomber2 } }
-				hidden_effect = {
-					set_technology = { strategic_bomber2 = 1 }
-				}
-				custom_effect_tooltip = TEX_unlock_strat_bomber
+				set_technology = { strategic_bomber2 = 1 }
 			}
 			else = {
 				add_tech_bonus = {
@@ -3161,7 +3045,7 @@ is_metropolis_state = no
 	}
 	focus = {
 		id = FRL_strategic_bombing_doctrine
-		icon = GFX_goal_Combined_Bomber_Offensive
+		icon = GFX_goal_generic_air_bomber
 		cost = 5
 		prerequisite = {
 			focus = FRL_create_the_FRLAF
@@ -3184,15 +3068,12 @@ is_metropolis_state = no
 				uses = 2
 				category = air_doctrine
 			}
-			hidden_effect = {
-				country_event = { id = ustates.624 days = 70 }
-			}
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
 	}
 	focus = {
 		id = FRL_long_range_escorts
-		icon = GFX_focus_FRL_escort_fighters
+		icon = GFX_goal_generic_air_fighter2
 		cost = 5
 		prerequisite = {
 			focus = FRL_strategic_bomber_development
@@ -3214,17 +3095,11 @@ is_metropolis_state = no
 			log = "[GetDateText]: [Root.GetName]: Focus FRL_long_range_escorts"
 			if = {
 				limit = { NOT = { has_tech = heavy_fighter1 } }
-				hidden_effect = {
-					set_technology = { heavy_fighter1 = 1 }
-				}
-				custom_effect_tooltip = TEX_unlock_heavy_fighter_1
+				set_technology = { heavy_fighter1 = 1 }
 			}
 			else_if = {
 				limit = { NOT = { has_tech = heavy_fighter2 } }
-				hidden_effect = {
-					set_technology = { heavy_fighter2 = 1 }
-				}
-				custom_effect_tooltip = TEX_unlock_heavy_fighter_2
+				set_technology = { heavy_fighter2 = 1 }
 			}
 			else = {
 				add_tech_bonus = {
@@ -3379,7 +3254,7 @@ is_metropolis_state = no
 	}
 	focus = {
 		id = FRL_flexible_bombers
-		icon = GFX_goal_generic_air_tactical_bomber_new
+		icon = GFX_goal_generic_air_bomber
 		cost = 5
 		prerequisite = {
 			focus = FRL_CAS_model
@@ -3401,17 +3276,11 @@ is_metropolis_state = no
 			log = "[GetDateText]: [Root.GetName]: Focus FRL_flexible_bombers"
 			if = {
 				limit = { NOT = { has_tech = tactical_bomber1 } }
-				hidden_effect = {
-					set_technology = { tactical_bomber1 = 1 }
-				}
-				custom_effect_tooltip = TEX_unlock_bomber_1
+				set_technology = { tactical_bomber1 = 1 }
 			}
 			else_if = {
 				limit = { NOT = { has_tech = tactical_bomber2 } }
-				hidden_effect = {
-					set_technology = { tactical_bomber2 = 1 }
-				}
-				custom_effect_tooltip = TEX_unlock_bomber_2
+				set_technology = { tactical_bomber2 = 1 }
 			}
 			else = {
 				add_tech_bonus = {
@@ -3452,7 +3321,7 @@ is_metropolis_state = no
 	}
 	focus = {
 		id = FRL_new_arms_factories
-		icon = GFX_goal_national_arsenal
+		icon = GFX_goal_generic_construct_mil_factory
 		cost = 5
 		prerequisite = {
 			focus = FRL_increase_military_spending
@@ -3478,7 +3347,7 @@ is_metropolis_state = no
 	}
 	focus = {
 		id = FRL_new_tank_assemblies
-		icon = GFX_goal_Focus_Military_Mobilisation
+		icon = GFX_focus_generic_tank_assembly
 		cost = 5
 		prerequisite = {
 			focus = FRL_new_arms_factories
@@ -3516,7 +3385,7 @@ is_metropolis_state = no
 	}
 	focus = {
 		id = FRL_woman_army_corps
-		icon = GFX_focus_generic_female_soldiers
+		icon = GFX_focus_generic_women_in_military
 		cost = 5
 		prerequisite = {
 			focus = FRL_military_research
@@ -3570,7 +3439,7 @@ is_metropolis_state = no
 	}
 	focus = {
 		id = FRL_tis_ill_defend
-		icon = GFX_goal_COS_American_Staff
+		icon = GFX_focus_generic_home_defense
 		cost = 5
 		prerequisite = {
 			focus = FRL_new_rifle_development
@@ -3601,13 +3470,13 @@ is_metropolis_state = no
 	}
 	focus = {
 		id = FRL_Craig_plan
-		icon = GFX_goal_FRL_police_state
+		icon = GFX_goal_generic_army_doctrines
 		cost = 5
 		prerequisite = {
 			focus = FRL_reform_plan
 		}
 		available = {
-			always = no
+			has_global_flag = FRL_civil_war_over_flag
 		}
 		mutually_exclusive = {
 			focus = FRL_McNair_Plan
@@ -3637,7 +3506,7 @@ is_metropolis_state = no
 	}
 	focus = {
 		id = FRL_hierarchical_reorganization
-		icon = GFX_goal_conscription
+		icon = GFX_focus_generic_defensive_reorganization
 		cost = 5
 		prerequisite = {
 			focus = FRL_Craig_plan
@@ -3663,7 +3532,7 @@ is_metropolis_state = no
 	}
 	focus = {
 		id = FRL_joint_chiefs_of_staff
-		icon = GFX_FRL_goal_jcs
+		icon = GFX_focus_generic_advanced_military_studies
 		cost = 5
 		prerequisite = {
 			focus = FRL_Craig_plan
@@ -3788,7 +3657,7 @@ is_metropolis_state = no
 	}
 	focus = {
 		id = FRL_american_auto_industry
-		icon = GFX_goal_Automobile_Production
+		icon = GFX_goal_generic_production
 		cost = 5
 		prerequisite = {
 			focus = FRL_defense_contractors
@@ -3851,7 +3720,7 @@ is_metropolis_state = no
 	### Military - Navy ###
 	focus = {# US Navy
 		id = FRL_navy
-		icon = GFX_goal_FRL_navy
+		icon = GFX_goal_generic_build_navy
 		available = {
 			any_owned_state = {
 				is_coastal = yes
@@ -3884,8 +3753,7 @@ is_metropolis_state = no
 				factor = 0
 				NOT = {
 					has_war = yes
-					country_exists = CSA
-					country_exists = TEX
+					has_global_flag = FRL_civil_war_over_flag
 					has_global_flag = FRL_civil_war_begun_flag
 					has_country_flag = FRL_macarthur_coup
 					### has_completed_focus = FRL_velvet_glove
@@ -3909,7 +3777,6 @@ is_metropolis_state = no
 				uses = 1
 				category = naval_doctrine
 			}
-			country_event = ustates.601
 		}
 		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_NAVY_BONUS FOCUS_FILTER_RESEARCH }
 	}
@@ -3926,12 +3793,7 @@ is_metropolis_state = no
 			focus = FRL_carriers
 		}
 		available = {
-			OR = {
-				country_exists = CSA
-				country_exists = TEX
-				country_exists = PSA
-				has_global_flag = FRL_civil_war_over_flag
-			}
+			has_global_flag = FRL_civil_war_over_flag
 			any_owned_state = {
 				is_coastal = yes
 				is_controlled_by = ROOT
@@ -4023,12 +3885,7 @@ is_metropolis_state = no
 			focus = FRL_carriers
 		}
 		available = {
-			OR = {
-				country_exists = CSA
-				country_exists = TEX
-				country_exists = PSA
-				has_global_flag = FRL_civil_war_over_flag
-			}
+			has_global_flag = FRL_civil_war_over_flag
 			any_owned_state = {
 				is_coastal = yes
 				is_controlled_by = ROOT
@@ -4064,7 +3921,7 @@ is_metropolis_state = no
 
 	focus = {# Coast Guard
 		id = FRL_coast_guard
-		icon = GFX_goal_FRL_coast_guard
+		icon = GFX_focus_generic_coastal_fort
 		cost = 6
 		prerequisite = {
 			focus = FRL_defend_our_trade
@@ -4121,12 +3978,7 @@ is_metropolis_state = no
 			focus = FRL_defend_our_trade
 		}
 		available = {
-			OR = {
-				country_exists = CSA
-				country_exists = TEX
-				country_exists = PSA
-				has_global_flag = FRL_civil_war_over_flag
-			}
+			has_global_flag = FRL_civil_war_over_flag
 			any_owned_state = {
 				is_coastal = yes
 				is_controlled_by = ROOT
@@ -4162,7 +4014,7 @@ is_metropolis_state = no
 
 	focus = {# Naval Aviation
 		id = FRL_naval_aviation
-		icon = GFX_goal_generic_air_fighter2_new
+		icon = GFX_goal_generic_air_naval_bomber
 		cost = 6
 		prerequisite = {
 			focus = FRL_carriers
@@ -4414,7 +4266,7 @@ is_metropolis_state = no
 
 	focus = {# Liberty Ships
 		id = FRL_liberty_ships
-		icon = GFX_goal_FRL_liberty_ships
+		icon = GFX_goal_generic_construct_naval_dockyard
 		cost = 6
 		prerequisite = {
 			focus = FRL_expand_dockyards
@@ -4475,7 +4327,7 @@ is_metropolis_state = no
 
 	focus = {# New Admirals
 		id = FRL_new_admirals
-		icon = GFX_goal_navy_hat_ships
+		icon = GFX_goal_generic_navy_doctrines_tactics
 		cost = 6
 		prerequisite = {
 			focus = FRL_grand_navy
@@ -4516,7 +4368,7 @@ is_metropolis_state = no
 
 	focus = {# Expand WAVEs
 		id = FRL_expand_waves
-		icon = GFX_focus_generic_female_soldiers
+		icon = GFX_focus_generic_naval_discipline
 		cost = 6
 		prerequisite = {
 			focus = FRL_new_admirals
@@ -4548,7 +4400,7 @@ is_metropolis_state = no
 
 	focus = {# Urban Warfare
 		id = FRL_urban_warfare
-		icon = GFX_goal_generic_marines2
+		icon = GFX_goal_generic_fortify_city
 		cost = 6
 		prerequisite = {
 			focus = FRL_new_admirals
@@ -4619,7 +4471,7 @@ is_metropolis_state = no
 
 	focus = {# semper fi
 		id = FRL_semper_fi
-		icon = GFX_goal_FRL_usmc
+		icon = GFX_goal_generic_amphibious_assault
 		cost = 6
 		prerequisite = {
 			focus = FRL_urban_warfare
@@ -4667,9 +4519,6 @@ is_metropolis_state = no
 				}
 				custom_effect_tooltip = FRL_semper_fi_naval_training
 				custom_effect_tooltip = FRL_tech_marine_bonus_2_effect
-			}
-			hidden_effect = {
-				country_event = { id = ustates.611 days = 15 }
 			}
 		}
 		search_filters = { FOCUS_FILTER_ARMY_BONUS }
@@ -4754,16 +4603,11 @@ is_metropolis_state = no
 ### 路易斯安那国策树 - 自由政治线 ###
 focus_tree = {
 	id = FRL_liberal_tree
-	country = {
-		factor = 0
-		modifier = {
-			add = 10
-			tag = FRL
-		}
-	}
+	country = { factor = 0 }
 	default = no
 	focus = {
 		id = FRL_new_century_of_liberal
+		icon = GFX_focus_generic_election
 		cost = 1
 		completion_reward = {
 		}

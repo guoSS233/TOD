@@ -45,28 +45,54 @@ country_event = { # Black Monday hits America
 	}
 }
 
+# 激进派胜选后决定是否授权军方参与战后重建。保留已完成的政治与军备国策。
 country_event = {
 	id = frl.3
-	immediate = {log = "[GetDateText]: [Root.GetName]: event frl.3"}
 	title = frl.3.t
 	desc = frl.3.d
-	
 	is_triggered_only = yes
 	fire_only_once = yes
-	
-	option = { 
+
+	option = {
 		name = frl.3.a
 		ai_chance = { factor = 1 }
-		hidden_effect = {
-		    load_focus_tree = FRL_liberal_tree
-		}
-		unlock_national_focus = FRL_what_how
+		add_stability = 0.03
 	}
-	option = { 
-		name = frl.4.b
+	option = {
+		name = frl.3.b
+		trigger = {
+			NOT = { has_completed_focus = FRL_democracy_triumphs }
+			NOT = { has_completed_focus = FRL_american_caesar }
+			NOT = { has_government = authoritarian_oligarchy }
+		}
 		ai_chance = { factor = 1 }
-		hidden_effect = {
-		    load_focus_tree = FRL_liberal_tree
+		custom_effect_tooltip = FRL_postwar_military_mandate_tt
+		hidden_effect = { set_country_flag = FRL_postwar_military_mandate }
+	}
+}
+
+# 旧的坦克竞赛事件来自另一个剧本。结果沿用本树第四、第五阶段的两套精神。
+country_event = {
+	id = frl.7
+	title = frl.7.t
+	desc = frl.7.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { has_idea = FRL_Chaffee_plan3 }
+	option = {
+		name = frl.7.a
+		ai_chance = { factor = 1 }
+		swap_ideas = {
+			remove_idea = FRL_Chaffee_plan3
+			add_idea = FRL_Chaffee_plan4_light
+		}
+	}
+	option = {
+		name = frl.7.b
+		ai_chance = { factor = 1 }
+		swap_ideas = {
+			remove_idea = FRL_Chaffee_plan3
+			add_idea = FRL_Chaffee_plan4_heavy
 		}
 	}
 }

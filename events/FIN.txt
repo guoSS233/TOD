@@ -10,6 +10,9 @@ country_event = {
 	trigger = {
 		date > 1937.9.30
 		tag = FIN
+		country_exists = SWE
+		TOD_nordic_unification_open = yes
+		NOT = { has_war_with = SWE }
 	}
 	
 	option = {
@@ -25,14 +28,11 @@ country_event = {
 	desc = Finland.2.d
 	picture = GFX_report_event_generic_run_on_the_banks
 
+	is_triggered_only = yes
 	fire_only_once = yes
-	
 	trigger = {
 		tag = FIN
-		OR = {
-			NOT = { country_exists = SWE }
-			SWE = { has_capitulated = yes }
-		}
+		has_country_flag = TOD_nordic_unification_winner
 	}
 
 	option = {
@@ -46,27 +46,30 @@ country_event = {
 			}
 			add_core_of = FIN
 		}
-		annex_country = { target = NOR }
+		if = {
+			limit = {
+				country_exists = NOR
+				NOR = { is_subject = no NOT = { has_war_with = RUS } }
+				NOT = { RUS = { has_country_flag = TOD_RUS_winter_war_started } }
+			}
+			annex_country = { target = NOR }
+		}
 		set_cosmetic_tag = FIN_USSR
-		set_global_flag = TOD_great_northern_war_concluded
 	}
 }
 
-#芬兰胜利
+#瑞典胜利
 country_event = {
 	id = Finland.3
 	title = Finland.3.t
 	desc = Finland.3.d
 	picture = GFX_report_event_generic_run_on_the_banks
 
+	is_triggered_only = yes
 	fire_only_once = yes
-	
 	trigger = {
 		tag = SWE
-		OR = {
-			NOT = { country_exists = FIN }
-			FIN = { has_capitulated = yes }
-		}
+		has_country_flag = TOD_nordic_unification_winner
 	}
 
 	option = {
@@ -80,8 +83,14 @@ country_event = {
 			}
 			add_core_of = SWE
 		}
-		annex_country = { target = NOR }
-		set_global_flag = TOD_great_northern_war_concluded
+		if = {
+			limit = {
+				country_exists = NOR
+				NOR = { is_subject = no NOT = { has_war_with = RUS } }
+				NOT = { RUS = { has_country_flag = TOD_RUS_winter_war_started } }
+			}
+			annex_country = { target = NOR }
+		}
 	}
 }
 
@@ -90,15 +99,14 @@ country_event = {
 country_event = {
 	id = Finland.4
 	hidden = yes
-	fire_only_once = yes
+	mean_time_to_happen = { days = 1 }
 	trigger = {
 		tag = FIN
 		date > 1938.3.16
-		country_exists = SWE
-		has_war_with = SWE
-		NOT = { has_capitulated = yes }
-		SWE = { NOT = { has_capitulated = yes } }
-		NOT = { has_global_flag = TOD_great_northern_war_concluded }
+		TOD_nordic_offensive_active = yes
+		NOT = { has_global_flag = TOD_nordic_offensive_launched }
+		NOT = { has_idea = FIN_nordic_unification_offensive }
+		NOT = { SWE = { has_idea = SWE_nordic_unification_offensive } }
 	}
 
 	option = {
@@ -109,12 +117,14 @@ country_event = {
 			limit = {
 				check_variable = { var = FIN_nordic_surrender value = SWE_nordic_surrender compare = less_than }
 			}
+			set_global_flag = TOD_nordic_offensive_launched
 			add_ideas = FIN_nordic_unification_offensive
 		}
 		else_if = {
 			limit = {
 				check_variable = { var = SWE_nordic_surrender value = FIN_nordic_surrender compare = less_than }
 			}
+			set_global_flag = TOD_nordic_offensive_launched
 			SWE = { add_ideas = SWE_nordic_unification_offensive }
 		}
 	}

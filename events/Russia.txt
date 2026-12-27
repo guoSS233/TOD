@@ -175,35 +175,6 @@ country_event = {
 				NOT = { has_war_with = AZR }
 			}
 		}
-		# 北方战争尚未结算时先攻芬兰；已结算时只攻击实际持有芬兰核心地的一方。
-		OR = {
-			AND = {
-				NOT = { has_global_flag = TOD_great_northern_war_concluded }
-			}
-			AND = {
-				has_global_flag = TOD_great_northern_war_concluded
-				any_state = {
-					is_core_of = FIN
-					is_owned_by = FIN
-				}
-			}
-			AND = {
-				has_global_flag = TOD_great_northern_war_concluded
-				any_state = {
-					is_core_of = FIN
-					is_owned_by = SWE
-				}
-			}
-			AND = {
-				has_global_flag = TOD_great_northern_war_concluded
-				NOT = {
-					any_state = {
-						is_core_of = FIN
-						NOT = { is_owned_by = ROOT }
-					}
-				}
-			}
-		}
 	}
 	option = {
 		name = TODRussia.5.a
@@ -211,45 +182,62 @@ country_event = {
 			if = { limit = { country_exists = FIN } FIN = { remove_ideas = FIN_nordic_unification_offensive } }
 			if = { limit = { country_exists = SWE } SWE = { remove_ideas = SWE_nordic_unification_offensive } }
 		}
+		# 尚未统一时各自核验目标，芬兰已在交战或消失不会吞掉其余分支。
 		if = {
-			limit = {
-				NOT = { has_global_flag = TOD_great_northern_war_concluded }
-				country_exists = FIN
-				NOT = { has_war_with = FIN }
-			}
-			declare_war_on = { target = FIN type = annex_everything }
+			limit = { NOT = { has_global_flag = TOD_great_northern_war_concluded } }
 			if = {
-				limit = { country_exists = NOR NOT = { has_war_with = NOR } }
+				limit = { country_exists = FIN FIN = { TOD_nordic_can_face_russia = yes } NOT = { has_war_with = FIN } }
+				declare_war_on = { target = FIN type = annex_everything }
+			}
+			if = {
+				limit = { country_exists = NOR NOR = { TOD_nordic_can_face_russia = yes } NOT = { has_war_with = NOR } }
 				declare_war_on = { target = NOR type = annex_everything }
 			}
 			if = {
-				limit = { country_exists = SWE NOT = { has_war_with = SWE } }
+				limit = { country_exists = SWE SWE = { TOD_nordic_can_face_russia = yes } NOT = { has_war_with = SWE } }
+				declare_war_on = { target = SWE type = puppet_wargoal_focus }
+			}
+		}
+		# 先认实际受降方。旧档没有胜方记录时才用芬兰首都及核心归属判定。
+		else_if = {
+			limit = {
+				country_exists = SWE
+				SWE = { TOD_nordic_can_face_russia = yes }
+				OR = {
+					SWE = { has_country_flag = TOD_nordic_unification_winner }
+					AND = {
+						NOT = { FIN = { has_country_flag = TOD_nordic_unification_winner } }
+						OR = {
+							111 = { is_owned_by = SWE }
+							AND = {
+								NOT = { any_state = { is_core_of = FIN is_owned_by = FIN } }
+								any_state = { is_core_of = FIN is_owned_by = SWE }
+							}
+						}
+					}
+				}
+			}
+			set_country_flag = TOD_RUS_northern_finished_winner_SWE
+			if = {
+				limit = { NOT = { has_war_with = SWE } }
 				declare_war_on = { target = SWE type = puppet_wargoal_focus }
 			}
 		}
 		else_if = {
 			limit = {
-				has_global_flag = TOD_great_northern_war_concluded
-				any_state = {
-					is_core_of = FIN
-					is_owned_by = FIN
+				country_exists = FIN
+				FIN = { TOD_nordic_can_face_russia = yes }
+				NOT = { SWE = { has_country_flag = TOD_nordic_unification_winner } }
+				OR = {
+					FIN = { has_country_flag = TOD_nordic_unification_winner }
+					any_state = { is_core_of = FIN is_owned_by = FIN }
 				}
-				NOT = { has_war_with = FIN }
 			}
 			set_country_flag = TOD_RUS_northern_finished_winner_FIN
-			declare_war_on = { target = FIN type = puppet_wargoal_focus }
-		}
-		else_if = {
-			limit = {
-				has_global_flag = TOD_great_northern_war_concluded
-				any_state = {
-					is_core_of = FIN
-					is_owned_by = SWE
-				}
-				NOT = { has_war_with = SWE }
+			if = {
+				limit = { NOT = { has_war_with = FIN } }
+				declare_war_on = { target = FIN type = puppet_wargoal_focus }
 			}
-			set_country_flag = TOD_RUS_northern_finished_winner_SWE
-			declare_war_on = { target = SWE type = puppet_wargoal_focus }
 		}
 		add_war_support = 0.10
 		set_country_flag = TOD_RUS_winter_war_started
@@ -459,23 +447,7 @@ country_event = {
 	mean_time_to_happen = { days = 1 }
 	trigger = {
 		tag = RUS
-		has_country_flag = TOD_RUS_winter_war_started
-		NOT = { has_country_flag = TOD_RUS_northern_finished_winner_FIN }
-		NOT = { has_country_flag = TOD_RUS_northern_finished_winner_SWE }
-		NOT = { has_country_flag = TOD_RUS_northern_phase_two_started }
-		NOT = { has_country_flag = TOD_RUS_northern_settlement_completed }
-		NOT = { has_war_with = FIN }
-		NOT = { has_war_with = NOR }
-		OR = {
-			NOT = { country_exists = FIN }
-			FIN = { is_puppet_of = ROOT }
-		}
-		NOT = {
-			any_state = {
-				is_core_of = FIN
-				NOT = { is_owned_by = ROOT }
-			}
-		}
+		TOD_RUS_finnish_phase_complete = yes
 	}
 	option = {
 		name = TODRussia.11.a
@@ -486,7 +458,7 @@ country_event = {
 		if = {
 			limit = {
 				country_exists = SWE
-				NOT = { SWE = { is_puppet_of = ROOT } }
+				SWE = { TOD_nordic_can_face_russia = yes }
 				NOT = { has_war_with = SWE }
 			}
 			declare_war_on = { target = SWE type = puppet_wargoal_focus }
@@ -494,7 +466,7 @@ country_event = {
 		if = {
 			limit = {
 				country_exists = SWE
-				NOT = { SWE = { is_puppet_of = ROOT } }
+				SWE = { TOD_nordic_can_face_russia = yes }
 			}
 			set_country_flag = TOD_RUS_northern_phase_two_started
 		}
@@ -514,6 +486,8 @@ country_event = {
 		tag = RUS
 		NOT = { has_country_flag = TOD_RUS_northern_settlement_completed }
 		NOT = { has_war_with = NOR }
+		NOT = { has_war_with = FIN }
+		NOT = { has_war_with = SWE }
 		OR = {
 			NOT = { country_exists = NOR }
 			NOR = { is_puppet_of = ROOT }
@@ -521,7 +495,6 @@ country_event = {
 		OR = {
 			AND = {
 				has_country_flag = TOD_RUS_northern_phase_two_started
-				NOT = { has_war_with = SWE }
 				OR = {
 					NOT = { country_exists = SWE }
 					SWE = { is_puppet_of = ROOT }
@@ -529,7 +502,6 @@ country_event = {
 			}
 			AND = {
 				has_country_flag = TOD_RUS_northern_finished_winner_FIN
-				NOT = { has_war_with = FIN }
 				OR = {
 					NOT = { country_exists = FIN }
 					FIN = { is_puppet_of = ROOT }
@@ -543,7 +515,6 @@ country_event = {
 			}
 			AND = {
 				has_country_flag = TOD_RUS_northern_finished_winner_SWE
-				NOT = { has_war_with = SWE }
 				OR = {
 					NOT = { country_exists = SWE }
 					SWE = { is_puppet_of = ROOT }
@@ -583,32 +554,36 @@ country_event = {
 	}
 	option = {
 		name = TODRussia.13.a
-		# 俄罗斯攻占赫尔辛基：割让列宁格勒周边的芬兰卡累利阿。
+		# 逐城核验交战关系和实际控制，避免按战前既有领土判胜。
 		if = {
-			limit = { 111 = { is_controlled_by = RUS } }
-			RUS = { transfer_state = 146 }
-146 = { set_state_controller_to = RUS }
+			limit = {
+				111 = {
+					is_controlled_by = RUS
+					owner = { TOD_nordic_winter_belligerent = yes }
+				}
+				146 = { owner = { TOD_nordic_winter_belligerent = yes } }
+			}
+			transfer_state = 146
 		}
-		# 北欧攻占圣彼得堡：以当前控制者获得完整科拉半岛。
 		else_if = {
 			limit = {
 				195 = {
-					controller = {
-						OR = {
-							tag = FIN
-							tag = SWE
-							tag = NOR
-						}
-					}
+					is_owned_by = RUS
+					controller = { TOD_nordic_winter_belligerent = yes }
 				}
 			}
+			# 北欧攻占圣彼得堡后，仅能接收仍属俄国的摩尔曼斯克和奥洛涅茨。
 			195 = { controller = { save_event_target_as = TOD_RUS_nordic_winter_war_winner } }
 			event_target:TOD_RUS_nordic_winter_war_winner = {
-				transfer_state = 213
-				transfer_state = 216
+				if = { limit = { 213 = { is_owned_by = RUS } } transfer_state = 213 }
+				if = { limit = { 216 = { is_owned_by = RUS } } transfer_state = 216 }
 			}
 		}
 		# 其他情况视作无胜者，回到战前边界。
+		hidden_effect = {
+			if = { limit = { country_exists = FIN } FIN = { remove_ideas = FIN_nordic_unification_offensive } }
+			if = { limit = { country_exists = SWE } SWE = { remove_ideas = SWE_nordic_unification_offensive } }
+		}
 		if = { limit = { has_war_with = FIN } white_peace = FIN }
 		if = { limit = { has_war_with = SWE } white_peace = SWE }
 		if = { limit = { has_war_with = NOR } white_peace = NOR }
@@ -625,6 +600,7 @@ country_event = {
 	trigger = {
 		tag = RUS
 		has_country_flag = TOD_RUS_winter_war_started
+		TOD_RUS_finnish_phase_complete = no
 		NOT = { has_country_flag = TOD_RUS_northern_settlement_completed }
 		NOT = { has_war_with = FIN }
 		NOT = { has_war_with = SWE }
@@ -648,6 +624,11 @@ country_event = {
 		NOT = { has_country_flag = TOD_RUS_nordic_intervention }
 		surrender_progress > 0.10
 		country_exists = HUN
+		OR = {
+			AND = { country_exists = FIN FIN = { TOD_nordic_can_join_east_wall = yes } }
+			AND = { country_exists = SWE SWE = { TOD_nordic_can_join_east_wall = yes } }
+			AND = { country_exists = NOR NOR = { TOD_nordic_can_join_east_wall = yes } }
+		}
 		HUN = {
 			has_war_with = RUS
 			NOT = { has_capitulated = yes }
@@ -658,11 +639,7 @@ country_event = {
 		if = {
 			limit = {
 				country_exists = FIN
-				FIN = {
-					NOT = { has_war_with = RUS }
-					NOT = { is_subject_of = RUS }
-					NOT = { has_capitulated = yes }
-				}
+				FIN = { TOD_nordic_can_join_east_wall = yes }
 			}
 			FIN = {
 				add_to_war = {
@@ -676,11 +653,7 @@ country_event = {
 		if = {
 			limit = {
 				country_exists = SWE
-				SWE = {
-					NOT = { has_war_with = RUS }
-					NOT = { is_subject_of = RUS }
-					NOT = { has_capitulated = yes }
-				}
+				SWE = { TOD_nordic_can_join_east_wall = yes }
 			}
 			SWE = {
 				add_to_war = {
@@ -694,11 +667,7 @@ country_event = {
 		if = {
 			limit = {
 				country_exists = NOR
-				NOR = {
-					NOT = { has_war_with = RUS }
-					NOT = { is_subject_of = RUS }
-					NOT = { has_capitulated = yes }
-				}
+				NOR = { TOD_nordic_can_join_east_wall = yes }
 			}
 			NOR = {
 				add_to_war = {

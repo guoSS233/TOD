@@ -330,14 +330,8 @@ country_event = {
 		name = ROC_focus.20.a 
 		if = {
 			limit = {
-				OR = {
-					NOT = {
-						has_war_with = XBJ
-					}
-					NOT = {
-						has_war_with = STG
-					}
-				}
+				NOT = { has_war_with = XBJ }
+				NOT = { has_war_with = STG }
 				has_dynamic_modifier = ROC_dynamic_modifiers_nanguozhengfa
 			}
 			remove_dynamic_modifier = {
@@ -463,14 +457,11 @@ country_event = {
 	}
 	option = {
 		name = ROC_focus.22.a 
-		clr_country_flag = FLAG_ROC_decision_gonggubianjie_unlocked
+		clr_country_flag = FLAG_ROC_decision_beifa_unlocked
 		if = {
 			limit = {
-				OR = {
-					NOT = {
-						has_war_with = GOS
-					}
-				}
+				NOT = { has_war_with = GOS }
+				has_dynamic_modifier = ROC_dynamic_modifiers_nanguozhengfa
 			}
 			remove_dynamic_modifier = {
 				modifier = ROC_dynamic_modifiers_nanguozhengfa

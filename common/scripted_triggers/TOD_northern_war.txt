@@ -1,0 +1,57 @@
+# 冬季战争及东墙战争共用的阶段判定。
+TOD_nordic_unification_open = {
+	NOT = { has_global_flag = TOD_great_northern_war_concluded }
+	NOT = { RUS = { has_country_flag = TOD_RUS_winter_war_started } }
+	NOT = { FIN = { has_war_with = RUS } }
+	NOT = { SWE = { has_war_with = RUS } }
+}
+
+TOD_nordic_offensive_active = {
+	TOD_nordic_unification_open = yes
+	country_exists = FIN
+	country_exists = SWE
+	FIN = { has_war_with = SWE has_capitulated = no }
+	SWE = { has_capitulated = no }
+}
+
+# 仅在俄罗斯作用域调用。第二阶段和兜底停战必须互斥。
+TOD_RUS_finnish_phase_complete = {
+	has_country_flag = TOD_RUS_winter_war_started
+	NOT = { has_country_flag = TOD_RUS_northern_finished_winner_FIN }
+	NOT = { has_country_flag = TOD_RUS_northern_finished_winner_SWE }
+	NOT = { has_country_flag = TOD_RUS_northern_phase_two_started }
+	NOT = { has_country_flag = TOD_RUS_northern_settlement_completed }
+	NOT = { has_war_with = FIN }
+	NOT = { has_war_with = NOR }
+	OR = {
+		NOT = { country_exists = FIN }
+		FIN = { is_puppet_of = RUS }
+	}
+	NOT = {
+		any_state = {
+			is_core_of = FIN
+			NOT = { is_owned_by = RUS }
+			NOT = { is_owned_by = FIN }
+		}
+	}
+}
+
+TOD_nordic_can_face_russia = {
+	NOT = { is_subject_of = RUS }
+	NOT = { is_in_faction_with = RUS }
+}
+
+# 只有仍独立、未参战且未与俄国结盟的北欧国家可以介入。
+TOD_nordic_can_join_east_wall = {
+	is_subject = no
+	has_capitulated = no
+	NOT = { has_war_with = RUS }
+	NOT = { has_war_with = HUN }
+	NOT = { is_in_faction_with = RUS }
+}
+
+# 领土和谈只认当前参战国。已经归俄的旧战果不计作再次攻占首都。
+TOD_nordic_winter_belligerent = {
+	OR = { tag = FIN tag = SWE tag = NOR }
+	has_war_with = RUS
+}
